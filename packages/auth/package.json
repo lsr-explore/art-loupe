@@ -19,13 +19,13 @@
     "test:coverage": "vitest run --coverage"
   },
   "dependencies": {
-    "@supabase/supabase-js": "^2.118.0",
-    "iron-session": "^9.0.1",
+    "@supabase/supabase-js": "^2.119.1",
+    "iron-session": "^9.1.0",
     "server-only": "^0.0.1"
   },
   "devDependencies": {
     "@vitest/coverage-v8": "^5.0.5",
-    "next": "16.4.2",
+    "next": "16.4.6",
     "typescript": "^7.0.2",
     "vitest": "^5.0.5"
   },
