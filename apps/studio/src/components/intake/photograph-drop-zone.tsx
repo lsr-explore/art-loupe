@@ -157,7 +157,7 @@ export const PhotographDropZone = ({
         onDrop={drop}
         data-dragging={dragging || undefined}
         className={cn(
-          'relative flex cursor-pointer flex-col items-center gap-3 rounded-lg border-2 border-dashed border-input p-6 text-center transition-colors',
+          'relative flex min-h-60 justify-center bg-card lg:min-h-96 cursor-pointer flex-col items-center gap-3 rounded-lg border-2 border-dashed border-input p-6 text-center transition-colors',
           'hover:border-ring hover:bg-accent/40',
           'has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ring',
           dragging && 'border-ring bg-accent/60',
@@ -182,7 +182,7 @@ export const PhotographDropZone = ({
             src={preview.url}
             alt={ti('dropZone.previewAlt')}
             onError={() => setPreview({ url: preview.url, failed: true })}
-            className="max-h-64 max-w-full rounded-md object-contain"
+            className="max-h-80 max-w-full rounded-md object-contain"
           />
         ) : /* eslint-enable @next/next/no-img-element */ null}
         <span className="text-sm font-medium">

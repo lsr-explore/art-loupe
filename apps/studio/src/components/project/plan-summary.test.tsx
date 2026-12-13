@@ -74,7 +74,7 @@ describe('PlanSummary', () => {
 
   it('says plainly when a stage rests on nothing', () => {
     renderSummary();
-    expect(screen.getByText('Nothing yet. The Plan Critic flags this.')).toBeInTheDocument();
+    expect(screen.getByText('Check this step against your reference.')).toBeInTheDocument();
   });
 
   // @trace flow=plan.critique
@@ -82,14 +82,10 @@ describe('PlanSummary', () => {
     renderSummary();
 
     expect(
-      screen.getByRole('heading', { name: "The Plan Critic's verdict: Ready, with cautions" }),
+      screen.getByRole('heading', { name: 'Plan review: Ready, with cautions' }),
     ).toBeInTheDocument();
     expect(screen.getByText(/rests on no finding, lesson or choice/)).toBeInTheDocument();
-    expect(
-      screen.getByText(
-        "The Studio Planner revised this plan once, after the Plan Critic's first review.",
-      ),
-    ).toBeInTheDocument();
+    expect(screen.getByText('See what changed after review')).toBeInTheDocument();
     expect(screen.getByText(/add up to 60 minutes/)).toBeInTheDocument();
   });
 
@@ -100,7 +96,7 @@ describe('PlanSummary', () => {
       verdicts: [{ verdict: 'READY', defects: [], summary: 'Fits.', revision: 0 }],
     });
 
-    expect(screen.getByText('The Plan Critic found nothing to change.')).toBeInTheDocument();
+    expect(screen.getByText('Ready to begin.')).toBeInTheDocument();
     expect(screen.queryByText(/revised this plan once/)).not.toBeInTheDocument();
   });
 

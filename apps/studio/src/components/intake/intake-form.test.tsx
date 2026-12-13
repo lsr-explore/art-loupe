@@ -394,7 +394,10 @@ describe('IntakeForm', () => {
     expect(screen.getByRole('button', { name: 'Uploading…' })).toBeDisabled();
 
     fireEvent.click(screen.getByRole('button', { name: 'Uploading…' }));
-    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(fetchMock).toHaveBeenLastCalledWith(`/api/projects/${PROJECT_ID}/runs`, {
+      method: 'POST',
+    });
   });
 
   it('previews a picked photograph and announces which file was chosen', () => {

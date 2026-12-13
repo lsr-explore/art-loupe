@@ -10,6 +10,7 @@ import { Geist, Geist_Mono } from 'next/font/google';
 import { notFound } from 'next/navigation';
 
 import { LanguageToggle } from '@/components/layout/language-toggle';
+import { StudioNav } from '@/components/layout/studio-nav';
 import { env } from '@/env';
 import { Link } from '@/i18n/navigation';
 
@@ -106,6 +107,7 @@ const LocaleLayout = async ({ children, params }: LocaleLayoutProps) => {
                 ) : null
               }
             >
+              {session ? <StudioNav /> : null}
               {children}
             </AppShell>
           </NextIntlClientProvider>
