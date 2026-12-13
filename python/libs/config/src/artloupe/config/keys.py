@@ -11,8 +11,8 @@ Every secret resolves the same way, first match wins:
    configured. The item lives at `ARTLOUPE_KEYCHAIN_SERVICE` and the secret's own account
    variable. Those coordinates may come from `python/.env` or `python/.env.local`, and
    `.env.local` wins where the files disagree.
-2. **A mounted file.** The path is `<NAME>_FILE` when that is set, and `/run/secrets/<name>`
-   otherwise. This is how Docker, Kubernetes and Cloud Run deliver secrets.
+2. **A secret file.** The path is `<NAME>_FILE` when set, and `/run/secrets/<name>` otherwise.
+   In local development, provider key paths can also come from the Python env files.
 3. **A throwaway value, outside production only.** Some secrets have local defaults that protect
    nothing, such as the local Supabase `postgres:postgres` URL. Their callers may pass that value
    in, and it is used in `local`, `docker` and `ci`. A provider key has no such value.
@@ -86,6 +86,9 @@ class SecretSettings(BaseSettings):
     )
     artloupe_openai_keychain_account: str | None = None
     artloupe_pexels_keychain_account: str | None = None
+    anthropic_api_key_file: str | None = None
+    openai_api_key_file: str | None = None
+    pexels_api_key_file: str | None = None
 
 
 @lru_cache(maxsize=1)
@@ -137,7 +140,10 @@ def resolve_secret(
             )
         return _read_keychain(service=service, account=keychain_account, name=name)
 
-    from_file = _read_secret_file(name)
+    local_path = (
+        getattr(settings, f"{name.lower()}_file", None) if settings.app_env == "local" else None
+    )
+    from_file = _read_secret_file(name, local_path=local_path)
     if from_file is not None:
         return from_file
 
@@ -204,10 +210,10 @@ def _paid_provider_key(name: str, *, account: str | None, account_var: str) -> s
     return key
 
 
-def _read_secret_file(name: str) -> str | None:
+def _read_secret_file(name: str, *, local_path: str | None = None) -> str | None:
     """Read `<NAME>_FILE`, else the default mount. `None` only when neither is configured."""
     file_var = f"{name}_FILE"
-    configured = os.environ.get(file_var)
+    configured = os.environ.get(file_var, local_path)
     target = Path(configured) if configured else SECRETS_DIR / name.lower()
     if not configured and not target.is_file():
         return None

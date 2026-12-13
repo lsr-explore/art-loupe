@@ -37,9 +37,17 @@ are written to the audit table.
 
 ## Runtime
 
+For local Supabase, set the runtime configuration in `python/.env` or `python/.env.local`.
+The process environment takes precedence over both files.
+
+```dotenv
+ARTLOUPE_RETRIEVAL_BACKEND=pgvector
+ARTLOUPE_LEARNING_DATABASE_URL=postgresql://postgres:postgres@127.0.0.1:54322/postgres
+```
+
+From the repo root:
+
 ```sh
-export ARTLOUPE_RETRIEVAL_BACKEND=pgvector
-export ARTLOUPE_LEARNING_DATABASE_URL=postgresql://postgres:postgres@127.0.0.1:54322/postgres
 uv run --directory python --all-packages python -m artloupe.agent.service
 ```
 

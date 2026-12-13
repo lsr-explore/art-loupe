@@ -202,23 +202,28 @@ Not every setting is read from this file. Each one has its own loader:
 
 | Setting | Where it must be set |
 | --- | --- |
-| Keychain coordinates and `APP_ENV` | `python/.env` or `python/.env.local`, read from a fixed path |
+| Keychain coordinates, provider `*_API_KEY_FILE` paths and `APP_ENV` | `python/.env` or `python/.env.local`, read from a fixed path |
 | `ARTLOUPE_RUN_LOG`, `ARTLOUPE_METERING`, `DATABASE_URL`, auth settings | `python/.env` only, and only when the agent starts in `python/`, as `uv run --directory python` does |
-| `ARTLOUPE_OPS_DATABASE_URL`, `ARTLOUPE_LEARNING_CORPUS`, `ARTLOUPE_RETRIEVAL_BACKEND`, `ARTLOUPE_LEARNING_DATABASE_URL`, `ARTLOUPE_LEARNING_INGEST_DATABASE_URL` | The shell environment only. Neither env file is read for these. |
+| `ARTLOUPE_LEARNING_CORPUS`, `ARTLOUPE_RETRIEVAL_BACKEND`, `ARTLOUPE_LEARNING_DATABASE_URL` | Locally, `python/.env` or `python/.env.local`. Process settings override both. |
+| `ARTLOUPE_OPS_DATABASE_URL`, `ARTLOUPE_LEARNING_INGEST_DATABASE_URL` | The process environment. |
 
-#### 3. Put the provider keys in the keychain
+#### 3. Store the provider keys
 
 Every secret resolves the same way, and the first match wins:
 
 1. The macOS keychain, when `APP_ENV` is `local` and that secret's keychain account is set.
-2. A mounted file, at `<NAME>_FILE` when that is set and `/run/secrets/<name>` otherwise.
-   Docker, CI and production use this.
+2. A secret file, at `<NAME>_FILE` when that is set and `/run/secrets/<name>` otherwise.
+   For local development, set `ANTHROPIC_API_KEY_FILE`, `OPENAI_API_KEY_FILE` or
+   `PEXELS_API_KEY_FILE` in `python/.env` or `python/.env.local` and leave the corresponding
+   Keychain account unset. Use absolute paths to files containing one raw key each.
+   Process environment paths take precedence and are the only overrides in Docker,
+   CI and production.
 3. Outside production only, a throwaway value. Only the local database URLs have one.
 
 Paid provider keys are refused outright in CI (`CI=true` or `APP_ENV=ci`), whatever is
 mounted, so CI can never spend tokens.
 
-Locally, the Anthropic, OpenAI and Pexels keys come from the macOS login keychain. The items
+If you use the macOS login keychain, the Anthropic, OpenAI and Pexels items
 share one service and differ by account. Store each one once:
 
 ```sh
@@ -295,13 +300,12 @@ Supabase must be running, as described under Setup. From the repository root:
 
 ```sh
 ARTLOUPE_OPS_DATABASE_URL=postgresql://postgres:postgres@127.0.0.1:54322/postgres \
-ARTLOUPE_LEARNING_CORPUS="$PWD/python/learning-corpus" \
 uv run --directory python python -m artloupe.agent.service      # 127.0.0.1:8080
 ```
 
 Without `ARTLOUPE_OPS_DATABASE_URL`, the operations endpoints answer 503. With the file backend, omitting
-`ARTLOUPE_LEARNING_CORPUS` leaves the learning endpoint unavailable (503). With pgvector,
-configure its database connection and publish a corpus; no corpus filesystem setting is needed.
+`ARTLOUPE_LEARNING_CORPUS` leaves the learning endpoint unavailable (503). Set it to the absolute
+corpus directory in `python/.env` or `python/.env.local`. For pgvector, use the settings below.
 
 #### 6. Point the apps at it
 
@@ -319,6 +323,22 @@ the `embed` step, `learning.cli eval --live`, and `poe test-live`.
 
 The Python workspace's own tasks and conventions live in
 [`python/README.md`](./python/README.md).
+
+### Running with a published PostgreSQL learning corpus
+
+Put these settings in `python/.env` or `python/.env.local`:
+
+```dotenv
+ARTLOUPE_RETRIEVAL_BACKEND=pgvector
+ARTLOUPE_LEARNING_DATABASE_URL=postgresql://postgres:postgres@127.0.0.1:54322/postgres
+```
+
+Start the agent from the repo root:
+
+```sh
+ARTLOUPE_OPS_DATABASE_URL=postgresql://postgres:postgres@127.0.0.1:54322/postgres \
+uv run --directory python --all-packages python -m artloupe.agent.service
+```
 
 ### Running in Docker
 

@@ -3,15 +3,16 @@
 import hashlib
 import json
 import math
-import os
 import re
 from collections import Counter, defaultdict
 from functools import lru_cache
 from pathlib import Path
 
 import numpy as np
+from pydantic import ValidationError
 
 from artloupe.agent.learning.models import Passage
+from artloupe.config.learning import get_learning_settings
 
 STOPWORDS = frozenset(
     {
@@ -199,14 +200,15 @@ def load_index(directory: str) -> Index:
 
 
 def configured_index():
-    backend = os.environ.get("ARTLOUPE_RETRIEVAL_BACKEND", "files")
-    if backend == "pgvector":
+    try:
+        settings = get_learning_settings()
+    except ValidationError as error:
+        raise CorpusUnavailable("Invalid learning settings") from error
+    if settings.artloupe_retrieval_backend == "pgvector":
         from artloupe.agent.learning.postgres import PostgresIndex
 
         return PostgresIndex.load()
-    if backend != "files":
-        raise CorpusUnavailable("Unknown retrieval backend")
-    directory = os.environ.get("ARTLOUPE_LEARNING_CORPUS")
+    directory = settings.artloupe_learning_corpus
     if not directory:
         raise CorpusUnavailable("Learning corpus not configured")
     return load_index(directory)
