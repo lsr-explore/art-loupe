@@ -21,6 +21,7 @@
   "overrides": [{ "files": ["**/*.css"], "options": { "singleQuote": false } }],
   "ignorePatterns": [
     "**/node_modules",
+    "**/.pnpm-store",
     "**/.next",
     "**/dist",
     "**/coverage",

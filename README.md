@@ -381,22 +381,30 @@ minutes.
 ## Quality
 
 ```sh
-pnpm check:all      # everything below, in order
+pnpm check:all
 ```
 
 | Command | Checks |
 | --- | --- |
 | `pnpm format:check` | Oxfmt formatting + import sorting |
-| `pnpm lint` | Oxlint — jsx-a11y, React, Next.js, TypeScript, and house rules |
+| `pnpm lint` | Oxlint with warnings treated as failures, including JSX accessibility rules |
 | `pnpm lint:css` | Stylelint |
 | `pnpm lint:md` | markdownlint |
 | `pnpm i18n:check` | next-intl en/es message parity |
 | `pnpm traceability:check` | every test declares a flow and category |
 | `pnpm contrast:check` | measured WCAG 2.2 ratio for every token pairing the apps render |
 | `pnpm typecheck` | TypeScript across all workspaces |
-| `pnpm test` | Vitest |
+| `pnpm knip` | Unused files and dependencies, with existing findings listed in `knip.json` |
 | `pnpm depcruise` | dependency-cruiser boundary rules |
-| `pnpm e2e` | Playwright |
+| `pnpm test:coverage` | Vitest with coverage in each app and shared package |
+
+`pnpm check:all` runs every check in the table and lists any failures at the end.
+Use `pnpm test` to run Vitest without collecting coverage.
+
+CI uploads the coverage reports and compares all four coverage metrics against the pull request
+base for each suite. For shared packages, it also checks each source file present in both reports.
+CI separately runs the production dependency audit, checks the bundle budgets after `pnpm build`,
+runs the Playwright suites against production builds, and runs the Python checks.
 
 ### Prose
 

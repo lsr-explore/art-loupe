@@ -1,0 +1,38 @@
+{
+  "rules": {
+    "exports": "off",
+    "types": "off"
+  },
+  "ignoreBinaries": ["dot", "tree", "uv"],
+  "workspaces": {
+    "apps/entry": {
+      "ignoreDependencies": ["next-themes"]
+    },
+    "apps/operations": {
+      "ignore": ["src/components/ui/inline-alert.tsx", "src/lib/logger.ts", "src/lib/timezone.ts"],
+      "ignoreDependencies": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "clsx",
+        "next-themes",
+        "pino",
+        "pino-pretty",
+        "tailwind-merge",
+        "zustand"
+      ]
+    },
+    "apps/studio": {
+      "ignore": ["src/components/ui/inline-alert.tsx", "src/lib/timezone.ts"],
+      "ignoreDependencies": [
+        "@base-ui/react",
+        "class-variance-authority",
+        "clsx",
+        "lucide-react",
+        "next-themes",
+        "pino-pretty",
+        "tailwind-merge",
+        "zustand"
+      ]
+    }
+  }
+}
