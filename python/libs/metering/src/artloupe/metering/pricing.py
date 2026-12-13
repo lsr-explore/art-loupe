@@ -44,9 +44,10 @@ class ModelPrice:
     output_per_mtok: Decimal
 
 
-# Keyed by the exact model id sent on the wire. No date suffixes: current Claude model ids
-# are complete as written, and a suffixed key would simply never match.
+# Price the actual response model, including dated OpenAI snapshots.
 MODEL_PRICES: dict[str, ModelPrice] = {
+    "gpt-5.4": ModelPrice(Decimal("2.50"), Decimal("15.00")),
+    "gpt-5.4-2026-03-05": ModelPrice(Decimal("2.50"), Decimal("15.00")),
     "mock:fixture-v1": ModelPrice(Decimal("0"), Decimal("0")),
     "claude-opus-5": ModelPrice(Decimal("5.00"), Decimal("25.00")),
     # Not assigned to any node. It is here because a server-side refusal fallback can answer a

@@ -82,6 +82,73 @@
       ],
       "output_schema": "Judgment",
       "sha256": "84e9866f2143e8cb1ea1ff5e2a745cee0723fc0a8a51d02e5c44a0f4fd543d74"
+    },
+    "director.v2": {
+      "task": "director",
+      "version": 2,
+      "system_file": "director/v2/system.txt",
+      "input_contract": "director-input.v1",
+      "inputs": [
+        "intent",
+        "gate",
+        "survey",
+        "offered"
+      ],
+      "output_schema": "DirectorDecision",
+      "sha256": "4afe866c7cc6d83d9c44adc9eec3b463a606846354e5e55c8d98634c7b8661f4"
+    },
+    "planner.v2": {
+      "task": "planner",
+      "version": 2,
+      "system_file": "planner/v2/system.txt",
+      "input_contract": "planner-input.v1",
+      "inputs": [
+        "intent",
+        "findings",
+        "set_aside",
+        "lessons"
+      ],
+      "output_schema": "PlanDraft",
+      "sha256": "64e7c53cc19eaa66ec2762a6717e81732e38fdd3158f54f3c79c94fc0619492c"
+    },
+    "analyst.v2": {
+      "task": "analyst",
+      "version": 2,
+      "system_file": "analyst/v2/system.txt",
+      "input_contract": "analyst-input.v1",
+      "inputs": [
+        "intent",
+        "catalog"
+      ],
+      "output_schema": "AnalystDraft",
+      "sha256": "ad55e792d2a75a90a061a9ed865b1def07ce9c001e1e7d0d81fe7ef209949335"
+    },
+    "critic.v2": {
+      "task": "critic",
+      "version": 2,
+      "system_file": "critic/v2/system.txt",
+      "input_contract": "critic-input.v1",
+      "inputs": [
+        "intent",
+        "plan",
+        "findings",
+        "lessons",
+        "defects_already_found"
+      ],
+      "output_schema": "CriticDraft",
+      "sha256": "95410a4cd2adad43f41151da7924e41d45b53f5d5a0bf7821bff075e23af9fbf"
+    },
+    "learning-answer.v2": {
+      "task": "learning-answer",
+      "version": 2,
+      "system_file": "learning-answer/v2/system.txt",
+      "input_contract": "learning-input.v1",
+      "inputs": [
+        "question",
+        "passages"
+      ],
+      "output_schema": "Draft",
+      "sha256": "e20cb2054d6b0e4e598f0f11e30d7c945a6139e4e8c9340c521e5f04f9c46ce2"
     }
   }
 }

@@ -14,16 +14,33 @@ logger = logging.getLogger(__name__)
 PROJECT_TASKS = ("director", "analyst", "planner", "critic")
 
 
+def _provider(name: str) -> TextProvider:
+    if name == "openai":
+        from artloupe.agent.ai.adapters.openai_text import OpenAITextProvider
+
+        return OpenAITextProvider()
+    from artloupe.agent.ai.adapters.anthropic import AnthropicProvider
+
+    return AnthropicProvider()
+
+
+class ProjectProviders:
+    provider = "project"
+
+    def __init__(self, names: set[str]):
+        self.clients = {name: _provider(name) for name in names}
+
+    async def generate(self, request: TextRequest) -> Completion:
+        return await self.clients[request.selection.model.provider].generate(request)
+
+
 def project_client() -> TextProvider | None:
     """Preflight only live project features; mocks never construct a credential-bearing SDK."""
     selections = [resolve_task(task) for task in PROJECT_TASKS]
     for selected in selections:
         load_prompt(selected.settings.prompt).check(selected.task, SCHEMAS[selected.task])
-    if all(selection.model.provider == "mock" for selection in selections):
-        return None
-    from artloupe.agent.ai.adapters.anthropic import AnthropicProvider
-
-    return AnthropicProvider()
+    names = {selection.model.provider for selection in selections} - {"mock"}
+    return ProjectProviders(names) if names else None
 
 
 def task_client(task: str) -> TextProvider | None:
@@ -33,9 +50,7 @@ def task_client(task: str) -> TextProvider | None:
     load_prompt(selected.settings.prompt).check(task, SCHEMAS[task])
     if selected.model.provider == "mock":
         return None
-    from artloupe.agent.ai.adapters.anthropic import AnthropicProvider
-
-    return AnthropicProvider()
+    return _provider(selected.model.provider)
 
 
 async def generate(
@@ -68,10 +83,12 @@ async def generate(
 
         adapter = MockTextProvider()
     elif client is not None and hasattr(client, "generate"):
-        if client.provider != selected.model.provider:
+        if not isinstance(client, ProjectProviders) and client.provider != selected.model.provider:
             raise ConfigurationError(f"Injected provider is incompatible with task {task}")
         adapter = client
     else:
+        if selected.model.provider != "anthropic":
+            raise ConfigurationError("Missing matching text client")
         # Compatibility bridge for existing SDK transport-injection tests.
         from artloupe.agent.ai.adapters.anthropic import AnthropicProvider
 

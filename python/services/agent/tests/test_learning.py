@@ -20,7 +20,10 @@ from artloupe.agent.learning.models import Draft, Question, Usage
 from artloupe.agent.learning.retrieval import CorpusUnavailable, Index
 from artloupe.auth.dependencies import get_http_client, require_token
 
-pytestmark = pytest.mark.trace(flow="retrieval.grounding", category="safety")
+pytestmark = [
+    pytest.mark.trace(flow="retrieval.grounding", category="safety"),
+    pytest.mark.usefixtures("recorded_anthropic"),
+]
 
 
 @pytest.mark.parametrize("payload", PARITY["request_accepts"])

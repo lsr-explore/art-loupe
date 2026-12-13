@@ -24,6 +24,11 @@ from artloupe.metering import InMemoryMetricsSink, RunGuards
 pytestmark = pytest.mark.trace(flow="platform.agent-runtime", category="functionality")
 
 BASELINE_HASHES = {
+    "learning-answer.v2": "e20cb2054d6b0e4e598f0f11e30d7c945a6139e4e8c9340c521e5f04f9c46ce2",
+    "critic.v2": "95410a4cd2adad43f41151da7924e41d45b53f5d5a0bf7821bff075e23af9fbf",
+    "analyst.v2": "ad55e792d2a75a90a061a9ed865b1def07ce9c001e1e7d0d81fe7ef209949335",
+    "planner.v2": "64e7c53cc19eaa66ec2762a6717e81732e38fdd3158f54f3c79c94fc0619492c",
+    "director.v2": "4afe866c7cc6d83d9c44adc9eec3b463a606846354e5e55c8d98634c7b8661f4",
     "director.v1": "d09efa32a2a2293666d1b5c8fb0f7afe46b3684b562640aea6d361dc6c6a22d5",
     "analyst.v1": "b7daf7d3952e6d0c3c6588af7bb262fc7638704d4f43e362aae056a933aa76b4",
     "planner.v1": "20ffcd9ca4e372b5b682b28d05452a955f4980bb9346dcc57cba21b5fb9623ef",
@@ -38,8 +43,8 @@ BASELINE_HASHES = {
 )
 def test_defaults_preserve_provider_model_and_prompt(task):
     selected = resolve_task(task)
-    assert selected.model.provider == "anthropic"
-    assert selected.model.model == "claude-opus-5"
+    assert selected.model.provider == "openai"
+    assert selected.model.model == "gpt-5.4"
     prompt = load_prompt(selected.settings.prompt)
     assert prompt.spec.sha256 == BASELINE_HASHES[prompt.id]
 
@@ -54,13 +59,13 @@ def test_mock_mode_wins_even_over_invalid_feature_override(monkeypatch):
 def test_feature_override_does_not_change_other_features(monkeypatch):
     monkeypatch.setenv("AI_MODEL_PLANNER", "anthropic-sonnet")
     assert resolve_task("planner").model.model == "claude-sonnet-5"
-    assert resolve_task("critic").model_id == "anthropic-current"
+    assert resolve_task("critic").model_id == "openai-text"
 
 
 def test_mixed_mock_and_live_selection(monkeypatch):
     monkeypatch.setenv("AI_MODEL_DIRECTOR", "mock-text")
     assert resolve_task("director").model.provider == "mock"
-    assert resolve_task("analyst").model.provider == "anthropic"
+    assert resolve_task("analyst").model.provider == "openai"
 
 
 @pytest.mark.parametrize(
@@ -207,15 +212,13 @@ async def test_learning_http_mock_needs_no_corpus_client_or_credentials(monkeypa
 
 
 def test_missing_live_credentials_fail_without_fallback(monkeypatch):
-    from artloupe.agent.ai.adapters import anthropic
+    from artloupe.agent.ai.adapters import openai_text
     from artloupe.config import SecretUnavailable
-
-    anthropic.shared_client.cache_clear()
 
     def missing():
         raise SecretUnavailable("Test provider key is not available")
 
-    monkeypatch.setattr(anthropic, "get_anthropic_api_key", missing)
+    monkeypatch.setattr(openai_text, "get_openai_api_key", missing)
     with pytest.raises(SecretUnavailable, match="not available"):
         project_client()
 
@@ -256,3 +259,46 @@ def test_bad_selector_errors_do_not_echo_configuration_values(monkeypatch):
         resolve_task("director")
     assert "sensitive-value" not in str(caught.value)
     assert "AI_MODEL_DIRECTOR" in str(caught.value)
+
+
+@pytest.mark.parametrize("task", ["director", "planner", "learning-answer"])
+async def test_openai_structured_text(monkeypatch, task):
+    from artloupe.agent.ai.adapters import openai_text
+    from artloupe.agent.ai.contracts import TextRequest
+    from artloupe.agent.director import DirectorDecision
+    from artloupe.agent.learning.models import Draft
+    from artloupe.agent.planner import PlanDraft
+
+    monkeypatch.setattr(openai_text, "get_openai_api_key", lambda: "test")
+    schema = {"director": DirectorDecision, "planner": PlanDraft, "learning-answer": Draft}[task]
+
+    def respond(request):
+        body = json.loads(request.content)
+        assert request.url == "https://api.openai.com/v1/responses"
+        assert body["store"] is False
+        assert body["text"]["format"]["strict"]
+        spec = body["text"]["format"]["schema"]
+        for obj in [spec, *spec.get("$defs", {}).values()]:
+            if obj.get("type") == "object":
+                assert set(obj["required"]) == set(obj["properties"])
+        payload = dict(
+            status="completed",
+            model="gpt-5.4",
+            usage=dict(input_tokens=8, input_tokens_details=dict(cached_tokens=3), output_tokens=2),
+            output=[dict(type="message", content=[dict(type="output_text", text="{}")])],
+        )
+        if task == "planner":
+            assert body["stream"]
+            return httpx.Response(
+                200,
+                text="data: "
+                + json.dumps(dict(type="response.completed", response=payload))
+                + "\n\n",
+            )
+        return httpx.Response(200, json=payload)
+
+    client = openai_text.OpenAITextProvider(httpx.MockTransport(respond))
+    result = await client.generate(TextRequest(resolve_task(task), "system", "data", schema))
+    assert result.text == "{}"
+    assert result.usage.input_tokens == 5
+    assert result.usage.cache_read_input_tokens == 3

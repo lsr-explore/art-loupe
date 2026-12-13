@@ -13,7 +13,7 @@ All paths below are relative to `python/services/agent/src/artloupe/agent/ai/`.
 | `config/tasks.json` | Task-to-model and task-to-prompt mappings, token limits, timeouts and transport |
 | `registry.py`, `resolver.py` | Runtime validation and configuration precedence |
 | `contracts.py`, `factory.py` | Small capability interfaces, dependency injection and request provenance |
-| `adapters/` | Anthropic text, OpenAI embeddings and deterministic mocks |
+| `adapters/` | OpenAI text and embeddings, optional Anthropic text and deterministic mocks |
 | `prompts/manifest.json` | Versioned prompt identity, schema and input contract, file path and SHA-256 |
 | `prompts/<task>/v1/system.txt` | Exact original system prompt bytes |
 | `fixtures/` | Task-specific development responses, shipped without importing tests |
@@ -28,6 +28,11 @@ compatibility name `RunResources.director`; it is now a provider protocol, not a
 Existing SDK transport-injection tests are accepted through an adapter compatibility bridge.
 
 ## Configuration
+
+All six text tasks default to `openai-text` (GPT-5.4, Responses API with storage disabled).
+Configure the server's OpenAI key using the same secret source as embeddings. The project
+client dispatches each task independently, so a single Anthropic override requires both
+credentials. No task silently falls back to another provider.
 
 JSON is validated by Pydantic using the dependencies already installed. A provider cannot claim
 a capability its adapter does not implement. Registries contain no secrets. Current adapters
