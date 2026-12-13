@@ -401,9 +401,10 @@
     "review": "Notas de revisión y fuentes",
     "choose": "Elige un proyecto",
     "noFace": "Esta herramienta requiere un rostro detectable.",
-    "previous": "Tu plan anterior sigue aquí mientras lo actualizas.",
+    "previous": "Se muestra el último plan completado.",
     "pending": "Guarda los cambios y actualiza el plan para usar tu selección.",
     "close": "Volver a estudios",
-    "detail": "Detalles del estudio"
+    "detail": "Detalles del estudio",
+    "copy": "Editar una copia de los pasos"
   }
 }

@@ -132,3 +132,18 @@ describe('saved analysis restoration', () => {
     }
   });
 });
+
+// @trace flow=intake.project-intent category=functionality
+it('recovers a previous successful plan after a failed revision', async () => {
+  const base = postgrest({
+    projects: [{ id: PROJECT_ID, intent: null }],
+    runs: [{ id: 'another', status: 'failed' }],
+  });
+  const result = await read(async (input, init) =>
+    String(input).includes('status=eq.succeeded')
+      ? Response.json([{ id: RUN_ID, result: PLANNED_RUN_RESULT }])
+      : base.fetchImpl(input, init),
+  );
+  expect(result.ok && result.project.previousResult).toEqual(PLANNED_RUN_RESULT);
+  expect(result.ok && result.project.latestRun?.status).toBe('failed');
+});

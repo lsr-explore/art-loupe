@@ -319,3 +319,24 @@ test.describe(
     );
   },
 );
+
+// @trace flow=intake.project-intent category=functionality
+for (const width of [390, 1280]) {
+  test('catalog and setup fit a ' + width + 'px viewport', async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 });
+    await signIn(page);
+    await page.getByRole('link', { name: 'Tools', exact: true }).click();
+    await expect(page.getByRole('heading', { name: 'See light and shadow' })).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+      width,
+    );
+    await page.getByRole('link', { name: /Value map/ }).click();
+    await expect(page.getByRole('heading', { name: /Choose a project/ })).toBeVisible();
+    await page.getByRole('link', { name: 'Start a project' }).click();
+    await fillIntake(page);
+    await expect(page.getByRole('button', { name: 'Start the project' })).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+      width,
+    );
+  });
+}

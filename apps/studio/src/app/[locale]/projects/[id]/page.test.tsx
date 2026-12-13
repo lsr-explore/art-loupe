@@ -37,8 +37,13 @@ vi.mock('@/components/project/run-panel', () => ({
 }));
 
 vi.mock('next-intl/server', () => ({
-  getTranslations: () =>
-    Promise.resolve((key: string) => (messages.project as Record<string, unknown>)[key] ?? key),
+  getTranslations: (namespace: string) =>
+    Promise.resolve(
+      (key: string) =>
+        ((namespace === 'studio' ? messages.studio : messages.project) as Record<string, unknown>)[
+          key
+        ] ?? key,
+    ),
 }));
 
 vi.mock('@/i18n/navigation', () => ({
@@ -94,13 +99,17 @@ describe('Project page', () => {
 
   it('hands the run panel the project and no run when there is none', async () => {
     await renderFor(PROJECT_ID);
-    expect(runPanel).toHaveBeenCalledWith({ projectId: PROJECT_ID, initialRunId: null });
+    expect(runPanel).toHaveBeenCalledWith(
+      expect.objectContaining({ projectId: PROJECT_ID, initialRunId: null }),
+    );
   });
 
   it('hands the run panel the latest run, so a reload follows it', async () => {
     readProject.mockResolvedValue(found({ latestRun: { runId: RUN_ID, status: 'running' } }));
     await renderFor(PROJECT_ID);
-    expect(runPanel).toHaveBeenCalledWith({ projectId: PROJECT_ID, initialRunId: RUN_ID });
+    expect(runPanel).toHaveBeenCalledWith(
+      expect.objectContaining({ projectId: PROJECT_ID, initialRunId: RUN_ID }),
+    );
   });
 
   it('says so when the project has no photograph yet', async () => {

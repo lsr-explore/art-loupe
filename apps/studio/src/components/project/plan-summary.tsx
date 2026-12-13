@@ -73,6 +73,7 @@ const DefectList = ({ defects }: { defects: PlanOutcome['verdicts'][number]['def
 export const PlanSummary = ({ outcome }: PlanSummaryProps) => {
   const tp = useTranslations('project.plan');
   const tt = useTranslations('project.tools');
+  const studio = useTranslations('studio');
   const { plan, verdicts } = outcome;
   const { set_aside: setAside } = outcome.findings;
   const final = verdicts[verdicts.length - 1];
@@ -82,35 +83,23 @@ export const PlanSummary = ({ outcome }: PlanSummaryProps) => {
 
   return (
     <section aria-labelledby="plan-heading" className="flex flex-col gap-6">
-      <h2 id="plan-heading" className="text-lg font-semibold">
+      <h2 id="plan-heading" className="text-2xl font-semibold">
         {tp('title')}
       </h2>
 
-      <section aria-labelledby="verdict-heading" className="flex flex-col gap-2">
-        <h3 id="verdict-heading" className="text-base font-medium">
-          {tp('verdictTitle')}: {tp(`verdict.${final.verdict}`)}
-        </h3>
-        <p className="text-sm">{final.summary}</p>
-        {final.defects.length === 0 ? (
-          <p className="text-sm text-muted-foreground">{tp('noIssues')}</p>
-        ) : (
-          <>
-            <h4 className="text-sm font-medium">{tp('openIssues')}</h4>
-            <DefectList defects={final.defects} />
-          </>
-        )}
-        {first ? (
-          <details className="text-sm">
-            <summary className="cursor-pointer">{tp('revised')}</summary>
-            <div className="mt-2 flex flex-col gap-1">
-              <p className="font-medium">{tp('firstReview')}</p>
-              <p>{first.summary}</p>
-              <DefectList defects={first.defects} />
-            </div>
-          </details>
-        ) : null}
-      </section>
-
+      <p className="rounded-lg border-l-4 border-primary bg-card p-5 text-lg leading-relaxed">
+        {plan.assessment.claims.find((claim) => claim.evidence.kind === 'chosen')?.text ??
+          plan.assessment.claims[0]?.text ??
+          plan.stages[0]?.goal}
+      </p>
+      {final.defects.length > 0 ? (
+        <details>
+          <summary className="cursor-pointer text-sm font-medium">
+            {tp('openIssues')} · {final.defects.length}
+          </summary>
+          <DefectList defects={final.defects} />
+        </details>
+      ) : null}
       <section aria-labelledby="materials-heading" className="flex flex-col gap-2">
         <h3 id="materials-heading" className="text-base font-medium">
           {tp('materialsTitle')}
@@ -125,38 +114,17 @@ export const PlanSummary = ({ outcome }: PlanSummaryProps) => {
                   <span className="font-medium">{tp(`category.${item.category}`)}:</span>{' '}
                   {item.specification}
                 </span>
-                <ClaimList claims={[item.claim]} />
+                <details>
+                  <summary className="cursor-pointer text-sm text-muted-foreground">
+                    {tp('restsOn')}
+                  </summary>
+                  <ClaimList claims={[item.claim]} />
+                </details>
               </li>
             ))}
           </ul>
         )}
       </section>
-
-      <section aria-labelledby="assessment-heading" className="flex flex-col gap-2">
-        <h3 id="assessment-heading" className="text-base font-medium">
-          {tp('assessmentTitle')}: {tp(`suitability.${plan.assessment.suitability}`)}
-        </h3>
-        <ClaimList claims={plan.assessment.claims} />
-      </section>
-
-      {setAside.length > 0 ? (
-        <section aria-labelledby="set-aside-heading" className="flex flex-col gap-2">
-          <h3 id="set-aside-heading" className="text-base font-medium">
-            {tp('setAsideTitle')}
-          </h3>
-          <p className="text-sm text-muted-foreground">{tp('setAsideIntro')}</p>
-          <ul className="flex flex-col gap-1 text-sm">
-            {setAside.map((entry) => (
-              <li key={entry.finding_id}>
-                <span className="font-medium">
-                  {tt.has(entry.finding_id) ? tt(entry.finding_id) : entry.finding_id}:
-                </span>{' '}
-                {entry.reason}
-              </li>
-            ))}
-          </ul>
-        </section>
-      ) : null}
 
       <section aria-labelledby="stages-heading" className="flex flex-col gap-2">
         <h3 id="stages-heading" className="text-base font-medium">
@@ -165,10 +133,10 @@ export const PlanSummary = ({ outcome }: PlanSummaryProps) => {
             ({tp('totalMinutes', { minutes: total })})
           </span>
         </h3>
-        <ol className="flex flex-col gap-4">
+        <ol className="flex list-decimal flex-col gap-4 pl-6 marker:font-bold marker:text-primary">
           {plan.stages.map((stage) => (
-            <li key={stage.stage_id} className="flex flex-col gap-1 rounded-md border p-3">
-              <h4 className="text-sm font-medium">
+            <li key={stage.stage_id} className="space-y-4 rounded-xl border bg-card p-5">
+              <h4 className="text-lg font-semibold">
                 {stage.title}{' '}
                 <span className="font-normal text-muted-foreground">
                   — {tp('minutes', { minutes: stage.minutes })}
@@ -181,13 +149,24 @@ export const PlanSummary = ({ outcome }: PlanSummaryProps) => {
                 <dd>{stage.completion_signal}</dd>
                 {stage.materials.length > 0 ? (
                   <>
-                    <dt className="font-medium">{tp('uses')}</dt>
-                    <dd>{stage.materials.map((id) => itemName.get(id) ?? id).join('; ')}</dd>
+                    <dt className="sr-only">{tp('uses')}</dt>
+                    <dd className="sm:col-span-2">
+                      <details>
+                        <summary className="cursor-pointer text-muted-foreground">
+                          {tp('uses')}
+                        </summary>
+                        {stage.materials.map((id) => itemName.get(id) ?? id).join('; ')}
+                      </details>
+                    </dd>
                   </>
                 ) : null}
               </dl>
-              <p className="text-sm font-medium">{tp('restsOn')}</p>
-              <ClaimList claims={stage.claims} />
+              <details>
+                <summary className="cursor-pointer text-sm text-muted-foreground">
+                  {tp('restsOn')}
+                </summary>
+                <ClaimList claims={stage.claims} />
+              </details>
             </li>
           ))}
         </ol>
@@ -204,46 +183,95 @@ export const PlanSummary = ({ outcome }: PlanSummaryProps) => {
         </ul>
       </section>
 
-      {outcome.findings.findings.length > 0 ? (
-        <section aria-labelledby="findings-heading" className="flex flex-col gap-3">
-          <h3 id="findings-heading" className="text-base font-medium">
-            {tp('findingsTitle')}
+      <details className="space-y-5 rounded-xl border bg-card p-5">
+        <summary className="cursor-pointer font-medium">{studio('review')}</summary>
+        <section aria-labelledby="verdict-heading" className="flex flex-col gap-2">
+          <h3 id="verdict-heading" className="text-base font-medium">
+            {tp('verdictTitle')}: {tp(`verdict.${final.verdict}`)}
           </h3>
-          <ClaimList
-            claims={outcome.findings.findings.map((finding) => ({
-              text: finding.text,
-              evidence: finding.evidence,
-              source: finding.finding_id,
-            }))}
-          />
+          <p className="text-sm">{final.summary}</p>
+          {final.defects.length === 0 ? (
+            <p className="text-sm text-muted-foreground">{tp('noIssues')}</p>
+          ) : null}
+          {first ? (
+            <details className="text-sm">
+              <summary className="cursor-pointer">{tp('revised')}</summary>
+              <div className="mt-2 flex flex-col gap-1">
+                <p className="font-medium">{tp('firstReview')}</p>
+                <p>{first.summary}</p>
+                <DefectList defects={first.defects} />
+              </div>
+            </details>
+          ) : null}
         </section>
-      ) : null}
-      {outcome.lessons.length > 0 ? (
-        <section aria-labelledby="lessons-heading" className="flex flex-col gap-3">
-          <h3 id="lessons-heading" className="text-base font-medium">
-            {tp('lessonsTitle')}
+
+        <section aria-labelledby="assessment-heading" className="flex flex-col gap-2">
+          <h3 id="assessment-heading" className="text-base font-medium">
+            {tp('assessmentTitle')}: {tp(`suitability.${plan.assessment.suitability}`)}
           </h3>
-          {outcome.lessons.map((lesson) => (
-            <article key={lesson.lesson_id} className="flex flex-col gap-2 rounded-md border p-4">
-              <h4 className="text-sm font-semibold">{lesson.title}</h4>
-              <p className="whitespace-pre-wrap text-sm">{lesson.text}</p>
-              <p className="text-xs text-muted-foreground">
-                {lesson.evidence.institution} · {lesson.evidence.licence}
-              </p>
-              {/^https?:\/\//i.test(lesson.evidence.url) ? (
-                <a
-                  href={lesson.evidence.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex min-h-11 items-center text-sm underline"
-                >
-                  {tp('lessonSource')}
-                </a>
-              ) : null}
-            </article>
-          ))}
+          <ClaimList claims={plan.assessment.claims} />
         </section>
-      ) : null}
+
+        {setAside.length > 0 ? (
+          <section aria-labelledby="set-aside-heading" className="flex flex-col gap-2">
+            <h3 id="set-aside-heading" className="text-base font-medium">
+              {tp('setAsideTitle')}
+            </h3>
+            <p className="text-sm text-muted-foreground">{tp('setAsideIntro')}</p>
+            <ul className="flex flex-col gap-1 text-sm">
+              {setAside.map((entry) => (
+                <li key={entry.finding_id}>
+                  <span className="font-medium">
+                    {tt.has(entry.finding_id) ? tt(entry.finding_id) : entry.finding_id}:
+                  </span>{' '}
+                  {entry.reason}
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
+
+        {outcome.findings.findings.length > 0 ? (
+          <section aria-labelledby="findings-heading" className="flex flex-col gap-3">
+            <h3 id="findings-heading" className="text-base font-medium">
+              {tp('findingsTitle')}
+            </h3>
+            <ClaimList
+              claims={outcome.findings.findings.map((finding) => ({
+                text: finding.text,
+                evidence: finding.evidence,
+                source: finding.finding_id,
+              }))}
+            />
+          </section>
+        ) : null}
+        {outcome.lessons.length > 0 ? (
+          <section aria-labelledby="lessons-heading" className="flex flex-col gap-3">
+            <h3 id="lessons-heading" className="text-base font-medium">
+              {tp('lessonsTitle')}
+            </h3>
+            {outcome.lessons.map((lesson) => (
+              <article key={lesson.lesson_id} className="flex flex-col gap-2 rounded-md border p-4">
+                <h4 className="text-sm font-semibold">{lesson.title}</h4>
+                <p className="whitespace-pre-wrap text-sm">{lesson.text}</p>
+                <p className="text-xs text-muted-foreground">
+                  {lesson.evidence.institution} · {lesson.evidence.licence}
+                </p>
+                {/^https?:\/\//i.test(lesson.evidence.url) ? (
+                  <a
+                    href={lesson.evidence.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex min-h-11 items-center text-sm underline"
+                  >
+                    {tp('lessonSource')}
+                  </a>
+                ) : null}
+              </article>
+            ))}
+          </section>
+        ) : null}
+      </details>
       <p className="text-xs text-muted-foreground">{tp('agentsWords')}</p>
     </section>
   );

@@ -9,12 +9,17 @@ import { PLAN_OUTCOME } from '@/lib/runs/run-events.fixtures';
 import messages from '../../../messages/en.json';
 import { PlanSummary } from './plan-summary';
 
-const renderSummary = (outcome: PlanOutcome = PLAN_OUTCOME) =>
-  render(
+const renderSummary = (outcome: PlanOutcome = PLAN_OUTCOME) => {
+  const view = render(
     <NextIntlClientProvider locale="en" messages={messages}>
       <PlanSummary outcome={outcome} />
     </NextIntlClientProvider>,
   );
+  const review = screen.getByText('Review notes and sources');
+  expect(review.parentElement).not.toHaveAttribute('open');
+  review.click();
+  return view;
+};
 
 const section = (name: RegExp) =>
   screen.getByRole('heading', { name }).closest('section') as HTMLElement;
@@ -55,7 +60,7 @@ describe('PlanSummary', () => {
       .map((node) => node.textContent);
     expect(titles).toEqual(['Block in the darks — 60 minutes', 'Refine the edges — 30 minutes']);
     expect(within(stages).getByText('(90 minutes in all)')).toBeInTheDocument();
-    expect(within(stages).getAllByText('a medium hog-bristle filbert')).toHaveLength(2);
+    expect(within(stages).getAllByText(/a medium hog-bristle filbert/)).toHaveLength(2);
   });
 
   // @trace category=safety

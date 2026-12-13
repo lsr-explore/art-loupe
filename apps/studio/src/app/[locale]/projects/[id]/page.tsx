@@ -7,6 +7,7 @@ import { RunPanel } from '@/components/project/run-panel';
 import { env } from '@/env';
 import { Link } from '@/i18n/navigation';
 import { readProject } from '@/lib/projects/read-project';
+import { tools } from '@/lib/projects/workspace';
 
 /**
  * One project: its reference photograph, and the analysis the artist can start and follow.
@@ -29,10 +30,11 @@ import { readProject } from '@/lib/projects/read-project';
 const PROJECT_ID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 interface ProjectPageProps {
+  searchParams?: Promise<{ tool?: string }>;
   params: Promise<{ locale: string; id: string }>;
 }
 
-const ProjectPage = async ({ params }: ProjectPageProps) => {
+const ProjectPage = async ({ params, searchParams }: ProjectPageProps) => {
   const { locale, id } = await params;
 
   if (!PROJECT_ID_PATTERN.test(id)) {
@@ -85,6 +87,18 @@ const ProjectPage = async ({ params }: ProjectPageProps) => {
   }
 
   const { project } = read;
+  const query = await searchParams;
+  const requested = tools.find((tool) => tool === query?.tool);
+  const studio = await getTranslations('studio');
+  const medium = await getTranslations('intake.media');
+  const skills = await getTranslations('intake.skills');
+  const intent = project.intent;
+  const mediumName = typeof intent?.medium === 'string' ? medium(intent.medium) : '';
+  const time =
+    typeof intent?.time_budget_minutes === 'number'
+      ? tp('plan.minutes', { minutes: intent.time_budget_minutes })
+      : '';
+  const level = typeof intent?.skill_level === 'string' ? skills(intent.skill_level) : '';
 
   return (
     <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-8 px-4 py-8 sm:px-6">
@@ -92,12 +106,21 @@ const ProjectPage = async ({ params }: ProjectPageProps) => {
         {tp('backToProjects')}
       </Link>
       <div className="flex flex-col gap-1">
-        <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">{tp('title')}</h1>
-        <p className="text-sm text-muted-foreground">{tp('planPending')}</p>
+        <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
+          {project.title || mediumName || tp('title')}
+        </h1>
+        {!project.latestRun ? (
+          <p className="text-sm text-muted-foreground">{tp('planPending')}</p>
+        ) : null}
+        <nav aria-label={tp('title')} className="flex gap-5 py-3 text-sm font-medium text-primary">
+          <a href="#reference">{studio('reference')}</a>
+          <a href="#run-heading">{studio('studies')}</a>
+          <a href="#plan-heading">{studio('plan')}</a>
+        </nav>
       </div>
 
       <div className="grid gap-8 lg:grid-cols-[minmax(0,18rem)_minmax(0,1fr)] lg:items-start">
-        <figure className="flex flex-col gap-2 lg:sticky lg:top-6">
+        <figure id="reference" className="flex flex-col gap-2 lg:sticky lg:top-6">
           {project.original ? (
             // A plain <img>: the bytes come from the app's own image route, already private and
             // cached, and `next/image` would add a second, public cache in front of them.
@@ -113,11 +136,21 @@ const ProjectPage = async ({ params }: ProjectPageProps) => {
             <p className="text-sm text-muted-foreground">{tp('noOriginal')}</p>
           )}
           <figcaption className="text-xs text-muted-foreground">{tp('referenceLabel')}</figcaption>
+          <p className="font-medium">{[mediumName, time, level].filter(Boolean).join(' · ')}</p>
+          {typeof intent?.goal === 'string' ? (
+            <p className="max-h-36 overflow-auto break-words text-sm">{intent.goal}</p>
+          ) : null}
         </figure>
 
         <RunPanel
           key={project.latestRun?.runId ?? project.projectId}
           projectId={project.projectId}
+          {...(project.original ? { reference: '/api/images/' + project.original.storageKey } : {})}
+          {...(requested ? { requested } : {})}
+          {...(project.workspace
+            ? { workspace: project.workspace, revision: project.revision ?? 0 }
+            : {})}
+          {...(project.previousResult ? { previousResult: project.previousResult } : {})}
           initialRunId={project.latestRun?.runId ?? null}
           {...(project.latestRun?.result ? { initialResult: project.latestRun.result } : {})}
         />

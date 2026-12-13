@@ -25,9 +25,9 @@ pytestmark = pytest.mark.trace(flow="platform.agent-runtime", category="function
 
 BASELINE_HASHES = {
     "learning-answer.v2": "e20cb2054d6b0e4e598f0f11e30d7c945a6139e4e8c9340c521e5f04f9c46ce2",
-    "critic.v2": "95410a4cd2adad43f41151da7924e41d45b53f5d5a0bf7821bff075e23af9fbf",
+    "critic.v2": "32a79847a98a40f9f52fe14f348381ed2bb679fda649f96e5353ba4d4e0664b1",
     "analyst.v2": "ad55e792d2a75a90a061a9ed865b1def07ce9c001e1e7d0d81fe7ef209949335",
-    "planner.v2": "64e7c53cc19eaa66ec2762a6717e81732e38fdd3158f54f3c79c94fc0619492c",
+    "planner.v2": "e11668bc22cef035b3def54c2ef0b0d982a851bd0cb2559a85fcbb44f65b991a",
     "director.v2": "4afe866c7cc6d83d9c44adc9eec3b463a606846354e5e55c8d98634c7b8661f4",
     "director.v1": "d09efa32a2a2293666d1b5c8fb0f7afe46b3684b562640aea6d361dc6c6a22d5",
     "analyst.v1": "b7daf7d3952e6d0c3c6588af7bb262fc7638704d4f43e362aae056a933aa76b4",

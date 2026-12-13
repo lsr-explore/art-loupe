@@ -9,6 +9,12 @@ import messages from '../../../messages/en.json';
 import { RunPanel } from './run-panel';
 import { FakeEventSource } from './run-panel.fixtures';
 
+vi.mock('@/i18n/navigation', () => ({ Link: 'a' }));
+vi.mock('@/lib/projects/save-workspace', () => ({
+  markOpened: vi.fn(),
+  saveWorkspace: vi.fn(async () => true),
+}));
+
 const renderPanel = (initialRunId: string | null = null) =>
   render(
     <NextIntlClientProvider locale="en" messages={messages}>
@@ -153,4 +159,29 @@ describe('reopened completed projects', () => {
     expect(FakeEventSource.instances).toHaveLength(0);
     expect(fetchMock).not.toHaveBeenCalled();
   });
+});
+
+// @trace flow=plan.synthesis category=functionality
+it('keeps artist changes and the previous plan visible if a revision fails', async () => {
+  render(
+    <NextIntlClientProvider locale="en" messages={messages}>
+      <RunPanel projectId={PROJECT_ID} initialRunId={RUN_ID} initialResult={PLANNED_RUN_RESULT} />
+    </NextIntlClientProvider>,
+  );
+  fireEvent.click(screen.getByRole('button', { name: 'Remove · Grayscale' }));
+  await screen.findByText('Changes saved');
+  const draft = screen.getByLabelText('Your plan revisions');
+  fireEvent.change(draft, { target: { value: 'Start with the horizon.' } });
+  fireEvent.click(screen.getByRole('button', { name: 'Update plan from these studies' }));
+  await waitFor(() => expect(FakeEventSource.instances).toHaveLength(1));
+  expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toEqual({
+    tools: ['value_map', 'head_construction'],
+    levels: 5,
+    shadows: 45,
+    notes: 'Start with the horizon.',
+  });
+  act(() => FakeEventSource.latest().emit('failed', { reason: 'invalid_stream' }, '1'));
+  expect(draft).toHaveValue('Start with the horizon.');
+  expect(screen.queryByRole('button', { name: 'Remove · Grayscale' })).not.toBeInTheDocument();
+  expect(screen.getByRole('heading', { name: 'Your working plan' })).toBeVisible();
 });

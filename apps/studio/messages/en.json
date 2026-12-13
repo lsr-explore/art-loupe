@@ -401,9 +401,10 @@
     "review": "Review notes and sources",
     "choose": "Choose a project",
     "noFace": "This tool needs a detectable face.",
-    "previous": "Your previous plan stays here while you update it.",
+    "previous": "Showing your last completed plan.",
     "pending": "Save changes, then update the plan to use your selection.",
     "close": "Back to studies",
-    "detail": "Study details"
+    "detail": "Study details",
+    "copy": "Edit a copy of these steps"
   }
 }

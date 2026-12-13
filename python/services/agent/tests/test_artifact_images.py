@@ -81,3 +81,13 @@ async def test_recipe_mismatch_is_not_served(client, authenticated, image_api):
 async def test_old_tool_version_is_not_served(client, authenticated, image_api):
     response = await client.get(f"/projects/{PROJECT_ID}/artifacts/grayscale?version=old")
     assert response.status_code == 409
+
+
+async def test_study_settings_change_the_png(client, authenticated, image_api):
+    url = f"/projects/{PROJECT_ID}/artifacts/value_map"
+    default = await client.get(url)
+    three = await client.get(url + "?levels=3")
+    blended = await client.get(url + "?levels=3&strength=60")
+    assert default.status_code == three.status_code == blended.status_code == 200
+    assert default.content != three.content != blended.content
+    assert (await client.get(url + "?levels=99")).status_code == 422

@@ -15,6 +15,8 @@ import { Button } from '@artloupe/fascia/components/ui/button';
 import { useTranslations } from 'next-intl';
 import { useEffect, useReducer, useState } from 'react';
 
+import { markOpened } from '@/lib/projects/save-workspace';
+import type { Workspace } from '@/lib/projects/workspace';
 import {
   RUN_EVENT_KINDS,
   RUN_NODES,
@@ -25,10 +27,10 @@ import {
   type StartRunResponse,
 } from '@/lib/runs/run-contract';
 
-import { ArtifactGallery } from './artifact-gallery';
 import { PlanSummary } from './plan-summary';
 import { RoutingSummary } from './routing-summary';
 import { IDLE, applyInvalidStream, applyRunEvent, following, type RunView } from './run-view';
+import { Studies, type StudioProps } from './studies';
 
 type Action =
   | { type: 'event'; event: RunEvent }
@@ -64,14 +66,27 @@ const ordered = (nodes: RunView['nodes']) => {
   return [...nodes].sort((first, second) => rank(first.node) - rank(second.node));
 };
 
-interface RunPanelProps {
+interface RunPanelProps extends StudioProps {
   projectId: string;
   /** The project's latest run, if the page found one. */
   initialRunId: string | null;
   initialResult?: RunResult;
+  previousResult?: RunResult;
 }
 
-export const RunPanel = ({ projectId, initialRunId, initialResult }: RunPanelProps) => {
+export const RunPanel = ({
+  projectId,
+  initialRunId,
+  initialResult,
+  previousResult,
+  ...studioProps
+}: RunPanelProps) => {
+  const [previous, setPrevious] = useState(initialResult ?? previousResult);
+
+  useEffect(() => {
+    if (studioProps.reference) void markOpened(projectId).catch(() => false);
+  }, [projectId, studioProps.reference]);
+  const studio = useTranslations('studio');
   const tr = useTranslations('project.run');
   const tn = useTranslations('project.nodes');
   const tf = useTranslations('project.failure');
@@ -132,10 +147,24 @@ export const RunPanel = ({ projectId, initialRunId, initialResult }: RunPanelPro
     };
   }, [runId]);
 
-  const start = async () => {
+  const start = async (preferences?: Workspace) => {
+    if (view.result) setPrevious(view.result);
     dispatch({ type: 'starting' });
     try {
-      const response = await fetch(runsEndpoint(projectId), { method: 'POST' });
+      const response = await fetch(runsEndpoint(projectId), {
+        method: 'POST',
+        ...(preferences
+          ? {
+              headers: { 'content-type': 'application/json' },
+              body: JSON.stringify({
+                tools: preferences.tools,
+                levels: preferences.levels,
+                shadows: preferences.shadows,
+                notes: preferences.notes,
+              }),
+            }
+          : {}),
+      });
       if (response.status !== 202) {
         dispatch({ type: 'start_failed' });
         return;
@@ -148,7 +177,8 @@ export const RunPanel = ({ projectId, initialRunId, initialResult }: RunPanelPro
     }
   };
 
-  // Explicit start only. Offered again after a failure, so a failed run is not a dead end.
+  // Keep the last successful plan visible during a revision and on failure.
+  const result = view.result ?? previous;
   const canStart =
     view.phase === 'idle' || view.phase === 'failed' || view.phase === 'start_failed';
   const nodeName = (node: string) => (tn.has(node) ? tn(node) : node);
@@ -184,15 +214,16 @@ export const RunPanel = ({ projectId, initialRunId, initialResult }: RunPanelPro
         {announcement}
       </output>
 
-      {canStart ? (
+      {previous && !view.result ? <p className="text-sm">{studio('previous')}</p> : null}
+      {canStart && !result ? (
         <div>
-          <Button type="button" onClick={start}>
+          <Button type="button" onClick={() => start(studioProps.workspace)}>
             {view.phase === 'idle' ? tr('start') : tr('retry')}
           </Button>
         </div>
       ) : null}
 
-      {view.nodes.length > 0 ? (
+      {view.nodes.length > 0 && view.phase !== 'succeeded' ? (
         <ol aria-label={tr('stepsLabel')} className="flex flex-col gap-1 text-sm">
           {ordered(view.nodes).map((entry) => (
             <li key={entry.node}>
@@ -227,21 +258,33 @@ export const RunPanel = ({ projectId, initialRunId, initialResult }: RunPanelPro
         </Alert>
       ) : null}
 
-      {view.result ? (
-        <ArtifactGallery projectId={projectId} artifacts={view.result.artifacts} />
+      {result ? (
+        <Studies
+          {...studioProps}
+          projectId={projectId}
+          result={result}
+          busy={view.phase === 'starting' || view.phase === 'running'}
+          update={start}
+        />
       ) : null}
 
-      {view.result ? (
+      {result ? (
         <details className="rounded-lg border p-4">
           <summary className="cursor-pointer font-medium">{tr('routingDetails')}</summary>
           <div className="pt-4">
-            <RoutingSummary routing={view.result.routing} />
+            <RoutingSummary routing={result.routing} />
           </div>
         </details>
       ) : null}
 
       {/* A run recorded before plans existed has none; it still shows its routing. */}
-      {view.result?.plan ? <PlanSummary outcome={view.result.plan} /> : null}
+      {result?.plan ? (
+        <PlanSummary outcome={result.plan} />
+      ) : (
+        <h2 id="plan-heading" className="text-xl font-medium">
+          {studio('plan')}
+        </h2>
+      )}
     </section>
   );
 };

@@ -109,7 +109,7 @@
         "lessons"
       ],
       "output_schema": "PlanDraft",
-      "sha256": "64e7c53cc19eaa66ec2762a6717e81732e38fdd3158f54f3c79c94fc0619492c"
+      "sha256": "e11668bc22cef035b3def54c2ef0b0d982a851bd0cb2559a85fcbb44f65b991a"
     },
     "analyst.v2": {
       "task": "analyst",
@@ -136,7 +136,7 @@
         "defects_already_found"
       ],
       "output_schema": "CriticDraft",
-      "sha256": "95410a4cd2adad43f41151da7924e41d45b53f5d5a0bf7821bff075e23af9fbf"
+      "sha256": "32a79847a98a40f9f52fe14f348381ed2bb679fda649f96e5353ba4d4e0664b1"
     },
     "learning-answer.v2": {
       "task": "learning-answer",

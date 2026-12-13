@@ -12,10 +12,11 @@ import 'server-only';
  */
 import { runResultSchema, type RunResult } from '@artloupe/schemas';
 
-import { workspaceSchema, type Workspace } from './workspace';
+import { projectName, workspaceSchema, type Workspace } from './workspace';
 export type ProjectRunStatus = 'queued' | 'running' | 'succeeded' | 'failed';
 
 export interface ProjectView {
+  previousResult?: RunResult;
   workspace?: Workspace;
   revision?: number;
   title?: string;
@@ -73,7 +74,9 @@ export const readProject = async ({
   const id = encodeURIComponent(projectId);
   const [projects, originals, runs] = await Promise.all([
     select(`projects?id=eq.${id}&select=id,intent,title,workspace,workspace_revision`),
-    select(`source_images?project_id=eq.${id}&select=storage_key,width_px,height_px`),
+    select(
+      `source_images?project_id=eq.${id}&select=storage_key,original_filename,width_px,height_px`,
+    ),
     select(`runs?project_id=eq.${id}&select=id,status,result&order=created_at.desc&limit=1`),
   ]);
 
@@ -92,6 +95,26 @@ export const readProject = async ({
   const [run] = runs;
   const status = run?.status as ProjectRunStatus | undefined;
 
+  const workspace = workspaceSchema.safeParse(project.workspace);
+  if (project.workspace != null && !workspace.success) return { ok: false, reason: 'unavailable' };
+  const name = projectName(
+    typeof project.title === 'string' ? project.title : null,
+    typeof original?.original_filename === 'string' ? original.original_filename : null,
+    '',
+  );
+  let previousResult: RunResult | undefined;
+  if (status && status !== 'succeeded') {
+    const prior = await select(
+      `runs?project_id=eq.${id}&status=eq.succeeded&select=id,result&order=created_at.desc&limit=1`,
+    );
+    const parsed = runResultSchema.safeParse(prior?.[0]?.result);
+    if (
+      parsed.success &&
+      parsed.data.project_id === projectId &&
+      parsed.data.run_id === prior?.[0]?.id
+    )
+      previousResult = parsed.data;
+  }
   const saved =
     status === 'succeeded' && run?.result != null ? runResultSchema.safeParse(run.result) : null;
   if (
@@ -105,13 +128,12 @@ export const readProject = async ({
     ok: true,
     project: {
       projectId: String(project.id),
-      ...(typeof project.title === 'string' ? { title: project.title } : {}),
+      ...(name ? { title: name } : {}),
+      ...(previousResult ? { previousResult } : {}),
       ...(typeof project.workspace_revision === 'number'
         ? { revision: project.workspace_revision }
         : {}),
-      ...(workspaceSchema.safeParse(project.workspace).success
-        ? { workspace: workspaceSchema.parse(project.workspace) }
-        : {}),
+      ...(workspace.success ? { workspace: workspace.data } : {}),
       intent: (project.intent as Record<string, unknown> | null) ?? null,
       original:
         original === undefined

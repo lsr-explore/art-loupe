@@ -21,7 +21,7 @@ test.describe(
       await page.getByLabel('Artist ID').fill('demo@demo.artloupestudio.com');
       await page.getByLabel('Password', { exact: true }).fill('demo-pass');
       await page.getByRole('button', { name: 'Sign in' }).click();
-      await page.getByRole('link', { name: 'Ask the learning assistant' }).click();
+      await page.getByRole('link', { name: 'Learning assistant' }).click();
       await page.getByLabel('Your question').fill('What is value?');
       await page.getByRole('button', { name: 'Ask', exact: true }).click();
       await expect(page.getByText('Value describes relative lightness or darkness.')).toBeVisible();
