@@ -12,4 +12,4 @@ if [ "$branch" = "main" ]; then
   exit 1
 fi
 
-pnpm exec lint-staged && pnpm lint && pnpm typecheck
+pnpm exec lint-staged && pnpm format:check && pnpm lint && pnpm typecheck

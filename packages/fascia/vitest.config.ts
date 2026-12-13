@@ -24,7 +24,7 @@ export default defineConfig({
     reporters: ['default'],
     coverage: {
       provider: 'v8',
-      reporter: [['text', { maxCols: 160 }], 'html', 'lcov'],
+      reporter: [['text', { maxCols: 160 }], 'html', 'lcov', 'json-summary'],
       reportsDirectory: './coverage',
       include: ['src/**/*.{ts,tsx}'],
       exclude: ['src/**/*.{test,spec}.{ts,tsx}', 'src/**/test-setup.ts'],

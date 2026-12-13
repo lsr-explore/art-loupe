@@ -61,11 +61,19 @@ jobs:
       - name: TypeScript typecheck
         run: pnpm typecheck
 
+      - name: Knip (unused code and dependencies)
+        run: pnpm knip
+
+      - name: Audit production dependencies
+        run: pnpm audit --prod --audit-level high
+
   test:
     name: Unit Tests
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
 
       - uses: pnpm/action-setup@v6
 
@@ -77,8 +85,32 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Run tests
-        run: pnpm test
+      - name: Run Vitest with coverage
+        run: pnpm test:coverage
+
+      - name: Measure coverage at the pull request base
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          baseline="$RUNNER_TEMP/art-loupe-coverage-base"
+          git worktree add --detach "$baseline" "$BASE_SHA"
+          cd "$baseline"
+          pnpm install --frozen-lockfile
+          pnpm -r --if-present run test:coverage --coverage.reporter=json-summary
+
+      - name: Check for coverage regressions
+        if: github.event_name == 'pull_request'
+        run: node scripts/reports/check-coverage-regression.mjs "$RUNNER_TEMP/art-loupe-coverage-base" .
+
+      - name: Upload coverage
+        uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: vitest-coverage
+          path: |
+            apps/*/coverage/
+            packages/*/coverage/
 
   build:
     name: Build
@@ -106,6 +138,9 @@ jobs:
 
       - name: Build
         run: pnpm build
+
+      - name: Verify bundle size
+        run: pnpm size
 
   static-analysis:
     name: Static Analysis

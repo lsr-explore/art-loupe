@@ -58,6 +58,7 @@ const config = {
     },
   ],
   options: {
+    exclude: { path: '(^|/)(\\.next|coverage|playwright-report|test-results)(/|$)' },
     doNotFollow: {
       path: 'node_modules',
     },

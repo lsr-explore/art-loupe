@@ -14,8 +14,8 @@
     "analyze": "pnpm --filter './apps/*' analyze",
     "tree": "tree -L 3 -I 'node_modules|coverage|.next|playwright-report|test-results|storybook-static'",
     "------------------- code quality -------------------": "noop",
-    "lint": "oxlint",
-    "lint:fix": "oxlint --fix",
+    "lint": "oxlint --deny-warnings",
+    "lint:fix": "oxlint --fix --deny-warnings",
     "format": "oxfmt",
     "format:check": "oxfmt --check",
     "lint:css": "stylelint '**/*.css'",
@@ -26,7 +26,7 @@
     "typecheck": "pnpm -r typecheck",
     "i18n:check": "pnpm -r --if-present i18n:check",
     "i18n:check:unused": "pnpm -r --if-present --no-bail i18n:check:unused",
-    "check:all": "pnpm format:check && pnpm lint && pnpm lint:css && pnpm lint:md && pnpm i18n:check && pnpm traceability:check && pnpm contrast:check && pnpm typecheck && pnpm test",
+    "check:all": "sh scripts/check-all.sh",
     "------------------- metrics -------------------": "noop",
     "session-metrics:report": "node scripts/reports/session-metrics-report.mjs",
     "backlog:report": "node scripts/reports/backlog-report.mjs",
@@ -47,6 +47,7 @@
     "e2e:ui:entry": "pnpm --filter @artloupe/entry e2e:ui",
     "e2e": "pnpm -r --if-present e2e",
     "------------------- static analysis -------------------": "noop",
+    "knip": "knip",
     "depcruise": "depcruise apps packages --config .dependency-cruiserrc.mjs",
     "circular": "madge --circular --extensions ts,tsx --ts-config tsconfig.base.json apps/ packages/",
     "depcruise:graph": "depcruise apps packages --include-only '(apps|packages)/[^/]+/src' --config .dependency-cruiserrc.mjs --output-type dot | dot -T svg | depcruise-wrap-stream-in-html > dependency-graph.html && open dependency-graph.html",
@@ -69,6 +70,15 @@
     ],
     "*.md": "markdownlint-cli2 --fix"
   },
+  "pnpm": {
+    "packageExtensions": {
+      "dependency-cruiser@18": {
+        "dependencies": {
+          "typescript": "6.0.3"
+        }
+      }
+    }
+  },
   "devDependencies": {
     "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.3.0",
@@ -79,6 +89,7 @@
     "@vvago/vale": "^3.25.1",
     "dependency-cruiser": "^18.9.0",
     "husky": "^9.1.7",
+    "knip": "^6.51.1",
     "lint-staged": "^17.6.3",
     "madge": "^8.0.0",
     "markdownlint-cli2": "^0.24.2",

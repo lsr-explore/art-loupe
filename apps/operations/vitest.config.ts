@@ -19,7 +19,7 @@ export default defineConfig({
       reportsDirectory: './coverage',
       include: ['src/**/*.{ts,tsx}'],
       exclude: ['src/**/*.{test,spec}.{ts,tsx}', 'src/**/test-setup.ts', 'src/app/layout.tsx'],
-      reporter: [['text', { maxCols: 160 }], 'html', 'lcov'],
+      reporter: [['text', { maxCols: 160 }], 'html', 'lcov', 'json-summary'],
     },
   },
 });
