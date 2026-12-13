@@ -24,10 +24,10 @@
     "server-only": "^0.0.1"
   },
   "devDependencies": {
-    "@vitest/coverage-v8": "^5.0.5",
+    "@vitest/coverage-v8": "^5.1.2",
     "next": "16.4.6",
     "typescript": "^7.0.2",
-    "vitest": "^5.0.5"
+    "vitest": "^5.1.2"
   },
   "peerDependencies": {
     "next": "16.3.6"

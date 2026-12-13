@@ -59,7 +59,7 @@ describe('inspiration.search: image gallery', () => {
     gallery({ engine: 'grid', masonry: false });
     const list = screen.getByRole('list', { name: 'Images' });
     expect(list).toHaveAttribute('data-layout', 'grid');
-    expect(list.style.gridTemplateColumns).toBe('repeat(3, minmax(0, 1fr))');
+    expect(list).toHaveStyle({ gridTemplateColumns: 'repeat(3, minmax(0, 1fr))' });
     expect(listItems()[0].style.gridRowEnd).toBe('');
   });
   it('spans grid rows by measured height in grid masonry', () => {
@@ -74,9 +74,10 @@ describe('inspiration.search: image gallery', () => {
   });
   it('wraps flexible rows', () => {
     gallery({ engine: 'flex', masonry: false });
-    expect(screen.getByRole('list')).toHaveAttribute('data-layout', 'flex');
-    // jsdom normalizes calc(); the point is three columns sharing two 20 px gaps.
-    expect(listItems()[0].style.flex).toContain('100% - 40px');
+    const list = screen.getByRole('list');
+    expect(list).toHaveAttribute('data-layout', 'flex');
+    expect(list).toHaveStyle({ flexWrap: 'wrap', gap: '20px' });
+    expect(listItems()[0]).toHaveStyle({ flex: '0 0 calc((100% - 40px) / 3)' });
   });
   it('orders flex masonry items into columns with hidden column breaks', () => {
     const { container } = gallery({ engine: 'flex', masonry: true });
