@@ -13,7 +13,7 @@ from collections.abc import Iterator
 from pathlib import Path
 
 import pytest
-from pydantic import ValidationError
+from pydantic import SecretStr, ValidationError
 
 from artloupe.config import keys
 from artloupe.config.keys import (
@@ -26,6 +26,7 @@ from artloupe.config.keys import (
     require_secret,
     resolve_secret,
 )
+from artloupe.config.learning import get_learning_settings
 
 pytestmark = pytest.mark.trace(flow="platform.agent-runtime", category="security")
 
@@ -34,6 +35,9 @@ KEYCHAIN_ARGS = ["security", "find-generic-password", "-s", "svc", "-a", "acct",
 CLEARED = (
     "APP_ENV",
     "CI",
+    "ARTLOUPE_RETRIEVAL_BACKEND",
+    "ARTLOUPE_LEARNING_CORPUS",
+    "ARTLOUPE_LEARNING_DATABASE_URL",
     "ANTHROPIC_API_KEY",
     "ANTHROPIC_API_KEY_FILE",
     "OPENAI_API_KEY",
@@ -104,6 +108,25 @@ def test_app_env_defaults_to_local() -> None:
     assert get_settings().app_env == "local"
 
 
+def test_learning_runtime_settings_use_local_files_with_process_overrides(
+    monkeypatch: pytest.MonkeyPatch, env_files: tuple[Path, Path]
+) -> None:
+    env_files[0].write_text(
+        "ARTLOUPE_RETRIEVAL_BACKEND=files\n"
+        "ARTLOUPE_LEARNING_CORPUS=/local/corpus\n"
+        "ARTLOUPE_LEARNING_DATABASE_URL=postgresql://local\n"
+    )
+    env_files[1].write_text("ARTLOUPE_RETRIEVAL_BACKEND=pgvector\n")
+    monkeypatch.setenv("ARTLOUPE_LEARNING_CORPUS", "/process/corpus")
+
+    settings = get_learning_settings()
+
+    assert settings.artloupe_retrieval_backend == "pgvector"
+    assert settings.artloupe_learning_corpus == "/process/corpus"
+    assert settings.artloupe_learning_database_url == SecretStr("postgresql://local")
+    assert "ARTLOUPE_LEARNING_DATABASE_URL" not in os.environ
+
+
 def test_an_unrecognised_app_env_fails_rather_than_falling_back_to_local(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
@@ -126,9 +149,16 @@ def test_an_unrecognised_app_env_fails_even_with_a_mounted_key(
 def test_a_deployed_environment_reads_no_env_file(
     monkeypatch: pytest.MonkeyPatch, env_files: tuple[Path, Path], app_env: str
 ) -> None:
-    env_files[1].write_text("ARTLOUPE_KEYCHAIN_SERVICE=svc\n")
+    env_files[1].write_text(
+        "ARTLOUPE_KEYCHAIN_SERVICE=svc\n"
+        "ARTLOUPE_RETRIEVAL_BACKEND=pgvector\n"
+        "ARTLOUPE_LEARNING_DATABASE_URL=postgresql://local\n"
+    )
     monkeypatch.setenv("APP_ENV", app_env)
     assert get_settings().artloupe_keychain_service is None
+    learning = get_learning_settings()
+    assert learning.artloupe_retrieval_backend == "files"
+    assert learning.artloupe_learning_database_url is None
 
 
 # --- The process environment is never a source ----------------------------------------------
@@ -283,6 +313,41 @@ def test_the_file_path_is_configurable(monkeypatch: pytest.MonkeyPatch, tmp_path
     mounted.write_text("sk-ant-configured\n")
     monkeypatch.setenv("ANTHROPIC_API_KEY_FILE", str(mounted))
     assert get_anthropic_api_key() == "sk-ant-configured"
+
+
+@pytest.mark.parametrize(
+    ("name", "getter"),
+    [
+        ("ANTHROPIC_API_KEY_FILE", get_anthropic_api_key),
+        ("OPENAI_API_KEY_FILE", get_openai_api_key),
+        ("PEXELS_API_KEY_FILE", get_pexels_api_key),
+    ],
+)
+def test_provider_key_file_paths_are_loaded_locally(
+    env_files: tuple[Path, Path], tmp_path: Path, name, getter
+) -> None:
+    secret = tmp_path / "provider key"
+    secret.write_text("synthetic-key\n")
+    env_files[0].write_text(f"{name}=/missing\n")
+    env_files[1].write_text(f'{name}="{secret}"\n')
+
+    assert getter() == "synthetic-key"
+    assert name not in os.environ
+
+
+@pytest.mark.parametrize("app_env", ["local", "production"])
+def test_process_path_overrides_dotenv(
+    monkeypatch: pytest.MonkeyPatch, env_files: tuple[Path, Path], tmp_path: Path, app_env: str
+) -> None:
+    secret = tmp_path / "key"
+    secret.write_text("synthetic-key\n")
+    env_files[1].write_text("PEXELS_API_KEY_FILE=/missing\n")
+    monkeypatch.setenv("APP_ENV", app_env)
+    if app_env == "production":
+        assert get_pexels_api_key() is None
+    monkeypatch.setenv("PEXELS_API_KEY_FILE", str(secret))
+
+    assert get_pexels_api_key() == "synthetic-key"
 
 
 def test_a_configured_path_that_is_missing_fails_loudly(

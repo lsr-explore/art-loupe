@@ -15,6 +15,7 @@ from psycopg.types.json import Jsonb
 from artloupe.agent.learning.models import Citation, Passage
 from artloupe.agent.learning.retrieval import CorpusUnavailable, Index
 from artloupe.config import require_secret
+from artloupe.config.learning import get_learning_settings
 
 MODEL = "text-embedding-3-small"
 DIMENSIONS = 1536
@@ -22,8 +23,15 @@ DIMENSIONS = 1536
 
 @contextmanager
 def connection(*, writer=False):
-    name = "ARTLOUPE_LEARNING_INGEST_DATABASE_URL" if writer else "ARTLOUPE_LEARNING_DATABASE_URL"
-    dsn = require_secret(name, non_production_value=os.environ.get(name))
+    if writer:
+        name = "ARTLOUPE_LEARNING_INGEST_DATABASE_URL"
+        dsn = require_secret(name, non_production_value=os.environ.get(name))
+    else:
+        local_url = get_learning_settings().artloupe_learning_database_url
+        dsn = require_secret(
+            "ARTLOUPE_LEARNING_DATABASE_URL",
+            non_production_value=local_url.get_secret_value() if local_url else None,
+        )
     # A connection per operation avoids sharing transactions across FastAPI worker threads.
     # Cloud Run concurrency/max-instances must bound aggregate connections (see runbook).
     with psycopg.connect(dsn, connect_timeout=3) as conn:
