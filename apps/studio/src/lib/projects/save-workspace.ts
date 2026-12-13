@@ -1,6 +1,8 @@
 'use server';
 
 import { getAccessToken } from '@artloupe/auth/server';
+import { getLocale } from 'next-intl/server';
+import { revalidatePath } from 'next/cache';
 import { z } from 'zod';
 
 import { env } from '@/env';
@@ -36,9 +38,11 @@ export const markOpened = async (id: string) => {
 export const saveWorkspace = async (id: string, revision: number, workspace: Workspace) => {
   const parsed = workspaceSchema.safeParse(workspace);
   if (!parsed.success || !Number.isSafeInteger(revision)) return false;
-  return patch(
+  const ok = await patch(
     id,
     { workspace: parsed.data, workspace_revision: revision + 1 },
     '&workspace_revision=eq.' + revision,
   );
+  if (ok) revalidatePath(`/${await getLocale()}/projects/${id}`);
+  return ok;
 };

@@ -159,6 +159,33 @@ describe('reopened completed projects', () => {
     expect(FakeEventSource.instances).toHaveLength(0);
     expect(fetchMock).not.toHaveBeenCalled();
   });
+
+  it('opens a sidebar study in place and restores the selected tab and focus on close', () => {
+    render(
+      <NextIntlClientProvider locale="en" messages={messages}>
+        <RunPanel
+          projectId={PROJECT_ID}
+          initialRunId={RUN_ID}
+          initialResult={PLANNED_RUN_RESULT}
+          referenceView={<p>Original project reference</p>}
+        />
+      </NextIntlClientProvider>,
+    );
+    fireEvent.click(screen.getByRole('tab', { name: 'Materials' }));
+    const thumbnail = screen.getByRole('button', { name: 'Open study · Grayscale' });
+
+    fireEvent.click(thumbnail);
+
+    expect(screen.getByRole('heading', { level: 2, name: 'Grayscale' })).toHaveFocus();
+    expect(screen.getByText('Original project reference')).toBeVisible();
+    expect(screen.queryByRole('tablist')).not.toBeInTheDocument();
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /side by side/i })).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Close study' }));
+    expect(screen.getByRole('tab', { name: 'Materials' })).toHaveAttribute('aria-selected', 'true');
+    expect(thumbnail).toHaveFocus();
+  });
 });
 
 // @trace flow=plan.synthesis category=functionality

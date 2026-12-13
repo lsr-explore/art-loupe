@@ -47,13 +47,13 @@ export const ToolCatalog = ({
               );
               const style =
                 'grid content-start gap-2 rounded-xl border bg-card p-5 text-left transition hover:border-primary disabled:opacity-60';
-              return onSelect ? (
+              return onSelect || unavailable ? (
                 <button
                   type="button"
                   key={tool}
                   className={style}
                   disabled={unavailable}
-                  onClick={() => onSelect(tool)}
+                  onClick={() => onSelect?.(tool)}
                 >
                   {content}
                 </button>

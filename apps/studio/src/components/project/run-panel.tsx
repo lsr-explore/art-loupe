@@ -13,7 +13,7 @@
 import { Alert, AlertDescription, AlertTitle } from '@artloupe/fascia/components/ui/alert';
 import { Button } from '@artloupe/fascia/components/ui/button';
 import { useTranslations } from 'next-intl';
-import { useEffect, useReducer, useState } from 'react';
+import { useEffect, useReducer, useState, type ReactNode } from 'react';
 
 import { markOpened } from '@/lib/projects/save-workspace';
 import type { Workspace } from '@/lib/projects/workspace';
@@ -27,8 +27,6 @@ import {
   type StartRunResponse,
 } from '@/lib/runs/run-contract';
 
-import { PlanSummary } from './plan-summary';
-import { RoutingSummary } from './routing-summary';
 import { IDLE, applyInvalidStream, applyRunEvent, following, type RunView } from './run-view';
 import { Studies, type StudioProps } from './studies';
 
@@ -68,6 +66,7 @@ const ordered = (nodes: RunView['nodes']) => {
 
 interface RunPanelProps extends StudioProps {
   projectId: string;
+  referenceView?: ReactNode;
   /** The project's latest run, if the page found one. */
   initialRunId: string | null;
   initialResult?: RunResult;
@@ -76,6 +75,7 @@ interface RunPanelProps extends StudioProps {
 
 export const RunPanel = ({
   projectId,
+  referenceView,
   initialRunId,
   initialResult,
   previousResult,
@@ -205,12 +205,17 @@ export const RunPanel = ({
 
   return (
     <section aria-labelledby="run-heading" className="flex min-w-0 flex-col gap-6">
-      <h2 id="run-heading" className="text-lg font-semibold">
+      <h2 id="run-heading" className="sr-only">
         {tr('title')}
       </h2>
 
       {/* `<output>` carries the status role natively; `aria-live` is restated for older AT. */}
-      <output aria-live="polite" className="text-sm text-muted-foreground">
+      <output
+        aria-live="polite"
+        className={
+          announcement ? 'rounded-lg border bg-card px-4 py-3 text-sm font-medium' : 'sr-only'
+        }
+      >
         {announcement}
       </output>
 
@@ -265,25 +270,10 @@ export const RunPanel = ({
           result={result}
           busy={view.phase === 'starting' || view.phase === 'running'}
           update={start}
+          referenceView={referenceView}
         />
-      ) : null}
-
-      {result ? (
-        <details className="rounded-lg border p-4">
-          <summary className="cursor-pointer font-medium">{tr('routingDetails')}</summary>
-          <div className="pt-4">
-            <RoutingSummary routing={result.routing} />
-          </div>
-        </details>
-      ) : null}
-
-      {/* A run recorded before plans existed has none; it still shows its routing. */}
-      {result?.plan ? (
-        <PlanSummary outcome={result.plan} />
       ) : (
-        <h2 id="plan-heading" className="text-xl font-medium">
-          {studio('plan')}
-        </h2>
+        <div className="max-w-sm">{referenceView}</div>
       )}
     </section>
   );

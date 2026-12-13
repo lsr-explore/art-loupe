@@ -34,9 +34,15 @@ export const POST = async (
 
   if (!env.ARTLOUPE_AGENT_URL) return agentUnavailable();
 
-  const selection = request.body
-    ? selectionSchema.safeParse(await request.json().catch(() => null))
-    : null;
+  // Next can supply a stream even for a POST with no bytes.
+  let preferences: unknown;
+  try {
+    const body = await request.text();
+    if (body !== '') preferences = JSON.parse(body);
+  } catch {
+    return new Response(null, { status: 400 });
+  }
+  const selection = preferences === undefined ? null : selectionSchema.safeParse(preferences);
   if (selection && !selection.success) return new Response(null, { status: 400 });
   let response: Response;
   try {

@@ -180,6 +180,10 @@
         "policy_violation": "Policy"
       },
       "materialsTitle": "Materials",
+      "planTab": "Plan",
+      "reviewTab": "Review",
+      "print": "Print / Save as PDF",
+      "preparingPrint": "Preparing images…",
       "noMaterials": "The plan lists no materials.",
       "category": {
         "surface": "Surface",
@@ -384,8 +388,9 @@
     "strength": "Study opacity",
     "levels": "Value bands (shared by map and shapes)",
     "shadows": "Shadow gamma",
-    "compare": "Show original",
-    "result": "Show study",
+    "openStudy": "Open study · {tool}",
+    "closeStudy": "Close study",
+    "preview": "Study preview",
     "recommended": "Agent recommendation",
     "added": "Added by you",
     "edited": "Adjusted by you",

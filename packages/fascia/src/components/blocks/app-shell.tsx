@@ -13,6 +13,7 @@ export interface AppShellLabels extends AppHeaderLabels, AppSidebarLabels {
 
 interface AppShellProps {
   labels: AppShellLabels;
+  headerRowClassName?: string;
   /** Locale-aware `Link` from the app's `@/i18n/navigation`. */
   linkComponent: LinkComponent;
   homeHref?: string;
@@ -54,6 +55,7 @@ const MAIN_ID = 'main-content';
  */
 export const AppShell = ({
   labels,
+  headerRowClassName,
   linkComponent,
   homeHref,
   orgHref,
@@ -74,6 +76,7 @@ export const AppShell = ({
     </a>
     <AppHeader
       labels={labels}
+      rowClassName={headerRowClassName}
       linkComponent={linkComponent}
       homeHref={homeHref}
       orgHref={orgHref}

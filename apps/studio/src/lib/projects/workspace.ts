@@ -1,5 +1,7 @@
 import { z } from 'zod';
 
+import type { RunResult } from '@/lib/runs/run-contract';
+
 export const tools = [
   'grayscale',
   'value_map',
@@ -21,6 +23,38 @@ export const workspaceSchema = selectionSchema.extend({
   recommended: z.partialRecord(z.enum(tools), z.string().max(3000)),
 });
 export type Workspace = z.infer<typeof workspaceSchema>;
+
+export const initialWorkspace = (result: RunResult): Workspace => {
+  const selected = result.routing.manifest.selected;
+  return {
+    tools: selected.map((item) => item.tool),
+    levels: 5,
+    shadows: 45,
+    notes: '',
+    strength: {},
+    recommended: Object.fromEntries(selected.map((item) => [item.tool, item.reason ?? ''])),
+  };
+};
+
+export const studyUrl = (
+  projectId: string,
+  tool: Tool,
+  workspace: Workspace,
+  result: RunResult,
+) => {
+  const artifact = result.artifacts.find((item) => item.tool === tool);
+  const params = new URLSearchParams({
+    levels: String(workspace.levels),
+    shadows: String(workspace.shadows),
+    strength: String(workspace.strength[tool] ?? 100),
+  });
+  if (artifact) {
+    params.set('version', artifact.tool_version);
+    params.set('checksum', artifact.source_checksum);
+  }
+  return '/api/projects/' + projectId + '/artifacts/' + tool + '?' + params;
+};
+
 export const projectName = (
   title: string | null | undefined,
   filename: string | null | undefined,

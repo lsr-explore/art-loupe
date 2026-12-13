@@ -180,6 +180,10 @@
         "policy_violation": "Política"
       },
       "materialsTitle": "Materiales",
+      "planTab": "Plan",
+      "reviewTab": "Revisión",
+      "print": "Imprimir / Guardar como PDF",
+      "preparingPrint": "Preparando las imágenes…",
       "noMaterials": "El plan no incluye materiales.",
       "category": {
         "surface": "Superficie",
@@ -384,8 +388,9 @@
     "strength": "Opacidad del estudio",
     "levels": "Bandas de valor (mapa y formas)",
     "shadows": "Gamma de sombras",
-    "compare": "Ver original",
-    "result": "Ver estudio",
+    "openStudy": "Abrir estudio · {tool}",
+    "closeStudy": "Cerrar estudio",
+    "preview": "Vista previa del estudio",
     "recommended": "Recomendación del agente",
     "added": "Añadido por ti",
     "edited": "Ajustado por ti",

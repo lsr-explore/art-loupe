@@ -13,12 +13,14 @@ export const ArtifactCard = ({
   tool,
   customUrl,
   description,
+  onOpen,
 }: {
   projectId: string;
   artifact: Artifact | undefined;
   tool: Artifact['tool'];
   customUrl?: string;
   description?: string;
+  onOpen?: (trigger: HTMLButtonElement) => void;
 }) => {
   const studio = useTranslations('studio');
   const tr = useTranslations('project.artifacts');
@@ -39,7 +41,7 @@ export const ArtifactCard = ({
             <p>{tr('failed')}</p>
             <button
               type="button"
-              className="min-h-11 underline"
+              className="min-h-11 underline print:hidden"
               onClick={() => {
                 setStatus('loading');
                 setAttempt((value) => value + 1);
@@ -49,7 +51,7 @@ export const ArtifactCard = ({
             </button>
           </div>
         ) : (
-          <div className="flex w-full flex-col gap-2">
+          <div className="relative flex w-full flex-col gap-2">
             {status === 'loading' ? (
               <span className="text-sm text-muted-foreground">{tr('loading')}</span>
             ) : null}
@@ -64,6 +66,14 @@ export const ArtifactCard = ({
               onLoad={() => setStatus('ready')}
               onError={() => setStatus('failed')}
             />
+            {onOpen ? (
+              <button
+                type="button"
+                aria-label={studio('openStudy', { tool: name })}
+                className="absolute inset-0 cursor-pointer rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring print:hidden"
+                onClick={(event) => onOpen(event.currentTarget)}
+              />
+            ) : null}
           </div>
         )}
       </div>
@@ -90,7 +100,7 @@ export const ArtifactCard = ({
             ) : null}
           </details>
         ) : null}
-        <div className="mt-auto flex flex-wrap gap-4 text-sm">
+        <div className="mt-auto flex flex-wrap gap-4 text-sm print:hidden">
           <a
             href={url}
             target="_blank"

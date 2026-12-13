@@ -47,7 +47,6 @@ const ProjectPage = async ({ params, searchParams }: ProjectPageProps) => {
   }
 
   const tp = await getTranslations('project');
-  const learning = await getTranslations('learning');
 
   if (token.state === 'expired') {
     return (
@@ -89,7 +88,6 @@ const ProjectPage = async ({ params, searchParams }: ProjectPageProps) => {
   const { project } = read;
   const query = await searchParams;
   const requested = tools.find((tool) => tool === query?.tool);
-  const studio = await getTranslations('studio');
   const medium = await getTranslations('intake.media');
   const skills = await getTranslations('intake.skills');
   const intent = project.intent;
@@ -106,64 +104,57 @@ const ProjectPage = async ({ params, searchParams }: ProjectPageProps) => {
         {tp('backToProjects')}
       </Link>
       <div className="flex flex-col gap-1">
-        <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
+        <h1 className="text-2xl font-bold tracking-tight sm:text-3xl print:mb-4" data-print-part>
           {project.title || mediumName || tp('title')}
         </h1>
         {!project.latestRun ? (
           <p className="text-sm text-muted-foreground">{tp('planPending')}</p>
         ) : null}
-        <nav aria-label={tp('title')} className="flex gap-5 py-3 text-sm font-medium text-primary">
-          <a href="#reference">{studio('reference')}</a>
-          <a href="#run-heading">{studio('studies')}</a>
-          <a href="#plan-heading">{studio('plan')}</a>
-        </nav>
       </div>
 
-      <div className="grid gap-8 lg:grid-cols-[minmax(0,18rem)_minmax(0,1fr)] lg:items-start">
-        <figure id="reference" className="flex flex-col gap-2 lg:sticky lg:top-6">
-          {project.original ? (
-            // A plain <img>: the bytes come from the app's own image route, already private and
-            // cached, and `next/image` would add a second, public cache in front of them.
-            // oxlint-disable-next-line nextjs/no-img-element
-            <img
-              src={`/api/images/${project.original.storageKey}`}
-              alt={tp('photoAlt')}
-              width={project.original.widthPx}
-              height={project.original.heightPx}
-              className="max-h-[65vh] w-full rounded-md border bg-muted/30 object-contain"
-            />
-          ) : (
-            <p className="text-sm text-muted-foreground">{tp('noOriginal')}</p>
-          )}
-          <figcaption className="text-xs text-muted-foreground">{tp('referenceLabel')}</figcaption>
-          <p className="font-medium">{[mediumName, time, level].filter(Boolean).join(' · ')}</p>
-          {typeof intent?.goal === 'string' ? (
-            <p className="max-h-36 overflow-auto break-words text-sm">{intent.goal}</p>
-          ) : null}
-        </figure>
-
-        <RunPanel
-          key={project.latestRun?.runId ?? project.projectId}
-          projectId={project.projectId}
-          {...(project.original ? { reference: '/api/images/' + project.original.storageKey } : {})}
-          {...(requested ? { requested } : {})}
-          {...(project.workspace
-            ? { workspace: project.workspace, revision: project.revision ?? 0 }
-            : {})}
-          {...(project.previousResult ? { previousResult: project.previousResult } : {})}
-          initialRunId={project.latestRun?.runId ?? null}
-          {...(project.latestRun?.result ? { initialResult: project.latestRun.result } : {})}
-        />
-      </div>
-
-      <Link href="/learn" className="inline-flex min-h-11 items-center underline">
-        {learning('link')}
-      </Link>
-      <div>
-        <Link className="text-sm underline underline-offset-4" href="/projects/new">
-          {tp('startAnother')}
-        </Link>
-      </div>
+      <RunPanel
+        key={`${project.latestRun?.runId ?? project.projectId}:${requested ?? ''}`}
+        projectId={project.projectId}
+        referenceView={
+          <figure
+            id="reference"
+            className="flex flex-col gap-2 print:mb-4 print:break-inside-avoid"
+            data-print-part
+          >
+            {project.original ? (
+              // A plain <img>: the bytes come from the app's own image route, already private and
+              // cached, and `next/image` would add a second, public cache in front of them.
+              // oxlint-disable-next-line nextjs/no-img-element
+              <img
+                src={`/api/images/${project.original.storageKey}`}
+                alt={tp('photoAlt')}
+                width={project.original.widthPx}
+                height={project.original.heightPx}
+                className="max-h-64 w-full rounded-md border bg-muted/30 object-contain"
+              />
+            ) : (
+              <p className="text-sm text-muted-foreground">{tp('noOriginal')}</p>
+            )}
+            <figcaption className="text-xs text-muted-foreground">
+              {tp('referenceLabel')}
+            </figcaption>
+            <p className="font-medium">{[mediumName, time, level].filter(Boolean).join(' · ')}</p>
+            {typeof intent?.goal === 'string' ? (
+              <p className="max-h-36 overflow-auto break-words text-sm print:max-h-none print:overflow-visible">
+                {intent.goal}
+              </p>
+            ) : null}
+          </figure>
+        }
+        {...(project.original ? { reference: '/api/images/' + project.original.storageKey } : {})}
+        {...(requested ? { requested } : {})}
+        {...(project.workspace
+          ? { workspace: project.workspace, revision: project.revision ?? 0 }
+          : {})}
+        {...(project.previousResult ? { previousResult: project.previousResult } : {})}
+        initialRunId={project.latestRun?.runId ?? null}
+        {...(project.latestRun?.result ? { initialResult: project.latestRun.result } : {})}
+      />
     </div>
   );
 };

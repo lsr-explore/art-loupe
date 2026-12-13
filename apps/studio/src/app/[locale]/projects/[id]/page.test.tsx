@@ -30,9 +30,13 @@ vi.mock('@/env', () => ({
 
 // The panel is a client component with its own suite. Here it is a marker that records its props.
 vi.mock('@/components/project/run-panel', () => ({
-  RunPanel: (props: { projectId: string; initialRunId: string | null }) => {
+  RunPanel: (props: {
+    projectId: string;
+    initialRunId: string | null;
+    referenceView?: React.ReactNode;
+  }) => {
     runPanel(props);
-    return <section aria-label="run panel" />;
+    return <section aria-label="run panel">{props.referenceView}</section>;
   },
 }));
 
@@ -90,6 +94,10 @@ describe('Project page', () => {
     expect(photo).toHaveAttribute('src', `/api/images/owner/${PROJECT_ID}/${'a'.repeat(64)}`);
     expect(photo).toHaveAttribute('width', '1600');
     expect(photo).toHaveAttribute('height', '1200');
+    expect(
+      screen.queryByRole('link', { name: /ask the learning assistant/i }),
+    ).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /start another project/i })).not.toBeInTheDocument();
   });
 
   it('says what analysing the reference will produce', async () => {

@@ -84,6 +84,7 @@ const LocaleLayout = async ({ children, params }: LocaleLayoutProps) => {
         >
           <NextIntlClientProvider messages={messages}>
             <AppShell
+              headerRowClassName="max-w-7xl sm:px-6"
               // "Companion sections" beats the shared "Sections" when the surface
               // has a name of its own; the shell takes labels as props precisely so
               // an app can be more specific than the default.

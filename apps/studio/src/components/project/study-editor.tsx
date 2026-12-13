@@ -4,71 +4,51 @@ import { Button } from '@artloupe/fascia/components/ui/button';
 import { useTranslations } from 'next-intl';
 import { useEffect, useRef, useState } from 'react';
 
-import type { Workspace, Tool } from '@/lib/projects/workspace';
+import { studyUrl, type Tool, type Workspace } from '@/lib/projects/workspace';
 import type { RunResult } from '@/lib/runs/run-contract';
-
-import { ToolCatalog } from './tool-catalog';
-
-export const studyUrl = (
-  projectId: string,
-  tool: Tool,
-  workspace: Workspace,
-  result: RunResult,
-) => {
-  const artifact = result.artifacts.find((item) => item.tool === tool);
-  const params = new URLSearchParams({
-    levels: String(workspace.levels),
-    shadows: String(workspace.shadows),
-    strength: String(workspace.strength[tool] ?? 100),
-  });
-  if (artifact) {
-    params.set('version', artifact.tool_version);
-    params.set('checksum', artifact.source_checksum);
-  }
-  return '/api/projects/' + projectId + '/artifacts/' + tool + '?' + params;
-};
 
 type EditorProps = {
   projectId: string;
-  reference: string;
-  initial: Tool | 'catalog';
+  tool: Tool;
   workspace: Workspace;
-  result: RunResult;
   close: () => void;
   apply: (next: Workspace) => Promise<boolean>;
+  result: RunResult;
 };
-export const StudyEditor = ({
-  projectId,
-  reference,
-  initial,
-  workspace,
-  result,
-  close,
-  apply,
-}: EditorProps) => {
-  const dialog = useRef<HTMLDialogElement>(null);
-  const [tool, setTool] = useState<Tool | 'catalog'>(initial);
+
+export const StudyEditor = ({ projectId, tool, workspace, close, apply, result }: EditorProps) => {
+  const heading = useRef<HTMLHeadingElement>(null);
+  useEffect(() => heading.current?.focus(), []);
   const [draft, setDraft] = useState(workspace);
-  const [original, setOriginal] = useState(false);
-  const [ready, setReady] = useState(''),
-    [failed, setFailed] = useState('');
-  const [saving, setSaving] = useState(false),
-    [error, setError] = useState(false);
-  const studio = useTranslations('studio'),
-    name = useTranslations('project.tools'),
-    artifact = useTranslations('project.artifacts');
-  useEffect(() => {
-    const element = dialog.current;
-    element?.showModal();
-    return () => element?.close();
-  }, []);
-  const url = tool === 'catalog' ? '' : studyUrl(projectId, tool, draft, result);
-  // Each rendered preview runs the image pipeline. Wait for the slider to settle.
+  const [ready, setReady] = useState('');
+  const [failed, setFailed] = useState('');
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState(false);
+  const studio = useTranslations('studio');
+  const name = useTranslations('project.tools');
+  const artifact = useTranslations('project.artifacts');
+  const url = studyUrl(projectId, tool, draft, result);
+
+  // Each preview runs the image pipeline. Wait for slider input to settle.
   const [preview, setPreview] = useState(url);
   useEffect(() => {
     const timer = setTimeout(() => setPreview(url), 200);
     return () => clearTimeout(timer);
   }, [url]);
+
+  const save = async () => {
+    setSaving(true);
+    setError(false);
+    const tools = draft.tools.includes(tool) ? draft.tools : [...draft.tools, tool];
+    const ok = await apply({ ...draft, tools });
+    if (ok) {
+      close();
+    } else {
+      setSaving(false);
+      setError(true);
+    }
+  };
+
   const range = (
     label: string,
     min: number,
@@ -85,112 +65,94 @@ export const StudyEditor = ({
         min={min}
         max={max}
         value={value}
+        disabled={saving}
         onChange={(event) => onChange(event.target.valueAsNumber)}
         className="w-full accent-primary"
       />
     </label>
   );
+
   return (
-    <dialog
-      ref={dialog}
-      onCancel={close}
-      aria-labelledby="tool-title"
-      className="fixed inset-0 m-auto max-h-[94dvh] w-[96vw] max-w-7xl overflow-auto rounded-xl bg-background text-foreground shadow-xl backdrop:bg-black/60"
-    >
-      <header className="flex items-center justify-between gap-2 border-b bg-card p-4">
-        <h2 id="tool-title" className="text-xl font-semibold">
-          {tool === 'catalog' ? studio('add') : name(tool)}
+    <section aria-labelledby="study-editor-heading" className="grid min-w-0 gap-5 print:hidden">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h2
+          ref={heading}
+          id="study-editor-heading"
+          tabIndex={-1}
+          className="text-2xl font-semibold focus:outline-none"
+        >
+          {name(tool)}
         </h2>
-        <Button variant="outline" onClick={close}>
-          {studio('close')}
+        <Button type="button" variant="outline" disabled={saving} onClick={close}>
+          {studio('closeStudy')}
         </Button>
-      </header>
-      {tool === 'catalog' ? (
-        <div className="mx-auto max-w-4xl p-5">
-          <ToolCatalog face={result.routing.gate.face_found} onSelect={setTool} />
-        </div>
-      ) : (
-        <div className="grid lg:grid-cols-[18rem_minmax(0,1fr)]">
-          <div className="flex min-h-60 flex-col items-center justify-center gap-3 bg-muted p-3 lg:col-start-2 lg:row-start-1 lg:min-h-[65vh]">
-            {failed === url && !original ? <p role="alert">{artifact('failed')}</p> : null}
-            {ready !== url && failed !== url ? <output>{artifact('loading')}</output> : null}
+      </div>
+      <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_minmax(0,16rem)]">
+        <section aria-label={studio('preview')} className="min-w-0">
+          <figure className="min-w-0 overflow-hidden rounded-xl border bg-card">
+            {failed === url ? (
+              <p className="p-4" role="alert">
+                {artifact('failed')}
+              </p>
+            ) : null}
+            {ready !== url && failed !== url ? (
+              <output className="block px-3 py-2 text-sm">{artifact('loading')}</output>
+            ) : null}
             {/* oxlint-disable-next-line nextjs/no-img-element */}
             <img
               key={preview}
-              src={preview || undefined}
-              hidden={original || failed === url}
+              src={preview}
+              hidden={failed === url}
               alt={name(tool)}
               onLoad={() => {
                 setReady(preview);
                 setFailed('');
               }}
               onError={() => setFailed(preview)}
-              className="max-h-[49dvh] w-full object-contain lg:max-h-[66dvh]"
+              className="max-h-[65dvh] w-full bg-muted object-contain"
             />
-            {original ? (
-              // oxlint-disable-next-line nextjs/no-img-element
-              <img
-                src={reference}
-                alt={studio('reference')}
-                className="max-h-[49dvh] w-full object-contain lg:max-h-[66dvh]"
-              />
-            ) : null}
-            <Button
-              variant="outline"
-              aria-pressed={original}
-              onClick={() => setOriginal(!original)}
-            >
-              {original ? studio('result') : studio('compare')}
-            </Button>
-          </div>
-          <div className="flex flex-col gap-5 bg-card p-5 lg:col-start-1 lg:row-start-1">
-            <p className="text-sm">{studio(tool)}</p>
-            {tool === 'value_map' || tool === 'value_shapes' || tool === 'outline' ? (
-              <details open className="border-t pt-4">
-                <summary className="cursor-pointer font-medium">{studio('settings')}</summary>
-                {tool === 'outline'
-                  ? range(studio('shadows'), 10, 100, draft.shadows, (shadows) =>
-                      setDraft({ ...draft, shadows }),
-                    )
-                  : range(studio('levels'), 2, 10, draft.levels, (levels) =>
-                      setDraft({ ...draft, levels }),
-                    )}
-              </details>
-            ) : null}
+            <figcaption className="p-3 text-sm font-medium">{name(tool)}</figcaption>
+          </figure>
+        </section>
+        <section
+          aria-label={studio('settings')}
+          className="flex min-w-0 flex-col gap-5 rounded-xl border bg-card p-5"
+        >
+          <p className="text-sm">{studio(tool)}</p>
+          {tool === 'value_map' || tool === 'value_shapes' || tool === 'outline' ? (
             <details open className="border-t pt-4">
-              <summary className="cursor-pointer font-medium">{studio('view')}</summary>
-              {range(studio('strength'), 10, 100, draft.strength[tool] ?? 100, (value) =>
-                setDraft({ ...draft, strength: { ...draft.strength, [tool]: value } }),
-              )}
+              <summary className="cursor-pointer font-medium">{studio('settings')}</summary>
+              {tool === 'outline'
+                ? range(studio('shadows'), 10, 100, draft.shadows, (shadows) =>
+                    setDraft({ ...draft, shadows }),
+                  )
+                : range(studio('levels'), 2, 10, draft.levels, (levels) =>
+                    setDraft({ ...draft, levels }),
+                  )}
             </details>
-            {error ? <p role="alert">{studio('failed')}</p> : null}
-            <Button
-              disabled={saving || preview !== url || ready !== url || failed === url}
-              onClick={async () => {
-                setSaving(true);
-                const ok = await apply({
-                  ...draft,
-                  tools: draft.tools.includes(tool) ? draft.tools : [...draft.tools, tool],
-                });
-                if (ok) close();
-                else {
-                  setSaving(false);
-                  setError(true);
-                }
-              }}
-            >
-              {studio('apply')}
-            </Button>
-            <a
-              href={url + '&download=1'}
-              download={tool + '.png'}
-              className="text-center text-sm underline"
-            >
-              {artifact('download')}
-            </a>
-          </div>
-        </div>
-      )}
-    </dialog>
+          ) : null}
+          <details open className="border-t pt-4">
+            <summary className="cursor-pointer font-medium">{studio('view')}</summary>
+            {range(studio('strength'), 10, 100, draft.strength[tool] ?? 100, (value) =>
+              setDraft({ ...draft, strength: { ...draft.strength, [tool]: value } }),
+            )}
+          </details>
+          {error ? <p role="alert">{studio('failed')}</p> : null}
+          <Button
+            disabled={saving || preview !== url || ready !== url || failed === url}
+            onClick={save}
+          >
+            {studio('apply')}
+          </Button>
+          <a
+            href={url + '&download=1'}
+            download={tool + '.png'}
+            className="text-center text-sm underline"
+          >
+            {artifact('download')}
+          </a>
+        </section>
+      </div>
+    </section>
   );
 };

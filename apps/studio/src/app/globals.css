@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
+@import "@artloupe/fascia/styles/print.css";
 
 /* Scan the shared UI library — it's symlinked under node_modules, which Tailwind
    skips by default, so its component classes wouldn't otherwise be generated. */
@@ -146,5 +147,68 @@
 
   html {
     @apply font-sans;
+  }
+}
+
+@media print {
+  /* Keep the plan, the reference and the saved studies in the page flow. */
+  body:has([data-print-plan])
+    :not(
+      [data-print-plan],
+      [data-print-plan] *,
+      [data-print-part],
+      [data-print-part] *,
+      :has([data-print-plan], [data-print-part])
+    ) {
+    display: none !important;
+  }
+
+  body :has([data-print-plan]),
+  body:has([data-print-plan]) :has([data-print-part]),
+  [data-print-plan] {
+    display: block;
+    width: auto;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  :is([data-print-plan], [data-print-part]) {
+    --primary: #000;
+    --muted-foreground: #333;
+    --card: #fff;
+    --border: #aaa;
+
+    color-scheme: light;
+    overflow-wrap: anywhere;
+  }
+
+  [data-print-plan] > * + *,
+  [data-print-plan] details > summary + * {
+    margin-block-start: 0.75rem;
+  }
+
+  @layer base {
+    [data-print-plan] [role="tabpanel"][hidden],
+    [data-plan-workspace][hidden] {
+      display: block !important;
+    }
+  }
+
+  [data-print-part] img {
+    max-height: 85mm;
+  }
+
+  :is([data-print-plan], [data-print-part]) details::details-content {
+    content-visibility: visible;
+  }
+
+  :is([data-print-plan], [data-print-part]) summary {
+    display: block;
+    break-after: avoid;
+  }
+
+  :is([data-print-plan], [data-print-part]) :is(h2, h3, h4, dt) {
+    break-after: avoid;
   }
 }
