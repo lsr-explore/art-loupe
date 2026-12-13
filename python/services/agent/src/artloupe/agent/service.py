@@ -46,7 +46,7 @@ from artloupe.agent.jobs import cancel_pending_runs, dispatch_run, run_job
 from artloupe.agent.learning.routes import router as learning_router
 from artloupe.agent.ops_db import close_ops_pool
 from artloupe.agent.ops_routes import router as ops_router
-from artloupe.agent.resources import RunResources
+from artloupe.agent.resources import RunResources, StudySelection
 from artloupe.agent.state import RunState
 from artloupe.agent.stream import closes_at, follow, fully_consumed, parse_cursor
 from artloupe.auth.dependencies import CurrentUser, HttpClient, auth_lifespan
@@ -157,7 +157,7 @@ class HealthResponse(BaseModel):
 
 
 class RunRequest(BaseModel):
-    """What a caller may say about a run: which project. Nothing else.
+    """What a caller may say about a run: which project and optional study preferences.
 
     `extra="forbid"` so that a body naming an owner or a run id is refused outright rather than
     silently ignored. Ignoring it would be safe today and would stop being safe the day someone
@@ -167,6 +167,7 @@ class RunRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     project_id: UUID
+    selection: StudySelection | None = None
 
 
 class RunAccepted(BaseModel):
@@ -223,7 +224,9 @@ async def create_run(request: RunRequest, user: CurrentUser, client: HttpClient)
             log=log,
             guards=guards,
             resources=RunResources(
-                api=ArtistApi(user.access_token, client=client), director=director
+                api=ArtistApi(user.access_token, client=client),
+                director=director,
+                selection=request.selection,
             ),
         )
     )

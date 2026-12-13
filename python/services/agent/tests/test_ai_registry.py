@@ -302,3 +302,23 @@ async def test_openai_structured_text(monkeypatch, task):
     assert result.text == "{}"
     assert result.usage.input_tokens == 5
     assert result.usage.cache_read_input_tokens == 3
+
+
+async def test_artist_selection_controls_the_next_run(monkeypatch, detector):
+    from artloupe.agent.resources import StudySelection
+
+    monkeypatch.setenv("LLM_MODE", "mock")
+    selection = StudySelection(tools=["outline", "value_map"], levels=3, shadows=65)
+    result = await execute_run(
+        build_graph(),
+        {"run_id": "edited", "owner": OWNER, "project_id": PROJECT_ID, "node_trail": []},
+        run_id="edited",
+        owner=OWNER,
+        guards=RunGuards(40, 2, 60, 250000),
+        sink=InMemoryMetricsSink(),
+        resources=RunResources(api=FakeArtistApi(), selection=selection),
+    )
+    artifacts = result.state["artifacts"]
+    assert {item["tool"] for item in artifacts} == set(selection.tools)
+    assert artifacts[0]["parameters"]["levels"] == 3
+    assert result.state["plan"]["stages"]

@@ -5,6 +5,7 @@ const PAGE_SIZE = 24;
 const projectSchema = z.object({
   id: z.uuid(),
   title: z.string().nullable(),
+  last_opened_at: z.iso.datetime({ offset: true }).nullish(),
   created_at: z.iso.datetime({ offset: true }),
   intent: z.object({ medium: z.string(), time_budget_minutes: z.number() }).nullable(),
   source_images: z
@@ -34,7 +35,8 @@ export const readProjects = async ({
 }): Promise<ProjectLibrary> => {
   const current = Number.isSafeInteger(page) && page > 0 ? Math.min(page, 100_000) : 1;
   const query = new URLSearchParams({
-    select: 'id,title,created_at,intent,source_images(storage_key,original_filename),runs(status)',
+    select:
+      'id,title,created_at,last_opened_at,intent,source_images(storage_key,original_filename),runs(status)',
     order: 'created_at.desc,id.desc',
     limit: String(PAGE_SIZE + 1),
     offset: String((current - 1) * PAGE_SIZE),

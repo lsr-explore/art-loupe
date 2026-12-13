@@ -12,9 +12,13 @@ import 'server-only';
  */
 import { runResultSchema, type RunResult } from '@artloupe/schemas';
 
+import { workspaceSchema, type Workspace } from './workspace';
 export type ProjectRunStatus = 'queued' | 'running' | 'succeeded' | 'failed';
 
 export interface ProjectView {
+  workspace?: Workspace;
+  revision?: number;
+  title?: string;
   projectId: string;
   /** Raw `ProjectIntent` JSON, as stored. `null` before intake has been submitted. */
   intent: Record<string, unknown> | null;
@@ -68,7 +72,7 @@ export const readProject = async ({
 
   const id = encodeURIComponent(projectId);
   const [projects, originals, runs] = await Promise.all([
-    select(`projects?id=eq.${id}&select=id,intent`),
+    select(`projects?id=eq.${id}&select=id,intent,title,workspace,workspace_revision`),
     select(`source_images?project_id=eq.${id}&select=storage_key,width_px,height_px`),
     select(`runs?project_id=eq.${id}&select=id,status,result&order=created_at.desc&limit=1`),
   ]);
@@ -101,6 +105,13 @@ export const readProject = async ({
     ok: true,
     project: {
       projectId: String(project.id),
+      ...(typeof project.title === 'string' ? { title: project.title } : {}),
+      ...(typeof project.workspace_revision === 'number'
+        ? { revision: project.workspace_revision }
+        : {}),
+      ...(workspaceSchema.safeParse(project.workspace).success
+        ? { workspace: workspaceSchema.parse(project.workspace) }
+        : {}),
       intent: (project.intent as Record<string, unknown> | null) ?? null,
       original:
         original === undefined

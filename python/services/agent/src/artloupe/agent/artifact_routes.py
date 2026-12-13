@@ -12,7 +12,7 @@ from fastapi.responses import Response
 from artloupe.agent.cache import cached_face, cached_perspective
 from artloupe.agent.resources import RunResources, decode_original, use_run_resources
 from artloupe.auth.dependencies import CurrentUser, HttpClient
-from artloupe.image_tools import head_from_face, make_plates
+from artloupe.image_tools import PlateParameters, head_from_face, make_plates
 from artloupe.persistence import ArtistApi
 
 router = APIRouter()
@@ -45,8 +45,12 @@ def encode_png(image):
     return data.tobytes()
 
 
-def render_plate(image, checksum, tool):
-    plates = make_plates(image, source_checksum=checksum)
+def render_plate(image, checksum, tool, levels=5, shadows=45):
+    plates = make_plates(
+        image,
+        source_checksum=checksum,
+        parameters=PlateParameters(levels=levels, shadow_gamma=shadows / 100),
+    )
     if tool == "grayscale":
         return encode_png(plates.grayscale.image), plates.grayscale.metadata
     if tool == "value_map":
@@ -67,6 +71,9 @@ async def artifact_image(
     user: CurrentUser,
     client: HttpClient,
     version: str | None = Query(default=None, max_length=512),
+    levels: int = Query(default=5, ge=2, le=10),
+    shadows: int = Query(default=45, ge=10, le=100),
+    strength: int = Query(default=100, ge=10, le=100),
     checksum: str | None = Query(default=None, max_length=64),
 ):
     """Read the project as its artist on every request, including after deletion or sign-out."""
@@ -81,7 +88,9 @@ async def artifact_image(
     image = await asyncio.to_thread(decode_original, data, checksum=source.checksum)
     with use_run_resources(RunResources(api=api, image=image)):
         if tool in {"grayscale", "value_map", "value_shapes", "outline"}:
-            png, metadata = await asyncio.to_thread(render_plate, image, source.checksum, tool)
+            png, metadata = await asyncio.to_thread(
+                render_plate, image, source.checksum, tool, levels, shadows
+            )
         else:
             canvas = image.copy()
             if tool == "perspective":
@@ -106,6 +115,11 @@ async def artifact_image(
                         color = (255, 220, 0) if element.claim == "measured" else (0, 220, 255)
                         draw_path(canvas, element.points, closed=element.closed, color=color)
             png = await asyncio.to_thread(encode_png, canvas)
+    if strength < 100:
+        study = cv2.imdecode(np.frombuffer(png, dtype=np.uint8), cv2.IMREAD_COLOR)
+        original = cv2.resize(image, (study.shape[1], study.shape[0]))
+        original = cv2.cvtColor(original, cv2.COLOR_GRAY2BGR) if original.ndim == 2 else original
+        png = encode_png(cv2.addWeighted(study, strength / 100, original, 1 - strength / 100, 0))
     if version is not None and version != metadata.tool_version:
         raise HTTPException(status_code=409, detail="This study requires a different tool version.")
     return Response(

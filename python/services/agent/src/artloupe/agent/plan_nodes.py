@@ -87,13 +87,22 @@ async def gather_lessons(state: RunState) -> dict[str, Any]:
     return {"lessons": list(lessons.values()), "node_trail": ["gather_lessons"]}
 
 
+def planning_intent(state: RunState) -> dict[str, Any]:
+    selection = run_resources().selection
+    return {
+        **state["intent"],
+        "selected_studies": [item["tool"] for item in state["routing"]["manifest"]["selected"]],
+        "artist_notes": selection.notes if selection else "",
+    }
+
+
 async def plan(state: RunState) -> dict[str, Any]:
     """Write the plan, or on revision write it again with the verdict in hand."""
     verdicts = [CriticVerdict.model_validate(entry) for entry in state.get("verdicts", [])]
     previous = ProjectPlan.model_validate(state["plan"]) if verdicts else None
     written, unresolved = await ask_planner(
         _model_client(),
-        intent=state["intent"],
+        intent=planning_intent(state),
         findings=VisualFindings.model_validate(state["findings"]),
         lessons=[CitedLesson.model_validate(entry) for entry in state["lessons"]],
         previous=previous,
@@ -111,7 +120,7 @@ async def critique(state: RunState) -> dict[str, Any]:
     """Judge the plan as it stands. The verdict is appended, so the first one is never lost."""
     verdict = await ask_critic(
         _model_client(),
-        intent=state["intent"],
+        intent=planning_intent(state),
         plan=ProjectPlan.model_validate(state["plan"]),
         findings=VisualFindings.model_validate(state["findings"]),
         measurements=state["measurements"],

@@ -12,6 +12,7 @@ import { NextResponse, type NextRequest } from 'next/server';
 import { env } from '@/env';
 import { agentUnavailable, notFound, unauthenticated } from '@/lib/api/responses';
 import { logger } from '@/lib/logger';
+import { selectionSchema } from '@/lib/projects/workspace';
 import { agentRequest } from '@/lib/runs/agent-request';
 import type { StartRunResponse } from '@/lib/runs/run-contract';
 
@@ -33,6 +34,10 @@ export const POST = async (
 
   if (!env.ARTLOUPE_AGENT_URL) return agentUnavailable();
 
+  const selection = request.body
+    ? selectionSchema.safeParse(await request.json().catch(() => null))
+    : null;
+  if (selection && !selection.success) return new Response(null, { status: 400 });
   let response: Response;
   try {
     response = await agentRequest({
@@ -40,7 +45,7 @@ export const POST = async (
       accessToken,
       path: '/runs',
       method: 'POST',
-      body: { project_id: id },
+      body: { project_id: id, ...(selection?.success ? { selection: selection.data } : {}) },
       signal: AbortSignal.any([request.signal, AbortSignal.timeout(AGENT_TIMEOUT_MS)]),
     });
   } catch (error) {
