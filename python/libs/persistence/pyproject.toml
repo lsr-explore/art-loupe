@@ -22,7 +22,7 @@ dependencies = [
   # The artist-scoped Supabase client (`artist_api`). Already in the lockfile through
   # artloupe-auth; declared here because this package imports it directly.
   "httpx>=0.28",
-  "langgraph-checkpoint-postgres>=2.0",
+  "langgraph-checkpoint-postgres>=3.1.3",
   # psycopg 3. `binary` ships a wheel so no local libpq/compiler is needed; `pool` provides
   # the AsyncConnectionPool the saver runs on.
   "psycopg[binary,pool]>=3.2",
