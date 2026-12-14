@@ -2,10 +2,10 @@
   "generated_by": "scripts/reports/traceability-report.mjs",
   "totals": {
     "tagged": {
-      "pytest": 542,
-      "vitest": 681,
-      "playwright": 41,
-      "all": 1264
+      "pytest": 574,
+      "vitest": 736,
+      "playwright": 42,
+      "all": 1352
     },
     "untagged": {
       "pytest": 0,
@@ -14,10 +14,10 @@
       "all": 0
     },
     "all": {
-      "pytest": 542,
-      "vitest": 681,
-      "playwright": 41,
-      "all": 1264
+      "pytest": 574,
+      "vitest": 736,
+      "playwright": 42,
+      "all": 1352
     }
   },
   "by_flow": {
@@ -48,18 +48,18 @@
         "a11y": 2,
         "security": 8,
         "privacy": 0,
-        "safety": 38,
+        "safety": 39,
         "data": 8,
         "performance": 0,
         "functionality": 4
       },
       "runners": {
-        "pytest": 38,
+        "pytest": 39,
         "vitest": 21,
         "playwright": 1
       },
-      "total": 60,
-      "parametrized": 8
+      "total": 61,
+      "parametrized": 11
     },
     "safety.untrusted-input": {
       "severity": "P0",
@@ -85,20 +85,20 @@
       "severity": "P1",
       "title": "Grayscale, value maps, and value-contour outlines from one pipeline",
       "counts": {
-        "a11y": 0,
+        "a11y": 1,
         "security": 0,
         "privacy": 0,
         "safety": 0,
         "data": 0,
         "performance": 0,
-        "functionality": 45
+        "functionality": 47
       },
       "runners": {
         "pytest": 45,
-        "vitest": 0,
+        "vitest": 3,
         "playwright": 0
       },
-      "total": 45,
+      "total": 48,
       "parametrized": 6
     },
     "analysis.geometry": {
@@ -191,14 +191,14 @@
         "safety": 1,
         "data": 1,
         "performance": 0,
-        "functionality": 23
+        "functionality": 27
       },
       "runners": {
-        "pytest": 17,
-        "vitest": 9,
+        "pytest": 18,
+        "vitest": 12,
         "playwright": 0
       },
-      "total": 26,
+      "total": 30,
       "parametrized": 3
     },
     "platform.agent-runtime": {
@@ -206,27 +206,27 @@
       "title": "Agent service transport, auth guard, and graph execution",
       "counts": {
         "a11y": 0,
-        "security": 80,
+        "security": 83,
         "privacy": 1,
         "safety": 0,
         "data": 3,
         "performance": 1,
-        "functionality": 68
+        "functionality": 87
       },
       "runners": {
-        "pytest": 153,
+        "pytest": 175,
         "vitest": 0,
         "playwright": 0
       },
-      "total": 153,
-      "parametrized": 18
+      "total": 175,
+      "parametrized": 23
     },
     "platform.auth": {
       "severity": "P1",
       "title": "Acknowledgement gate, sign-in, and the route guard",
       "counts": {
         "a11y": 5,
-        "security": 121,
+        "security": 122,
         "privacy": 0,
         "safety": 0,
         "data": 0,
@@ -235,10 +235,10 @@
       },
       "runners": {
         "pytest": 23,
-        "vitest": 99,
+        "vitest": 100,
         "playwright": 17
       },
-      "total": 139,
+      "total": 140,
       "parametrized": 4
     },
     "canvas.session-plan": {
@@ -286,20 +286,20 @@
       "title": "Upload, intake, and the typed ProjectIntent",
       "counts": {
         "a11y": 10,
-        "security": 68,
+        "security": 78,
         "privacy": 0,
         "safety": 5,
         "data": 61,
         "performance": 0,
-        "functionality": 124
+        "functionality": 145
       },
       "runners": {
-        "pytest": 61,
-        "vitest": 195,
-        "playwright": 12
+        "pytest": 69,
+        "vitest": 217,
+        "playwright": 13
       },
-      "total": 268,
-      "parametrized": 21
+      "total": 299,
+      "parametrized": 25
     },
     "ops.observability": {
       "severity": "P2",
@@ -365,7 +365,7 @@
       "severity": "P2",
       "title": "App shell, navigation, theming, and localization",
       "counts": {
-        "a11y": 34,
+        "a11y": 35,
         "security": 0,
         "privacy": 0,
         "safety": 0,
@@ -375,11 +375,51 @@
       },
       "runners": {
         "pytest": 0,
-        "vitest": 136,
+        "vitest": 137,
         "playwright": 8
       },
-      "total": 144,
-      "parametrized": 7
+      "total": 145,
+      "parametrized": 8
+    },
+    "practice.drawing-dice": {
+      "severity": "P2",
+      "title": "Drawing prompt generation, dice rolls and saved sets",
+      "counts": {
+        "a11y": 1,
+        "security": 0,
+        "privacy": 1,
+        "safety": 0,
+        "data": 4,
+        "performance": 0,
+        "functionality": 3
+      },
+      "runners": {
+        "pytest": 0,
+        "vitest": 9,
+        "playwright": 0
+      },
+      "total": 9,
+      "parametrized": 2
+    },
+    "practice.worksheets": {
+      "severity": "P2",
+      "title": "Drawing worksheets and monthly sketch calendars",
+      "counts": {
+        "a11y": 1,
+        "security": 2,
+        "privacy": 2,
+        "safety": 0,
+        "data": 3,
+        "performance": 1,
+        "functionality": 7
+      },
+      "runners": {
+        "pytest": 0,
+        "vitest": 16,
+        "playwright": 0
+      },
+      "total": 16,
+      "parametrized": 5
     }
   },
   "by_test": [
@@ -1490,6 +1530,13 @@
       "category": "a11y"
     },
     {
+      "id": "apps/studio/e2e/intake.spec.ts:325",
+      "name": "catalog and setup fit a ",
+      "runner": "playwright",
+      "flow": "intake.project-intent",
+      "category": "functionality"
+    },
+    {
       "id": "apps/studio/e2e/learning.spec.ts:16",
       "name": "opens cited passages on mobile and desktop without layout overflow",
       "runner": "playwright",
@@ -1504,25 +1551,60 @@
       "category": "functionality"
     },
     {
-      "id": "apps/studio/src/app/[locale]/home/page.test.tsx:29",
+      "id": "apps/studio/src/app/[locale]/drawing-dice/page.test.tsx:17",
+      "name": "keeps saved dice separate for artists sharing a browser",
+      "runner": "vitest",
+      "flow": "practice.drawing-dice",
+      "category": "privacy"
+    },
+    {
+      "id": "apps/studio/src/app/[locale]/drawing-dice/page.test.tsx:43",
+      "name": "does not render a dice library without a session",
+      "runner": "vitest",
+      "flow": "platform.auth",
+      "category": "security"
+    },
+    {
+      "id": "apps/studio/src/app/[locale]/home/page.test.tsx:105",
+      "name": "does not query saved projects with an expired token",
+      "runner": "vitest",
+      "flow": "intake.project-intent",
+      "category": "functionality"
+    },
+    {
+      "id": "apps/studio/src/app/[locale]/home/page.test.tsx:47",
       "name": "renders the page heading",
       "runner": "vitest",
       "flow": "platform.shell",
       "category": "functionality"
     },
     {
-      "id": "apps/studio/src/app/[locale]/home/page.test.tsx:37",
+      "id": "apps/studio/src/app/[locale]/home/page.test.tsx:55",
       "name": "offers intake as a link to the project route",
       "runner": "vitest",
       "flow": "platform.shell",
       "category": "functionality"
     },
     {
-      "id": "apps/studio/src/app/[locale]/home/page.test.tsx:47",
+      "id": "apps/studio/src/app/[locale]/home/page.test.tsx:65",
       "name": "has no accessibility violations",
       "runner": "vitest",
       "flow": "platform.shell",
       "category": "a11y"
+    },
+    {
+      "id": "apps/studio/src/app/[locale]/home/page.test.tsx:75",
+      "name": "links a saved reference to its project",
+      "runner": "vitest",
+      "flow": "intake.project-intent",
+      "category": "functionality"
+    },
+    {
+      "id": "apps/studio/src/app/[locale]/home/page.test.tsx:99",
+      "name": "offers pagination for older projects",
+      "runner": "vitest",
+      "flow": "intake.project-intent",
+      "category": "functionality"
     },
     {
       "id": "apps/studio/src/app/[locale]/page.test.tsx:29",
@@ -1553,85 +1635,85 @@
       "category": "a11y"
     },
     {
-      "id": "apps/studio/src/app/[locale]/projects/[id]/page.test.tsx:100",
-      "name": "hands the run panel the latest run, so a reload follows it",
-      "runner": "vitest",
-      "flow": "intake.project-intent",
-      "category": "functionality"
-    },
-    {
-      "id": "apps/studio/src/app/[locale]/projects/[id]/page.test.tsx:106",
-      "name": "says so when the project has no photograph yet",
-      "runner": "vitest",
-      "flow": "intake.project-intent",
-      "category": "functionality"
-    },
-    {
-      "id": "apps/studio/src/app/[locale]/projects/[id]/page.test.tsx:112",
-      "name": "says the project could not be loaded when the data service fails",
-      "runner": "vitest",
-      "flow": "intake.project-intent",
-      "category": "functionality"
-    },
-    {
-      "id": "apps/studio/src/app/[locale]/projects/[id]/page.test.tsx:120",
-      "name": "has no accessibility violations",
-      "runner": "vitest",
-      "flow": "intake.project-intent",
-      "category": "a11y"
-    },
-    {
-      "id": "apps/studio/src/app/[locale]/projects/[id]/page.test.tsx:132",
-      "name": "refuses %j without reading anything",
-      "runner": "vitest",
-      "flow": "intake.project-intent",
-      "category": "security"
-    },
-    {
-      "id": "apps/studio/src/app/[locale]/projects/[id]/page.test.tsx:140",
-      "name": "answers 404 when RLS hides the project, absent and foreign alike",
-      "runner": "vitest",
-      "flow": "intake.project-intent",
-      "category": "security"
-    },
-    {
-      "id": "apps/studio/src/app/[locale]/projects/[id]/page.test.tsx:145",
-      "name": "answers 404 for a session with no Supabase tokens, which owns nothing",
-      "runner": "vitest",
-      "flow": "intake.project-intent",
-      "category": "security"
-    },
-    {
-      "id": "apps/studio/src/app/[locale]/projects/[id]/page.test.tsx:151",
-      "name": "offers sign-in again for an expired token, without reading or writing anything",
-      "runner": "vitest",
-      "flow": "intake.project-intent",
-      "category": "security"
-    },
-    {
-      "id": "apps/studio/src/app/[locale]/projects/[id]/page.test.tsx:160",
-      "name": "reads the project with the artist token",
-      "runner": "vitest",
-      "flow": "intake.project-intent",
-      "category": "security"
-    },
-    {
-      "id": "apps/studio/src/app/[locale]/projects/[id]/page.test.tsx:81",
-      "name": "shows the reference photograph through the image route, with its dimensions",
-      "runner": "vitest",
-      "flow": "intake.project-intent",
-      "category": "functionality"
-    },
-    {
-      "id": "apps/studio/src/app/[locale]/projects/[id]/page.test.tsx:90",
+      "id": "apps/studio/src/app/[locale]/projects/[id]/page.test.tsx:103",
       "name": "says what analysing the reference will produce",
       "runner": "vitest",
       "flow": "intake.project-intent",
       "category": "functionality"
     },
     {
-      "id": "apps/studio/src/app/[locale]/projects/[id]/page.test.tsx:95",
+      "id": "apps/studio/src/app/[locale]/projects/[id]/page.test.tsx:108",
       "name": "hands the run panel the project and no run when there is none",
+      "runner": "vitest",
+      "flow": "intake.project-intent",
+      "category": "functionality"
+    },
+    {
+      "id": "apps/studio/src/app/[locale]/projects/[id]/page.test.tsx:115",
+      "name": "hands the run panel the latest run, so a reload follows it",
+      "runner": "vitest",
+      "flow": "intake.project-intent",
+      "category": "functionality"
+    },
+    {
+      "id": "apps/studio/src/app/[locale]/projects/[id]/page.test.tsx:123",
+      "name": "says so when the project has no photograph yet",
+      "runner": "vitest",
+      "flow": "intake.project-intent",
+      "category": "functionality"
+    },
+    {
+      "id": "apps/studio/src/app/[locale]/projects/[id]/page.test.tsx:129",
+      "name": "says the project could not be loaded when the data service fails",
+      "runner": "vitest",
+      "flow": "intake.project-intent",
+      "category": "functionality"
+    },
+    {
+      "id": "apps/studio/src/app/[locale]/projects/[id]/page.test.tsx:137",
+      "name": "has no accessibility violations",
+      "runner": "vitest",
+      "flow": "intake.project-intent",
+      "category": "a11y"
+    },
+    {
+      "id": "apps/studio/src/app/[locale]/projects/[id]/page.test.tsx:149",
+      "name": "refuses %j without reading anything",
+      "runner": "vitest",
+      "flow": "intake.project-intent",
+      "category": "security"
+    },
+    {
+      "id": "apps/studio/src/app/[locale]/projects/[id]/page.test.tsx:157",
+      "name": "answers 404 when RLS hides the project, absent and foreign alike",
+      "runner": "vitest",
+      "flow": "intake.project-intent",
+      "category": "security"
+    },
+    {
+      "id": "apps/studio/src/app/[locale]/projects/[id]/page.test.tsx:162",
+      "name": "answers 404 for a session with no Supabase tokens, which owns nothing",
+      "runner": "vitest",
+      "flow": "intake.project-intent",
+      "category": "security"
+    },
+    {
+      "id": "apps/studio/src/app/[locale]/projects/[id]/page.test.tsx:168",
+      "name": "offers sign-in again for an expired token, without reading or writing anything",
+      "runner": "vitest",
+      "flow": "intake.project-intent",
+      "category": "security"
+    },
+    {
+      "id": "apps/studio/src/app/[locale]/projects/[id]/page.test.tsx:177",
+      "name": "reads the project with the artist token",
+      "runner": "vitest",
+      "flow": "intake.project-intent",
+      "category": "security"
+    },
+    {
+      "id": "apps/studio/src/app/[locale]/projects/[id]/page.test.tsx:90",
+      "name": "shows the reference photograph through the image route, with its dimensions",
       "runner": "vitest",
       "flow": "intake.project-intent",
       "category": "functionality"
@@ -1847,7 +1929,56 @@
       "category": "security"
     },
     {
-      "id": "apps/studio/src/app/api/projects/[id]/runs/route.test.ts:101",
+      "id": "apps/studio/src/app/api/projects/[id]/artifacts/[tool]/route.test.ts:27",
+      "name": "forwards the artist and recipe and returns private PNG bytes",
+      "runner": "vitest",
+      "flow": "intake.project-intent",
+      "category": "security"
+    },
+    {
+      "id": "apps/studio/src/app/api/projects/[id]/artifacts/[tool]/route.test.ts:39",
+      "name": "serves an attachment only when download is requested",
+      "runner": "vitest",
+      "flow": "intake.project-intent",
+      "category": "security"
+    },
+    {
+      "id": "apps/studio/src/app/api/projects/[id]/artifacts/[tool]/route.test.ts:47",
+      "name": "refuses missing sessions without contacting the agent",
+      "runner": "vitest",
+      "flow": "intake.project-intent",
+      "category": "security"
+    },
+    {
+      "id": "apps/studio/src/app/api/projects/[id]/artifacts/[tool]/route.test.ts:52",
+      "name": "refuses unknown tools without contacting the agent",
+      "runner": "vitest",
+      "flow": "intake.project-intent",
+      "category": "security"
+    },
+    {
+      "id": "apps/studio/src/app/api/projects/[id]/artifacts/[tool]/route.test.ts:56",
+      "name": "preserves upstream refusal %s",
+      "runner": "vitest",
+      "flow": "intake.project-intent",
+      "category": "security"
+    },
+    {
+      "id": "apps/studio/src/app/api/projects/[id]/artifacts/[tool]/route.test.ts:60",
+      "name": "does not pass upstream error text or a non-image body to the browser",
+      "runner": "vitest",
+      "flow": "intake.project-intent",
+      "category": "security"
+    },
+    {
+      "id": "apps/studio/src/app/api/projects/[id]/runs/route.test.ts:104",
+      "name": "passes the agent",
+      "runner": "vitest",
+      "flow": "intake.project-intent",
+      "category": "security"
+    },
+    {
+      "id": "apps/studio/src/app/api/projects/[id]/runs/route.test.ts:113",
       "name": "answers 401 when the agent rejects the artist",
       "runner": "vitest",
       "flow": "intake.project-intent",
@@ -1862,35 +1993,42 @@
     },
     {
       "id": "apps/studio/src/app/api/projects/[id]/runs/route.test.ts:44",
-      "name": "asks the agent to run this project, as the artist",
+      "name": "starts a first run when Next provides a body stream with no bytes",
+      "runner": "vitest",
+      "flow": "intake.project-intent",
+      "category": "functionality"
+    },
+    {
+      "id": "apps/studio/src/app/api/projects/[id]/runs/route.test.ts:51",
+      "name": "rejects invalid preferences (%s)",
       "runner": "vitest",
       "flow": "intake.project-intent",
       "category": "functionality"
     },
     {
       "id": "apps/studio/src/app/api/projects/[id]/runs/route.test.ts:56",
+      "name": "asks the agent to run this project, as the artist",
+      "runner": "vitest",
+      "flow": "intake.project-intent",
+      "category": "functionality"
+    },
+    {
+      "id": "apps/studio/src/app/api/projects/[id]/runs/route.test.ts:68",
       "name": "the agent is not configured",
       "runner": "vitest",
       "flow": "intake.project-intent",
       "category": "functionality"
     },
     {
-      "id": "apps/studio/src/app/api/projects/[id]/runs/route.test.ts:80",
+      "id": "apps/studio/src/app/api/projects/[id]/runs/route.test.ts:92",
       "name": "answers 404 for an id that is not a UUID, without asking the agent",
       "runner": "vitest",
       "flow": "intake.project-intent",
       "category": "security"
     },
     {
-      "id": "apps/studio/src/app/api/projects/[id]/runs/route.test.ts:86",
+      "id": "apps/studio/src/app/api/projects/[id]/runs/route.test.ts:98",
       "name": "answers 404 with no token",
-      "runner": "vitest",
-      "flow": "intake.project-intent",
-      "category": "security"
-    },
-    {
-      "id": "apps/studio/src/app/api/projects/[id]/runs/route.test.ts:92",
-      "name": "passes the agent",
       "runner": "vitest",
       "flow": "intake.project-intent",
       "category": "security"
@@ -2141,6 +2279,125 @@
       "category": "security"
     },
     {
+      "id": "apps/studio/src/app/api/worksheets/route.test.ts:107",
+      "name": "requests exactly one example per day and rejects missing days",
+      "runner": "vitest",
+      "flow": "practice.worksheets",
+      "category": "data"
+    },
+    {
+      "id": "apps/studio/src/app/api/worksheets/route.test.ts:149",
+      "name": "rejects markup in a drawing",
+      "runner": "vitest",
+      "flow": "practice.worksheets",
+      "category": "security"
+    },
+    {
+      "id": "apps/studio/src/app/api/worksheets/route.test.ts:159",
+      "name": "pairs all 31 %s with distinct local drawings even when the plan repeats",
+      "runner": "vitest",
+      "flow": "practice.worksheets",
+      "category": "data"
+    },
+    {
+      "id": "apps/studio/src/app/api/worksheets/route.test.ts:205",
+      "name": "plans and illustrates $format with bounded image calls",
+      "runner": "vitest",
+      "flow": "practice.worksheets",
+      "category": "performance"
+    },
+    {
+      "id": "apps/studio/src/app/api/worksheets/route.test.ts:248",
+      "name": "rejects malformed image responses without leaking provider content",
+      "runner": "vitest",
+      "flow": "practice.worksheets",
+      "category": "privacy"
+    },
+    {
+      "id": "apps/studio/src/app/api/worksheets/route.test.ts:30",
+      "name": "generates localized dice and rejects incomplete sets",
+      "runner": "vitest",
+      "flow": "practice.drawing-dice",
+      "category": "data"
+    },
+    {
+      "id": "apps/studio/src/app/api/worksheets/route.test.ts:53",
+      "name": "uses the shared key file when no direct key is configured",
+      "runner": "vitest",
+      "flow": "practice.worksheets",
+      "category": "functionality"
+    },
+    {
+      "id": "apps/studio/src/app/api/worksheets/route.test.ts:63",
+      "name": "keeps unreadable and empty files private and skips OpenAI",
+      "runner": "vitest",
+      "flow": "practice.worksheets",
+      "category": "privacy"
+    },
+    {
+      "id": "apps/studio/src/app/api/worksheets/route.test.ts:75",
+      "name": "requires a session, same origin and bounded input before calling OpenAI",
+      "runner": "vitest",
+      "flow": "practice.worksheets",
+      "category": "security"
+    },
+    {
+      "id": "apps/studio/src/app/api/worksheets/route.test.ts:86",
+      "name": "returns validated private %s sheets and throttles repeats",
+      "runner": "vitest",
+      "flow": "practice.worksheets",
+      "category": "functionality"
+    },
+    {
+      "id": "apps/studio/src/components/drawing-dice/drawing-dice.test.tsx:126",
+      "name": "exposes each hold as a toggle with a stable accessible name",
+      "runner": "vitest",
+      "flow": "practice.drawing-dice",
+      "category": "a11y"
+    },
+    {
+      "id": "apps/studio/src/components/drawing-dice/drawing-dice.test.tsx:137",
+      "name": "rejects invalid imports without losing the current set #%#",
+      "runner": "vitest",
+      "flow": "practice.drawing-dice",
+      "category": "data"
+    },
+    {
+      "id": "apps/studio/src/components/drawing-dice/drawing-dice.test.tsx:150",
+      "name": "keeps manual editing available after a failed or invalid AI response (%i)",
+      "runner": "vitest",
+      "flow": "practice.drawing-dice",
+      "category": "functionality"
+    },
+    {
+      "id": "apps/studio/src/components/drawing-dice/drawing-dice.test.tsx:170",
+      "name": "prints the selected set and marks the rolled choice for each die",
+      "runner": "vitest",
+      "flow": "practice.drawing-dice",
+      "category": "functionality"
+    },
+    {
+      "id": "apps/studio/src/components/drawing-dice/drawing-dice.test.tsx:27",
+      "name": "generates a draft, saves edits and rolls locally while retaining held faces",
+      "runner": "vitest",
+      "flow": "practice.drawing-dice",
+      "category": "functionality"
+    },
+    {
+      "id": "apps/studio/src/components/drawing-dice/drawing-dice.test.tsx:60",
+      "name": "limits the library to ten sets while allowing updates and deletion",
+      "runner": "vitest",
+      "flow": "practice.drawing-dice",
+      "category": "data"
+    },
+    {
+      "id": "apps/studio/src/components/drawing-dice/drawing-dice.test.tsx:80",
+      "name": "round-trips a set through JSON when storage is full and prevents duplicate names",
+      "runner": "vitest",
+      "flow": "practice.drawing-dice",
+      "category": "data"
+    },
+    {
       "id": "apps/studio/src/components/inspiration/inspiration-search.test.tsx:113",
       "name": "cancels an obsolete request and does not let it overwrite current results",
       "runner": "vitest",
@@ -2316,80 +2573,87 @@
       "category": "functionality"
     },
     {
-      "id": "apps/studio/src/components/intake/intake-form.test.tsx:400",
+      "id": "apps/studio/src/components/intake/intake-form.test.tsx:403",
       "name": "previews a picked photograph and announces which file was chosen",
       "runner": "vitest",
       "flow": "intake.project-intent",
       "category": "functionality"
     },
     {
-      "id": "apps/studio/src/components/intake/intake-form.test.tsx:413",
+      "id": "apps/studio/src/components/intake/intake-form.test.tsx:416",
       "name": "keeps the file name but drops the thumbnail when the browser cannot draw the file",
       "runner": "vitest",
       "flow": "intake.project-intent",
       "category": "functionality"
     },
     {
-      "id": "apps/studio/src/components/intake/intake-form.test.tsx:423",
+      "id": "apps/studio/src/components/intake/intake-form.test.tsx:426",
       "name": "uploads a dropped photograph exactly as it would a picked one",
       "runner": "vitest",
       "flow": "intake.project-intent",
       "category": "functionality"
     },
     {
-      "id": "apps/studio/src/components/intake/intake-form.test.tsx:437",
+      "id": "apps/studio/src/components/intake/intake-form.test.tsx:440",
       "name": "keeps a dropped photograph when the browser refuses to mirror it into the input",
       "runner": "vitest",
       "flow": "intake.project-intent",
       "category": "functionality"
     },
     {
-      "id": "apps/studio/src/components/intake/intake-form.test.tsx:446",
+      "id": "apps/studio/src/components/intake/intake-form.test.tsx:449",
       "name": "clears a stale pick from the input when a drop cannot be mirrored into it",
       "runner": "vitest",
       "flow": "intake.project-intent",
       "category": "functionality"
     },
     {
-      "id": "apps/studio/src/components/intake/intake-form.test.tsx:461",
+      "id": "apps/studio/src/components/intake/intake-form.test.tsx:464",
       "name": "applies the same size check to a dropped photograph",
       "runner": "vitest",
       "flow": "intake.project-intent",
       "category": "functionality"
     },
     {
-      "id": "apps/studio/src/components/intake/intake-form.test.tsx:472",
+      "id": "apps/studio/src/components/intake/intake-form.test.tsx:475",
       "name": "ignores a drag that carries no file",
       "runner": "vitest",
       "flow": "intake.project-intent",
       "category": "functionality"
     },
     {
-      "id": "apps/studio/src/components/intake/intake-form.test.tsx:482",
+      "id": "apps/studio/src/components/intake/intake-form.test.tsx:485",
       "name": "keeps the file input as the labelled, keyboard-reachable control",
       "runner": "vitest",
       "flow": "intake.project-intent",
       "category": "functionality"
     },
     {
-      "id": "apps/studio/src/components/intake/intake-form.test.tsx:491",
+      "id": "apps/studio/src/components/intake/intake-form.test.tsx:494",
       "name": "has no accessibility violations",
       "runner": "vitest",
       "flow": "intake.project-intent",
       "category": "a11y"
     },
     {
-      "id": "apps/studio/src/components/intake/intake-form.test.tsx:497",
+      "id": "apps/studio/src/components/intake/intake-form.test.tsx:500",
       "name": "has no accessibility violations with a photograph previewed",
       "runner": "vitest",
       "flow": "intake.project-intent",
       "category": "a11y"
     },
     {
-      "id": "apps/studio/src/components/intake/intake-form.test.tsx:506",
+      "id": "apps/studio/src/components/intake/intake-form.test.tsx:509",
       "name": "has no accessibility violations while showing errors",
       "runner": "vitest",
       "flow": "intake.project-intent",
+      "category": "a11y"
+    },
+    {
+      "id": "apps/studio/src/components/layout/studio-nav.test.tsx:15",
+      "name": "links to the active $path page in $locale",
+      "runner": "vitest",
+      "flow": "platform.shell",
       "category": "a11y"
     },
     {
@@ -2428,66 +2692,94 @@
       "category": "a11y"
     },
     {
-      "id": "apps/studio/src/components/project/plan-summary.test.tsx:108",
-      "name": "has no accessibility violations",
+      "id": "apps/studio/src/components/project/artifact-gallery.test.tsx:30",
+      "name": "offers a private image, full-size view and PNG download with limitations",
       "runner": "vitest",
-      "flow": "plan.synthesis",
-      "category": "a11y"
-    },
-    {
-      "id": "apps/studio/src/components/project/plan-summary.test.tsx:24",
-      "name": "leads with the materials list, before the assessment and the stages (FR-607)",
-      "runner": "vitest",
-      "flow": "plan.synthesis",
+      "flow": "intake.project-intent",
       "category": "functionality"
     },
     {
-      "id": "apps/studio/src/components/project/plan-summary.test.tsx:34",
-      "name": "labels every claim with its evidence class in words, not colour",
+      "id": "apps/studio/src/components/project/artifact-gallery.test.tsx:47",
+      "name": "provides a working retry after image failure",
       "runner": "vitest",
-      "flow": "plan.synthesis",
+      "flow": "intake.project-intent",
       "category": "functionality"
     },
     {
-      "id": "apps/studio/src/components/project/plan-summary.test.tsx:49",
-      "name": "shows the stages in order, with their minutes and the materials they use",
-      "runner": "vitest",
-      "flow": "plan.synthesis",
-      "category": "functionality"
-    },
-    {
-      "id": "apps/studio/src/components/project/plan-summary.test.tsx:62",
+      "id": "apps/studio/src/components/project/plan-summary.test.tsx:105",
       "name": "says what the analysis set aside, and why, rather than omitting it (FR-406)",
       "runner": "vitest",
       "flow": "plan.synthesis",
       "category": "safety"
     },
     {
-      "id": "apps/studio/src/components/project/plan-summary.test.tsx:70",
+      "id": "apps/studio/src/components/project/plan-summary.test.tsx:114",
       "name": "shows no set-aside section when every measurement was used",
       "runner": "vitest",
       "flow": "plan.synthesis",
       "category": "functionality"
     },
     {
-      "id": "apps/studio/src/components/project/plan-summary.test.tsx:75",
+      "id": "apps/studio/src/components/project/plan-summary.test.tsx:120",
       "name": "says plainly when a stage rests on nothing",
       "runner": "vitest",
       "flow": "plan.synthesis",
       "category": "functionality"
     },
     {
-      "id": "apps/studio/src/components/project/plan-summary.test.tsx:81",
+      "id": "apps/studio/src/components/project/plan-summary.test.tsx:127",
       "name": "shows the final verdict with its open defects, and what the first review found",
       "runner": "vitest",
       "flow": "plan.critique",
       "category": "functionality"
     },
     {
-      "id": "apps/studio/src/components/project/plan-summary.test.tsx:97",
+      "id": "apps/studio/src/components/project/plan-summary.test.tsx:142",
       "name": "says the Plan Critic found nothing when a first plan is ready",
       "runner": "vitest",
       "flow": "plan.critique",
+      "category": "functionality"
+    },
+    {
+      "id": "apps/studio/src/components/project/plan-summary.test.tsx:154",
+      "name": "has no accessibility violations",
+      "runner": "vitest",
+      "flow": "plan.synthesis",
+      "category": "a11y"
+    },
+    {
+      "id": "apps/studio/src/components/project/plan-summary.test.tsx:162",
+      "name": "shows findings and complete lesson text with its source",
+      "runner": "vitest",
+      "flow": "plan.synthesis",
+      "category": "functionality"
+    },
+    {
+      "id": "apps/studio/src/components/project/plan-summary.test.tsx:27",
+      "name": "waits for study images before printing and preserves disclosure state",
+      "runner": "vitest",
+      "flow": "plan.synthesis",
+      "category": "functionality"
+    },
+    {
+      "id": "apps/studio/src/components/project/plan-summary.test.tsx:59",
+      "name": "shows Plan, Stages, Materials and Review in that order and expands material evidence",
+      "runner": "vitest",
+      "flow": "plan.synthesis",
+      "category": "functionality"
+    },
+    {
+      "id": "apps/studio/src/components/project/plan-summary.test.tsx:76",
+      "name": "labels every claim with its evidence class in words, not colour",
+      "runner": "vitest",
+      "flow": "plan.synthesis",
+      "category": "functionality"
+    },
+    {
+      "id": "apps/studio/src/components/project/plan-summary.test.tsx:91",
+      "name": "shows the stages in order, with their minutes and the materials they use",
+      "runner": "vitest",
+      "flow": "plan.synthesis",
       "category": "functionality"
     },
     {
@@ -2519,84 +2811,105 @@
       "category": "a11y"
     },
     {
-      "id": "apps/studio/src/components/project/run-panel.test.tsx:104",
+      "id": "apps/studio/src/components/project/run-panel.test.tsx:110",
       "name": "treats the studio",
       "runner": "vitest",
       "flow": "intake.project-intent",
       "category": "functionality"
     },
     {
-      "id": "apps/studio/src/components/project/run-panel.test.tsx:114",
+      "id": "apps/studio/src/components/project/run-panel.test.tsx:120",
       "name": "says contact was lost when the stream is refused before the run ends",
       "runner": "vitest",
       "flow": "intake.project-intent",
       "category": "functionality"
     },
     {
-      "id": "apps/studio/src/components/project/run-panel.test.tsx:120",
+      "id": "apps/studio/src/components/project/run-panel.test.tsx:126",
       "name": "says the run could not start when the studio refuses",
       "runner": "vitest",
       "flow": "intake.project-intent",
       "category": "functionality"
     },
     {
-      "id": "apps/studio/src/components/project/run-panel.test.tsx:129",
+      "id": "apps/studio/src/components/project/run-panel.test.tsx:135",
       "name": "closes its stream when it unmounts",
       "runner": "vitest",
       "flow": "intake.project-intent",
       "category": "functionality"
     },
     {
-      "id": "apps/studio/src/components/project/run-panel.test.tsx:136",
+      "id": "apps/studio/src/components/project/run-panel.test.tsx:142",
       "name": "has no accessibility violations once a run has finished",
       "runner": "vitest",
       "flow": "intake.project-intent",
       "category": "a11y"
     },
     {
-      "id": "apps/studio/src/components/project/run-panel.test.tsx:41",
+      "id": "apps/studio/src/components/project/run-panel.test.tsx:151",
+      "name": "renders saved text without an event stream or a new model run",
+      "runner": "vitest",
+      "flow": "intake.project-intent",
+      "category": "functionality"
+    },
+    {
+      "id": "apps/studio/src/components/project/run-panel.test.tsx:163",
+      "name": "opens a sidebar study in place and restores the selected tab and focus on close",
+      "runner": "vitest",
+      "flow": "intake.project-intent",
+      "category": "functionality"
+    },
+    {
+      "id": "apps/studio/src/components/project/run-panel.test.tsx:192",
+      "name": "keeps artist changes and the previous plan visible if a revision fails",
+      "runner": "vitest",
+      "flow": "plan.synthesis",
+      "category": "functionality"
+    },
+    {
+      "id": "apps/studio/src/components/project/run-panel.test.tsx:47",
       "name": "starts nothing until the artist asks",
       "runner": "vitest",
       "flow": "intake.project-intent",
       "category": "functionality"
     },
     {
-      "id": "apps/studio/src/components/project/run-panel.test.tsx:47",
+      "id": "apps/studio/src/components/project/run-panel.test.tsx:53",
       "name": "starts a run on request and follows its stream",
       "runner": "vitest",
       "flow": "intake.project-intent",
       "category": "functionality"
     },
     {
-      "id": "apps/studio/src/components/project/run-panel.test.tsx:56",
+      "id": "apps/studio/src/components/project/run-panel.test.tsx:62",
       "name": "announces the current step, then the routing decision",
       "runner": "vitest",
       "flow": "intake.project-intent",
       "category": "functionality"
     },
     {
-      "id": "apps/studio/src/components/project/run-panel.test.tsx:73",
+      "id": "apps/studio/src/components/project/run-panel.test.tsx:79",
       "name": "shows the working plan once a run that wrote one has finished",
       "runner": "vitest",
       "flow": "plan.synthesis",
       "category": "functionality"
     },
     {
-      "id": "apps/studio/src/components/project/run-panel.test.tsx:80",
+      "id": "apps/studio/src/components/project/run-panel.test.tsx:86",
       "name": "shows only the routing for a run recorded before plans existed",
       "runner": "vitest",
       "flow": "intake.project-intent",
       "category": "functionality"
     },
     {
-      "id": "apps/studio/src/components/project/run-panel.test.tsx:87",
+      "id": "apps/studio/src/components/project/run-panel.test.tsx:93",
       "name": "follows an existing run at once, without starting another",
       "runner": "vitest",
       "flow": "intake.project-intent",
       "category": "functionality"
     },
     {
-      "id": "apps/studio/src/components/project/run-panel.test.tsx:93",
+      "id": "apps/studio/src/components/project/run-panel.test.tsx:99",
       "name": "shows a failed run in the artist language, and offers to try again",
       "runner": "vitest",
       "flow": "intake.project-intent",
@@ -2638,6 +2951,27 @@
       "category": "functionality"
     },
     {
+      "id": "apps/studio/src/components/project/study-editor.test.tsx:30",
+      "name": "moves focus to the heading that names the study editor",
+      "runner": "vitest",
+      "flow": "analysis.deterministic-studies",
+      "category": "a11y"
+    },
+    {
+      "id": "apps/studio/src/components/project/study-editor.test.tsx:39",
+      "name": "closes the inline editor without saving its draft",
+      "runner": "vitest",
+      "flow": "analysis.deterministic-studies",
+      "category": "functionality"
+    },
+    {
+      "id": "apps/studio/src/components/project/study-editor.test.tsx:47",
+      "name": "saves a loaded study and closes the editor",
+      "runner": "vitest",
+      "flow": "analysis.deterministic-studies",
+      "category": "functionality"
+    },
+    {
       "id": "apps/studio/src/components/ui/error-boundary.test.tsx:15",
       "name": "renders children when no error occurs",
       "runner": "vitest",
@@ -2670,6 +3004,55 @@
       "name": "resets error state when reset is called",
       "runner": "vitest",
       "flow": "platform.shell",
+      "category": "functionality"
+    },
+    {
+      "id": "apps/studio/src/components/worksheets/calendar.test.tsx:10",
+      "name": "lays out %i month %i",
+      "runner": "vitest",
+      "flow": "practice.worksheets",
+      "category": "data"
+    },
+    {
+      "id": "apps/studio/src/components/worksheets/calendar.test.tsx:32",
+      "name": "embeds the two image sheets once and assigns day 17 to the second sheet",
+      "runner": "vitest",
+      "flow": "practice.worksheets",
+      "category": "functionality"
+    },
+    {
+      "id": "apps/studio/src/components/worksheets/grid.test.ts:6",
+      "name": "moves cuts out of strokes while preserving clean grid edges",
+      "runner": "vitest",
+      "flow": "practice.worksheets",
+      "category": "functionality"
+    },
+    {
+      "id": "apps/studio/src/components/worksheets/worksheet-maker.test.tsx:105",
+      "name": "updates the topic label and required state when switching to a calendar",
+      "runner": "vitest",
+      "flow": "practice.worksheets",
+      "category": "a11y"
+    },
+    {
+      "id": "apps/studio/src/components/worksheets/worksheet-maker.test.tsx:15",
+      "name": "allows an editable random topic, keeps the last result on failure and adjusts practice space locally",
+      "runner": "vitest",
+      "flow": "practice.worksheets",
+      "category": "functionality"
+    },
+    {
+      "id": "apps/studio/src/components/worksheets/worksheet-maker.test.tsx:49",
+      "name": "shows the selected month of this year and allows a blank theme",
+      "runner": "vitest",
+      "flow": "practice.worksheets",
+      "category": "functionality"
+    },
+    {
+      "id": "apps/studio/src/components/worksheets/worksheet-maker.test.tsx:76",
+      "name": "rotates warm-ups until the request resolves with %i",
+      "runner": "vitest",
+      "flow": "practice.worksheets",
       "category": "functionality"
     },
     {
@@ -3072,64 +3455,113 @@
       "category": "security"
     },
     {
-      "id": "apps/studio/src/lib/projects/read-project.test.ts:102",
+      "id": "apps/studio/src/lib/projects/read-project.test.ts:104",
       "name": "answers not-found when RLS hides the project",
       "runner": "vitest",
       "flow": "intake.project-intent",
       "category": "security"
     },
     {
-      "id": "apps/studio/src/lib/projects/read-project.test.ts:107",
+      "id": "apps/studio/src/lib/projects/read-project.test.ts:109",
       "name": "answers not-found, not unavailable, for a token Supabase refuses",
       "runner": "vitest",
       "flow": "intake.project-intent",
       "category": "security"
     },
     {
-      "id": "apps/studio/src/lib/projects/read-project.test.ts:39",
+      "id": "apps/studio/src/lib/projects/read-project.test.ts:117",
+      "name": "returns the validated completed result directly from Postgres",
+      "runner": "vitest",
+      "flow": "intake.project-intent",
+      "category": "functionality"
+    },
+    {
+      "id": "apps/studio/src/lib/projects/read-project.test.ts:125",
+      "name": "refuses an invalid saved result or a result from another project",
+      "runner": "vitest",
+      "flow": "intake.project-intent",
+      "category": "functionality"
+    },
+    {
+      "id": "apps/studio/src/lib/projects/read-project.test.ts:137",
+      "name": "recovers a previous successful plan after a failed revision",
+      "runner": "vitest",
+      "flow": "intake.project-intent",
+      "category": "functionality"
+    },
+    {
+      "id": "apps/studio/src/lib/projects/read-project.test.ts:41",
       "name": "returns the intent, the original and the latest run",
       "runner": "vitest",
       "flow": "intake.project-intent",
       "category": "functionality"
     },
     {
-      "id": "apps/studio/src/lib/projects/read-project.test.ts:57",
+      "id": "apps/studio/src/lib/projects/read-project.test.ts:59",
       "name": "has no original and no run before either exists",
       "runner": "vitest",
       "flow": "intake.project-intent",
       "category": "functionality"
     },
     {
-      "id": "apps/studio/src/lib/projects/read-project.test.ts:64",
+      "id": "apps/studio/src/lib/projects/read-project.test.ts:66",
       "name": "asks only for the newest run",
       "runner": "vitest",
       "flow": "intake.project-intent",
       "category": "functionality"
     },
     {
-      "id": "apps/studio/src/lib/projects/read-project.test.ts:72",
+      "id": "apps/studio/src/lib/projects/read-project.test.ts:74",
       "name": "answers unavailable when the connection is refused",
       "runner": "vitest",
       "flow": "intake.project-intent",
       "category": "functionality"
     },
     {
-      "id": "apps/studio/src/lib/projects/read-project.test.ts:79",
+      "id": "apps/studio/src/lib/projects/read-project.test.ts:81",
       "name": "answers unavailable when a body is not JSON",
       "runner": "vitest",
       "flow": "intake.project-intent",
       "category": "functionality"
     },
     {
-      "id": "apps/studio/src/lib/projects/read-project.test.ts:86",
+      "id": "apps/studio/src/lib/projects/read-project.test.ts:88",
       "name": "answers unavailable when PostgREST fails",
       "runner": "vitest",
       "flow": "intake.project-intent",
       "category": "functionality"
     },
     {
-      "id": "apps/studio/src/lib/projects/read-project.test.ts:94",
+      "id": "apps/studio/src/lib/projects/read-project.test.ts:96",
       "name": "reads with the artist token and the anon key, never anything else",
+      "runner": "vitest",
+      "flow": "intake.project-intent",
+      "category": "security"
+    },
+    {
+      "id": "apps/studio/src/lib/projects/read-projects.test.ts:21",
+      "name": "reads projects and embedded relations as the artist, newest first",
+      "runner": "vitest",
+      "flow": "intake.project-intent",
+      "category": "security"
+    },
+    {
+      "id": "apps/studio/src/lib/projects/read-projects.test.ts:36",
+      "name": "bounds each page and detects another page without loading every project",
+      "runner": "vitest",
+      "flow": "intake.project-intent",
+      "category": "security"
+    },
+    {
+      "id": "apps/studio/src/lib/projects/read-projects.test.ts:45",
+      "name": "shows unavailability for HTTP %s",
+      "runner": "vitest",
+      "flow": "intake.project-intent",
+      "category": "security"
+    },
+    {
+      "id": "apps/studio/src/lib/projects/read-projects.test.ts:50",
+      "name": "refuses malformed results and network failure",
       "runner": "vitest",
       "flow": "intake.project-intent",
       "category": "security"
@@ -4290,7 +4722,7 @@
       "category": "functionality"
     },
     {
-      "id": "packages/fascia/src/components/blocks/image-gallery.test.tsx:102",
+      "id": "packages/fascia/src/components/blocks/image-gallery.test.tsx:103",
       "name": "has no axe violations in flex masonry, breaks included",
       "runner": "vitest",
       "flow": "inspiration.search",
@@ -4325,21 +4757,21 @@
       "category": "functionality"
     },
     {
-      "id": "packages/fascia/src/components/blocks/image-gallery.test.tsx:81",
+      "id": "packages/fascia/src/components/blocks/image-gallery.test.tsx:82",
       "name": "orders flex masonry items into columns with hidden column breaks",
       "runner": "vitest",
       "flow": "inspiration.search",
       "category": "functionality"
     },
     {
-      "id": "packages/fascia/src/components/blocks/image-gallery.test.tsx:90",
+      "id": "packages/fascia/src/components/blocks/image-gallery.test.tsx:91",
       "name": "falls back to plain rows until every item is measured",
       "runner": "vitest",
       "flow": "inspiration.search",
       "category": "functionality"
     },
     {
-      "id": "packages/fascia/src/components/blocks/image-gallery.test.tsx:95",
+      "id": "packages/fascia/src/components/blocks/image-gallery.test.tsx:96",
       "name": "falls back to plain rows without ResizeObserver, even when measured once",
       "runner": "vitest",
       "flow": "inspiration.search",
@@ -5543,217 +5975,238 @@
       "category": "security"
     },
     {
-      "id": "python/libs/config/tests/test_keys.py:103",
+      "id": "python/libs/config/tests/test_keys.py:107",
       "name": "test_app_env_defaults_to_local",
       "runner": "pytest",
       "flow": "platform.agent-runtime",
       "category": "security"
     },
     {
-      "id": "python/libs/config/tests/test_keys.py:107",
+      "id": "python/libs/config/tests/test_keys.py:111",
+      "name": "test_learning_runtime_settings_use_local_files_with_process_overrides",
+      "runner": "pytest",
+      "flow": "platform.agent-runtime",
+      "category": "security"
+    },
+    {
+      "id": "python/libs/config/tests/test_keys.py:130",
       "name": "test_an_unrecognised_app_env_fails_rather_than_falling_back_to_local",
       "runner": "pytest",
       "flow": "platform.agent-runtime",
       "category": "security"
     },
     {
-      "id": "python/libs/config/tests/test_keys.py:115",
+      "id": "python/libs/config/tests/test_keys.py:138",
       "name": "test_an_unrecognised_app_env_fails_even_with_a_mounted_key",
       "runner": "pytest",
       "flow": "platform.agent-runtime",
       "category": "security"
     },
     {
-      "id": "python/libs/config/tests/test_keys.py:126",
+      "id": "python/libs/config/tests/test_keys.py:149",
       "name": "test_a_deployed_environment_reads_no_env_file",
       "runner": "pytest",
       "flow": "platform.agent-runtime",
       "category": "security"
     },
     {
-      "id": "python/libs/config/tests/test_keys.py:138",
+      "id": "python/libs/config/tests/test_keys.py:168",
       "name": "test_an_exported_key_is_never_read",
       "runner": "pytest",
       "flow": "platform.agent-runtime",
       "category": "security"
     },
     {
-      "id": "python/libs/config/tests/test_keys.py:145",
+      "id": "python/libs/config/tests/test_keys.py:175",
       "name": "test_a_key_written_into_an_env_file_is_not_read",
       "runner": "pytest",
       "flow": "platform.agent-runtime",
       "category": "security"
     },
     {
-      "id": "python/libs/config/tests/test_keys.py:155",
+      "id": "python/libs/config/tests/test_keys.py:185",
       "name": "test_locally_the_key_is_read_from_the_keychain",
       "runner": "pytest",
       "flow": "platform.agent-runtime",
       "category": "security"
     },
     {
-      "id": "python/libs/config/tests/test_keys.py:162",
+      "id": "python/libs/config/tests/test_keys.py:192",
       "name": "test_locally_the_keychain_wins_over_a_mounted_file",
       "runner": "pytest",
       "flow": "platform.agent-runtime",
       "category": "security"
     },
     {
-      "id": "python/libs/config/tests/test_keys.py:171",
+      "id": "python/libs/config/tests/test_keys.py:201",
       "name": "test_a_keychain_key_is_never_exported",
       "runner": "pytest",
       "flow": "platform.agent-runtime",
       "category": "security"
     },
     {
-      "id": "python/libs/config/tests/test_keys.py:179",
+      "id": "python/libs/config/tests/test_keys.py:209",
       "name": "test_a_deployed_environment_never_reads_the_keychain",
       "runner": "pytest",
       "flow": "platform.agent-runtime",
       "category": "security"
     },
     {
-      "id": "python/libs/config/tests/test_keys.py:190",
+      "id": "python/libs/config/tests/test_keys.py:220",
       "name": "test_coordinates_come_from_the_env_files_and_env_local_wins",
       "runner": "pytest",
       "flow": "platform.agent-runtime",
       "category": "security"
     },
     {
-      "id": "python/libs/config/tests/test_keys.py:206",
+      "id": "python/libs/config/tests/test_keys.py:236",
       "name": "test_an_account_without_a_service_is_named",
       "runner": "pytest",
       "flow": "platform.agent-runtime",
       "category": "security"
     },
     {
-      "id": "python/libs/config/tests/test_keys.py:212",
+      "id": "python/libs/config/tests/test_keys.py:242",
       "name": "test_missing_key_names_every_way_to_provide_it",
       "runner": "pytest",
       "flow": "platform.agent-runtime",
       "category": "security"
     },
     {
-      "id": "python/libs/config/tests/test_keys.py:231",
+      "id": "python/libs/config/tests/test_keys.py:261",
       "name": "test_a_failed_keychain_lookup_is_named",
       "runner": "pytest",
       "flow": "platform.agent-runtime",
       "category": "security"
     },
     {
-      "id": "python/libs/config/tests/test_keys.py:240",
+      "id": "python/libs/config/tests/test_keys.py:270",
       "name": "test_an_empty_keychain_item_is_refused",
       "runner": "pytest",
       "flow": "platform.agent-runtime",
       "category": "security"
     },
     {
-      "id": "python/libs/config/tests/test_keys.py:247",
+      "id": "python/libs/config/tests/test_keys.py:277",
       "name": "test_the_keychain_lookup_is_bounded_in_time",
       "runner": "pytest",
       "flow": "platform.agent-runtime",
       "category": "security"
     },
     {
-      "id": "python/libs/config/tests/test_keys.py:259",
+      "id": "python/libs/config/tests/test_keys.py:289",
       "name": "test_openai_reads_its_own_keychain_account",
       "runner": "pytest",
       "flow": "platform.agent-runtime",
       "category": "security"
     },
     {
-      "id": "python/libs/config/tests/test_keys.py:272",
+      "id": "python/libs/config/tests/test_keys.py:302",
       "name": "test_a_key_mounted_at_the_default_path_is_read",
       "runner": "pytest",
       "flow": "platform.agent-runtime",
       "category": "security"
     },
     {
-      "id": "python/libs/config/tests/test_keys.py:280",
+      "id": "python/libs/config/tests/test_keys.py:310",
       "name": "test_the_file_path_is_configurable",
       "runner": "pytest",
       "flow": "platform.agent-runtime",
       "category": "security"
     },
     {
-      "id": "python/libs/config/tests/test_keys.py:288",
+      "id": "python/libs/config/tests/test_keys.py:326",
+      "name": "test_provider_key_file_paths_are_loaded_locally",
+      "runner": "pytest",
+      "flow": "platform.agent-runtime",
+      "category": "security"
+    },
+    {
+      "id": "python/libs/config/tests/test_keys.py:339",
+      "name": "test_process_path_overrides_dotenv",
+      "runner": "pytest",
+      "flow": "platform.agent-runtime",
+      "category": "security"
+    },
+    {
+      "id": "python/libs/config/tests/test_keys.py:353",
       "name": "test_a_configured_path_that_is_missing_fails_loudly",
       "runner": "pytest",
       "flow": "platform.agent-runtime",
       "category": "security"
     },
     {
-      "id": "python/libs/config/tests/test_keys.py:296",
+      "id": "python/libs/config/tests/test_keys.py:361",
       "name": "test_an_empty_secret_file_is_refused",
       "runner": "pytest",
       "flow": "platform.agent-runtime",
       "category": "security"
     },
     {
-      "id": "python/libs/config/tests/test_keys.py:302",
+      "id": "python/libs/config/tests/test_keys.py:367",
       "name": "test_a_mounted_key_is_never_exported",
       "runner": "pytest",
       "flow": "platform.agent-runtime",
       "category": "security"
     },
     {
-      "id": "python/libs/config/tests/test_keys.py:308",
+      "id": "python/libs/config/tests/test_keys.py:373",
       "name": "test_a_rotated_file_is_read_on_the_next_request",
       "runner": "pytest",
       "flow": "platform.agent-runtime",
       "category": "security"
     },
     {
-      "id": "python/libs/config/tests/test_keys.py:320",
+      "id": "python/libs/config/tests/test_keys.py:385",
       "name": "test_a_throwaway_value_is_used_outside_production",
       "runner": "pytest",
       "flow": "platform.agent-runtime",
       "category": "security"
     },
     {
-      "id": "python/libs/config/tests/test_keys.py:329",
+      "id": "python/libs/config/tests/test_keys.py:394",
       "name": "test_production_never_uses_a_throwaway_value",
       "runner": "pytest",
       "flow": "platform.agent-runtime",
       "category": "security"
     },
     {
-      "id": "python/libs/config/tests/test_keys.py:336",
+      "id": "python/libs/config/tests/test_keys.py:401",
       "name": "test_a_mounted_file_wins_over_a_throwaway_value",
       "runner": "pytest",
       "flow": "platform.agent-runtime",
       "category": "security"
     },
     {
-      "id": "python/libs/config/tests/test_keys.py:343",
+      "id": "python/libs/config/tests/test_keys.py:408",
       "name": "test_an_unconfigured_optional_secret_is_none",
       "runner": "pytest",
       "flow": "platform.agent-runtime",
       "category": "security"
     },
     {
-      "id": "python/libs/config/tests/test_keys.py:352",
+      "id": "python/libs/config/tests/test_keys.py:417",
       "name": "test_paid_keys_are_refused_in_ci_whatever_is_mounted",
       "runner": "pytest",
       "flow": "platform.agent-runtime",
       "category": "security"
     },
     {
-      "id": "python/libs/config/tests/test_keys.py:362",
+      "id": "python/libs/config/tests/test_keys.py:427",
       "name": "test_the_ci_refusal_is_a_secret_unavailable",
       "runner": "pytest",
       "flow": "platform.agent-runtime",
       "category": "security"
     },
     {
-      "id": "python/libs/config/tests/test_keys.py:369",
+      "id": "python/libs/config/tests/test_keys.py:434",
       "name": "test_pexels_is_free_and_not_refused_in_ci",
       "runner": "pytest",
       "flow": "platform.agent-runtime",
       "category": "security"
     },
     {
-      "id": "python/libs/config/tests/test_keys.py:377",
+      "id": "python/libs/config/tests/test_keys.py:442",
       "name": "test_app_env_ci_written_into_an_env_file_also_refuses_paid_keys",
       "runner": "pytest",
       "flow": "platform.agent-runtime",
@@ -6768,28 +7221,28 @@
       "category": "functionality"
     },
     {
-      "id": "python/libs/metering/tests/test_sinks.py:41",
+      "id": "python/libs/metering/tests/test_sinks.py:49",
       "name": "test_postgres_mode_is_opt_in",
       "runner": "pytest",
       "flow": "ops.observability",
       "category": "functionality"
     },
     {
-      "id": "python/libs/metering/tests/test_sinks.py:46",
+      "id": "python/libs/metering/tests/test_sinks.py:54",
       "name": "test_flushing_nothing_opens_no_connection",
       "runner": "pytest",
       "flow": "ops.observability",
       "category": "functionality"
     },
     {
-      "id": "python/libs/metering/tests/test_sinks.py:52",
+      "id": "python/libs/metering/tests/test_sinks.py:60",
       "name": "test_the_ledger_table_is_denied_to_the_api_roles_by_construction",
       "runner": "pytest",
       "flow": "ops.observability",
       "category": "security"
     },
     {
-      "id": "python/libs/metering/tests/test_sinks.py:71",
+      "id": "python/libs/metering/tests/test_sinks.py:79",
       "name": "test_the_sink_writes_where_the_migration_creates",
       "runner": "pytest",
       "flow": "ops.observability",
@@ -7013,91 +7466,91 @@
       "category": "security"
     },
     {
-      "id": "python/libs/persistence/tests/test_projects_rls.py:228",
+      "id": "python/libs/persistence/tests/test_projects_rls.py:234",
       "name": "test_an_artist_cannot_attach_an_upload_to_another_artists_project",
       "runner": "pytest",
       "flow": "intake.project-intent",
       "category": "security"
     },
     {
-      "id": "python/libs/persistence/tests/test_projects_rls.py:243",
+      "id": "python/libs/persistence/tests/test_projects_rls.py:249",
       "name": "test_an_artist_cannot_delete_an_original_directly",
       "runner": "pytest",
       "flow": "intake.project-intent",
       "category": "security"
     },
     {
-      "id": "python/libs/persistence/tests/test_projects_rls.py:256",
+      "id": "python/libs/persistence/tests/test_projects_rls.py:262",
       "name": "test_deleting_the_project_still_removes_its_original",
       "runner": "pytest",
       "flow": "intake.project-intent",
       "category": "security"
     },
     {
-      "id": "python/libs/persistence/tests/test_projects_rls.py:273",
+      "id": "python/libs/persistence/tests/test_projects_rls.py:279",
       "name": "test_an_artist_cannot_replace_an_original_by_deleting_and_reinserting",
       "runner": "pytest",
       "flow": "intake.project-intent",
       "category": "security"
     },
     {
-      "id": "python/libs/persistence/tests/test_projects_rls.py:287",
+      "id": "python/libs/persistence/tests/test_projects_rls.py:293",
       "name": "test_no_artist_holds_the_update_privilege_on_an_original",
       "runner": "pytest",
       "flow": "intake.project-intent",
       "category": "security"
     },
     {
-      "id": "python/libs/persistence/tests/test_projects_rls.py:304",
+      "id": "python/libs/persistence/tests/test_projects_rls.py:310",
       "name": "test_there_is_no_update_policy_on_originals",
       "runner": "pytest",
       "flow": "intake.project-intent",
       "category": "security"
     },
     {
-      "id": "python/libs/persistence/tests/test_projects_rls.py:328",
+      "id": "python/libs/persistence/tests/test_projects_rls.py:334",
       "name": "test_an_artist_sees_only_objects_under_their_own_prefix",
       "runner": "pytest",
       "flow": "intake.project-intent",
       "category": "security"
     },
     {
-      "id": "python/libs/persistence/tests/test_projects_rls.py:364",
+      "id": "python/libs/persistence/tests/test_projects_rls.py:376",
       "name": "test_an_artist_cannot_write_an_object_into_another_artists_prefix",
       "runner": "pytest",
       "flow": "intake.project-intent",
       "category": "security"
     },
     {
-      "id": "python/libs/persistence/tests/test_projects_rls.py:388",
+      "id": "python/libs/persistence/tests/test_projects_rls.py:400",
       "name": "test_an_artist_cannot_write_a_second_object_to_a_key_a_row_already_claims",
       "runner": "pytest",
       "flow": "intake.project-intent",
       "category": "security"
     },
     {
-      "id": "python/libs/persistence/tests/test_projects_rls.py:426",
+      "id": "python/libs/persistence/tests/test_projects_rls.py:438",
       "name": "test_the_guard_does_not_refuse_the_upload_that_creates_the_pair",
       "runner": "pytest",
       "flow": "intake.project-intent",
       "category": "security"
     },
     {
-      "id": "python/libs/persistence/tests/test_projects_rls.py:448",
+      "id": "python/libs/persistence/tests/test_projects_rls.py:460",
       "name": "test_storage_objects_cannot_be_deleted_from_sql_at_all",
       "runner": "pytest",
       "flow": "intake.project-intent",
       "category": "security"
     },
     {
-      "id": "python/libs/persistence/tests/test_projects_rls.py:471",
+      "id": "python/libs/persistence/tests/test_projects_rls.py:483",
       "name": "test_the_reference_bucket_is_private",
       "runner": "pytest",
       "flow": "intake.project-intent",
       "category": "security"
     },
     {
-      "id": "python/libs/persistence/tests/test_projects_rls.py:485",
+      "id": "python/libs/persistence/tests/test_projects_rls.py:497",
       "name": "test_every_storage_policy_is_scoped_to_our_bucket",
       "runner": "pytest",
       "flow": "intake.project-intent",
@@ -7391,120 +7844,120 @@
       "category": "security"
     },
     {
-      "id": "python/libs/persistence/tests/test_screening_detections.py:113",
+      "id": "python/libs/persistence/tests/test_screening_detections.py:111",
+      "name": "test_an_artist_cannot_read_another_artists_detections",
+      "runner": "pytest",
+      "flow": "safety.untrusted-input",
+      "category": "security"
+    },
+    {
+      "id": "python/libs/persistence/tests/test_screening_detections.py:125",
       "name": "test_an_artist_cannot_write_a_detection_into_another_artists_project",
       "runner": "pytest",
       "flow": "safety.untrusted-input",
       "category": "security"
     },
     {
-      "id": "python/libs/persistence/tests/test_screening_detections.py:130",
+      "id": "python/libs/persistence/tests/test_screening_detections.py:142",
       "name": "test_anon_reaches_nothing",
       "runner": "pytest",
       "flow": "safety.untrusted-input",
       "category": "security"
     },
     {
-      "id": "python/libs/persistence/tests/test_screening_detections.py:141",
+      "id": "python/libs/persistence/tests/test_screening_detections.py:153",
       "name": "test_authenticated_holds_no_update_privilege",
       "runner": "pytest",
       "flow": "safety.untrusted-input",
       "category": "security"
     },
     {
-      "id": "python/libs/persistence/tests/test_screening_detections.py:151",
+      "id": "python/libs/persistence/tests/test_screening_detections.py:163",
       "name": "test_authenticated_holds_no_delete_privilege",
       "runner": "pytest",
       "flow": "safety.untrusted-input",
       "category": "security"
     },
     {
-      "id": "python/libs/persistence/tests/test_screening_detections.py:155",
+      "id": "python/libs/persistence/tests/test_screening_detections.py:167",
       "name": "test_authenticated_holds_the_privileges_it_needs",
       "runner": "pytest",
       "flow": "safety.untrusted-input",
       "category": "security"
     },
     {
-      "id": "python/libs/persistence/tests/test_screening_detections.py:161",
+      "id": "python/libs/persistence/tests/test_screening_detections.py:173",
       "name": "test_an_artist_cannot_amend_their_own_detection",
       "runner": "pytest",
       "flow": "safety.untrusted-input",
       "category": "security"
     },
     {
-      "id": "python/libs/persistence/tests/test_screening_detections.py:169",
+      "id": "python/libs/persistence/tests/test_screening_detections.py:181",
       "name": "test_an_artist_cannot_delete_their_own_detection",
       "runner": "pytest",
       "flow": "safety.untrusted-input",
       "category": "security"
     },
     {
-      "id": "python/libs/persistence/tests/test_screening_detections.py:176",
+      "id": "python/libs/persistence/tests/test_screening_detections.py:188",
       "name": "test_deleting_the_project_takes_the_detections_with_it",
       "runner": "pytest",
       "flow": "safety.untrusted-input",
       "category": "security"
     },
     {
-      "id": "python/libs/persistence/tests/test_screening_detections.py:203",
+      "id": "python/libs/persistence/tests/test_screening_detections.py:215",
       "name": "test_an_unknown_surface_is_refused",
       "runner": "pytest",
       "flow": "safety.untrusted-input",
       "category": "security"
     },
     {
-      "id": "python/libs/persistence/tests/test_screening_detections.py:211",
+      "id": "python/libs/persistence/tests/test_screening_detections.py:223",
       "name": "test_every_screened_surface_is_accepted",
       "runner": "pytest",
       "flow": "safety.untrusted-input",
       "category": "security"
     },
     {
-      "id": "python/libs/persistence/tests/test_screening_detections.py:229",
+      "id": "python/libs/persistence/tests/test_screening_detections.py:243",
       "name": "test_the_not_screened_sentinel_is_storable",
       "runner": "pytest",
       "flow": "safety.untrusted-input",
       "category": "security"
     },
     {
-      "id": "python/libs/persistence/tests/test_screening_detections.py:246",
+      "id": "python/libs/persistence/tests/test_screening_detections.py:262",
       "name": "test_the_same_finding_cannot_be_recorded_twice",
       "runner": "pytest",
       "flow": "safety.untrusted-input",
       "category": "security"
     },
     {
-      "id": "python/libs/persistence/tests/test_screening_detections.py:257",
+      "id": "python/libs/persistence/tests/test_screening_detections.py:273",
       "name": "test_an_unbounded_excerpt_is_refused",
       "runner": "pytest",
       "flow": "safety.untrusted-input",
       "category": "security"
     },
     {
-      "id": "python/libs/persistence/tests/test_screening_detections.py:72",
+      "id": "python/libs/persistence/tests/test_screening_detections.py:77",
       "name": "test_both_detections_are_readable_when_no_policy_is_deciding",
       "runner": "pytest",
       "flow": "safety.untrusted-input",
       "category": "security"
     },
     {
-      "id": "python/libs/persistence/tests/test_screening_detections.py:79",
+      "id": "python/libs/persistence/tests/test_screening_detections.py:91",
       "name": "test_an_artist_can_read_their_own_detection",
       "runner": "pytest",
       "flow": "safety.untrusted-input",
       "category": "security"
     },
     {
-      "id": "python/libs/persistence/tests/test_screening_detections.py:85",
+      "id": "python/libs/persistence/tests/test_screening_detections.py:97",
       "name": "test_an_artist_can_insert_a_detection_against_their_own_project",
-      "runner": "pytest",
-      "flow": "safety.untrusted-input",
-      "category": "security"
-    },
-    {
-      "id": "python/libs/persistence/tests/test_screening_detections.py:99",
-      "name": "test_an_artist_cannot_read_another_artists_detections",
       "runner": "pytest",
       "flow": "safety.untrusted-input",
       "category": "security"
@@ -7853,59 +8306,248 @@
       "category": "safety"
     },
     {
-      "id": "python/services/agent/tests/test_analyst.py:108",
+      "id": "python/services/agent/tests/test_ai_registry.py:108",
+      "name": "test_manifest_rejects_changed_bytes_path_traversal_and_schema_swap",
+      "runner": "pytest",
+      "flow": "platform.agent-runtime",
+      "category": "functionality"
+    },
+    {
+      "id": "python/services/agent/tests/test_ai_registry.py:128",
+      "name": "test_full_project_graph_runs_with_no_keys_or_provider_clients",
+      "runner": "pytest",
+      "flow": "platform.agent-runtime",
+      "category": "functionality"
+    },
+    {
+      "id": "python/services/agent/tests/test_ai_registry.py:158",
+      "name": "test_learning_mock_and_embeddings_need_no_corpus_or_network",
+      "runner": "pytest",
+      "flow": "platform.agent-runtime",
+      "category": "functionality"
+    },
+    {
+      "id": "python/services/agent/tests/test_ai_registry.py:178",
+      "name": "test_external_network_is_blocked",
+      "runner": "pytest",
+      "flow": "platform.agent-runtime",
+      "category": "functionality"
+    },
+    {
+      "id": "python/services/agent/tests/test_ai_registry.py:183",
+      "name": "test_learning_http_mock_needs_no_corpus_client_or_credentials",
+      "runner": "pytest",
+      "flow": "platform.agent-runtime",
+      "category": "functionality"
+    },
+    {
+      "id": "python/services/agent/tests/test_ai_registry.py:214",
+      "name": "test_missing_live_credentials_fail_without_fallback",
+      "runner": "pytest",
+      "flow": "platform.agent-runtime",
+      "category": "functionality"
+    },
+    {
+      "id": "python/services/agent/tests/test_ai_registry.py:226",
+      "name": "test_schema_and_input_mismatch_fail_before_provider_creation",
+      "runner": "pytest",
+      "flow": "platform.agent-runtime",
+      "category": "functionality"
+    },
+    {
+      "id": "python/services/agent/tests/test_ai_registry.py:242",
+      "name": "test_mock_provider_verification_does_not_claim_live_authentication",
+      "runner": "pytest",
+      "flow": "platform.agent-runtime",
+      "category": "functionality"
+    },
+    {
+      "id": "python/services/agent/tests/test_ai_registry.py:249",
+      "name": "test_text_factory_cannot_initialize_a_client_for_embeddings",
+      "runner": "pytest",
+      "flow": "platform.agent-runtime",
+      "category": "functionality"
+    },
+    {
+      "id": "python/services/agent/tests/test_ai_registry.py:256",
+      "name": "test_bad_selector_errors_do_not_echo_configuration_values",
+      "runner": "pytest",
+      "flow": "platform.agent-runtime",
+      "category": "functionality"
+    },
+    {
+      "id": "python/services/agent/tests/test_ai_registry.py:265",
+      "name": "test_openai_structured_text",
+      "runner": "pytest",
+      "flow": "platform.agent-runtime",
+      "category": "functionality"
+    },
+    {
+      "id": "python/services/agent/tests/test_ai_registry.py:307",
+      "name": "test_artist_selection_controls_the_next_run",
+      "runner": "pytest",
+      "flow": "platform.agent-runtime",
+      "category": "functionality"
+    },
+    {
+      "id": "python/services/agent/tests/test_ai_registry.py:44",
+      "name": "test_defaults_preserve_provider_model_and_prompt",
+      "runner": "pytest",
+      "flow": "platform.agent-runtime",
+      "category": "functionality"
+    },
+    {
+      "id": "python/services/agent/tests/test_ai_registry.py:52",
+      "name": "test_mock_mode_wins_even_over_invalid_feature_override",
+      "runner": "pytest",
+      "flow": "platform.agent-runtime",
+      "category": "functionality"
+    },
+    {
+      "id": "python/services/agent/tests/test_ai_registry.py:59",
+      "name": "test_feature_override_does_not_change_other_features",
+      "runner": "pytest",
+      "flow": "platform.agent-runtime",
+      "category": "functionality"
+    },
+    {
+      "id": "python/services/agent/tests/test_ai_registry.py:65",
+      "name": "test_mixed_mock_and_live_selection",
+      "runner": "pytest",
+      "flow": "platform.agent-runtime",
+      "category": "functionality"
+    },
+    {
+      "id": "python/services/agent/tests/test_ai_registry.py:80",
+      "name": "test_bad_configuration_is_rejected",
+      "runner": "pytest",
+      "flow": "platform.agent-runtime",
+      "category": "functionality"
+    },
+    {
+      "id": "python/services/agent/tests/test_ai_registry.py:86",
+      "name": "test_legacy_selection_warns_and_conflicts_are_errors",
+      "runner": "pytest",
+      "flow": "platform.agent-runtime",
+      "category": "functionality"
+    },
+    {
+      "id": "python/services/agent/tests/test_ai_registry.py:95",
+      "name": "test_registry_rejects_secrets_unregistered_models_and_capability_lies",
+      "runner": "pytest",
+      "flow": "platform.agent-runtime",
+      "category": "functionality"
+    },
+    {
+      "id": "python/services/agent/tests/test_analyst.py:111",
       "name": "test_an_answer_that_does_not_account_for_the_catalog_stops_the_run",
       "runner": "pytest",
       "flow": "plan.synthesis",
       "category": "functionality"
     },
     {
-      "id": "python/services/agent/tests/test_analyst.py:119",
+      "id": "python/services/agent/tests/test_analyst.py:122",
       "name": "test_the_model_sees_figures_never_evidence_and_the_goal_only_as_data",
       "runner": "pytest",
       "flow": "safety.untrusted-input",
       "category": "security"
     },
     {
-      "id": "python/services/agent/tests/test_analyst.py:144",
+      "id": "python/services/agent/tests/test_analyst.py:147",
       "name": "test_a_refusal_stops_the_run_rather_than_inventing_findings",
       "runner": "pytest",
       "flow": "plan.synthesis",
       "category": "functionality"
     },
     {
-      "id": "python/services/agent/tests/test_analyst.py:156",
+      "id": "python/services/agent/tests/test_analyst.py:159",
       "name": "test_an_answer_off_its_schema_stops_the_run",
       "runner": "pytest",
       "flow": "plan.synthesis",
       "category": "functionality"
     },
     {
-      "id": "python/services/agent/tests/test_analyst.py:45",
+      "id": "python/services/agent/tests/test_analyst.py:48",
       "name": "test_the_survey_measurements_are_always_in_the_catalog",
       "runner": "pytest",
       "flow": "plan.synthesis",
       "category": "functionality"
     },
     {
-      "id": "python/services/agent/tests/test_analyst.py:57",
+      "id": "python/services/agent/tests/test_analyst.py:60",
       "name": "test_an_artifact_that_states_nothing_measured_nothing",
       "runner": "pytest",
       "flow": "plan.synthesis",
       "category": "functionality"
     },
     {
-      "id": "python/services/agent/tests/test_analyst.py:72",
+      "id": "python/services/agent/tests/test_analyst.py:75",
       "name": "test_head_construction_carries_the_detectors_figures_in_pixels",
       "runner": "pytest",
       "flow": "analysis.geometry",
       "category": "functionality"
     },
     {
-      "id": "python/services/agent/tests/test_analyst.py:83",
+      "id": "python/services/agent/tests/test_analyst.py:86",
       "name": "test_every_used_finding_carries_the_catalogs_evidence",
       "runner": "pytest",
       "flow": "plan.synthesis",
+      "category": "functionality"
+    },
+    {
+      "id": "python/services/agent/tests/test_artifact_images.py:31",
+      "name": "test_real_png",
+      "runner": "pytest",
+      "flow": "intake.project-intent",
+      "category": "functionality"
+    },
+    {
+      "id": "python/services/agent/tests/test_artifact_images.py:48",
+      "name": "test_anonymous_cannot_request_images",
+      "runner": "pytest",
+      "flow": "intake.project-intent",
+      "category": "functionality"
+    },
+    {
+      "id": "python/services/agent/tests/test_artifact_images.py:53",
+      "name": "test_foreign_project_is_not_found",
+      "runner": "pytest",
+      "flow": "intake.project-intent",
+      "category": "functionality"
+    },
+    {
+      "id": "python/services/agent/tests/test_artifact_images.py:63",
+      "name": "test_unknown_tool_is_refused",
+      "runner": "pytest",
+      "flow": "intake.project-intent",
+      "category": "functionality"
+    },
+    {
+      "id": "python/services/agent/tests/test_artifact_images.py:68",
+      "name": "test_off_frame_line_is_clipped_without_clamping_endpoints",
+      "runner": "pytest",
+      "flow": "intake.project-intent",
+      "category": "functionality"
+    },
+    {
+      "id": "python/services/agent/tests/test_artifact_images.py:76",
+      "name": "test_recipe_mismatch_is_not_served",
+      "runner": "pytest",
+      "flow": "intake.project-intent",
+      "category": "functionality"
+    },
+    {
+      "id": "python/services/agent/tests/test_artifact_images.py:81",
+      "name": "test_old_tool_version_is_not_served",
+      "runner": "pytest",
+      "flow": "intake.project-intent",
+      "category": "functionality"
+    },
+    {
+      "id": "python/services/agent/tests/test_artifact_images.py:86",
+      "name": "test_study_settings_change_the_png",
+      "runner": "pytest",
+      "flow": "intake.project-intent",
       "category": "functionality"
     },
     {
@@ -7944,56 +8586,56 @@
       "category": "functionality"
     },
     {
-      "id": "python/services/agent/tests/test_critic.py:106",
+      "id": "python/services/agent/tests/test_critic.py:109",
       "name": "test_the_checks_and_the_model_merge_into_one_verdict",
       "runner": "pytest",
       "flow": "plan.critique",
       "category": "functionality"
     },
     {
-      "id": "python/services/agent/tests/test_critic.py:141",
+      "id": "python/services/agent/tests/test_critic.py:144",
       "name": "test_each_finding_reaches_the_critic_with_the_figures_it_was_written_from",
       "runner": "pytest",
       "flow": "plan.critique",
       "category": "functionality"
     },
     {
-      "id": "python/services/agent/tests/test_critic.py:160",
+      "id": "python/services/agent/tests/test_critic.py:163",
       "name": "test_the_planners_dropped_claims_reach_the_verdict",
       "runner": "pytest",
       "flow": "plan.critique",
       "category": "functionality"
     },
     {
-      "id": "python/services/agent/tests/test_critic.py:44",
+      "id": "python/services/agent/tests/test_critic.py:47",
       "name": "test_a_plan_that_agrees_with_itself_and_its_budget_passes_every_check",
       "runner": "pytest",
       "flow": "plan.critique",
       "category": "functionality"
     },
     {
-      "id": "python/services/agent/tests/test_critic.py:53",
+      "id": "python/services/agent/tests/test_critic.py:56",
       "name": "test_the_timebox_allows_ten_percent_either_way",
       "runner": "pytest",
       "flow": "plan.critique",
       "category": "functionality"
     },
     {
-      "id": "python/services/agent/tests/test_critic.py:61",
+      "id": "python/services/agent/tests/test_critic.py:64",
       "name": "test_materials_and_stages_must_agree_in_both_directions",
       "runner": "pytest",
       "flow": "plan.critique",
       "category": "functionality"
     },
     {
-      "id": "python/services/agent/tests/test_critic.py:73",
+      "id": "python/services/agent/tests/test_critic.py:76",
       "name": "test_a_stage_resting_on_nothing_and_an_unmeasured_assessment_are_missing_evidence",
       "runner": "pytest",
       "flow": "plan.critique",
       "category": "functionality"
     },
     {
-      "id": "python/services/agent/tests/test_critic.py:95",
+      "id": "python/services/agent/tests/test_critic.py:98",
       "name": "test_the_verdict_is_held_inside_fr_704s_bounds",
       "runner": "pytest",
       "flow": "plan.critique",
@@ -8007,84 +8649,84 @@
       "category": "functionality"
     },
     {
-      "id": "python/services/agent/tests/test_graph.py:110",
+      "id": "python/services/agent/tests/test_graph.py:113",
       "name": "test_node_trail_accumulates_rather_than_replaces",
       "runner": "pytest",
       "flow": "platform.agent-runtime",
       "category": "functionality"
     },
     {
-      "id": "python/services/agent/tests/test_graph.py:120",
+      "id": "python/services/agent/tests/test_graph.py:123",
       "name": "test_no_face_declines_head_construction_with_the_gates_reason",
       "runner": "pytest",
       "flow": "intake.project-intent",
       "category": "functionality"
     },
     {
-      "id": "python/services/agent/tests/test_graph.py:136",
+      "id": "python/services/agent/tests/test_graph.py:139",
       "name": "test_a_face_brings_head_construction_in_on_the_cached_face",
       "runner": "pytest",
       "flow": "analysis.geometry",
       "category": "functionality"
     },
     {
-      "id": "python/services/agent/tests/test_graph.py:156",
+      "id": "python/services/agent/tests/test_graph.py:159",
       "name": "test_every_artifact_cites_the_projects_original",
       "runner": "pytest",
       "flow": "analysis.deterministic-studies",
       "category": "functionality"
     },
     {
-      "id": "python/services/agent/tests/test_graph.py:166",
+      "id": "python/services/agent/tests/test_graph.py:169",
       "name": "test_the_photograph_is_downloaded_once_per_run",
       "runner": "pytest",
       "flow": "platform.agent-runtime",
       "category": "functionality"
     },
     {
-      "id": "python/services/agent/tests/test_graph.py:174",
+      "id": "python/services/agent/tests/test_graph.py:177",
       "name": "test_a_second_run_rests_on_the_first_runs_cache",
       "runner": "pytest",
       "flow": "platform.agent-runtime",
       "category": "functionality"
     },
     {
-      "id": "python/services/agent/tests/test_graph.py:191",
+      "id": "python/services/agent/tests/test_graph.py:194",
       "name": "test_the_state_holds_no_credential_and_no_pixels",
       "runner": "pytest",
       "flow": "platform.agent-runtime",
       "category": "security"
     },
     {
-      "id": "python/services/agent/tests/test_graph.py:202",
+      "id": "python/services/agent/tests/test_graph.py:205",
       "name": "test_a_project_with_no_photograph_is_not_ready",
       "runner": "pytest",
       "flow": "platform.agent-runtime",
       "category": "functionality"
     },
     {
-      "id": "python/services/agent/tests/test_graph.py:209",
+      "id": "python/services/agent/tests/test_graph.py:212",
       "name": "test_a_project_with_no_intake_is_not_ready",
       "runner": "pytest",
       "flow": "platform.agent-runtime",
       "category": "functionality"
     },
     {
-      "id": "python/services/agent/tests/test_graph.py:80",
+      "id": "python/services/agent/tests/test_graph.py:83",
       "name": "test_the_graph_runs_in_order_and_branches_only_after_the_critique",
       "runner": "pytest",
       "flow": "platform.agent-runtime",
       "category": "functionality"
     },
     {
-      "id": "python/services/agent/tests/test_graph.py:90",
+      "id": "python/services/agent/tests/test_graph.py:93",
       "name": "test_graph_accepts_an_injected_checkpointer_slot",
       "runner": "pytest",
       "flow": "platform.agent-runtime",
       "category": "functionality"
     },
     {
-      "id": "python/services/agent/tests/test_graph.py:95",
+      "id": "python/services/agent/tests/test_graph.py:98",
       "name": "test_a_run_visits_every_node_once_and_only_the_agents_spend",
       "runner": "pytest",
       "flow": "platform.agent-runtime",
@@ -8322,232 +8964,239 @@
       "category": "safety"
     },
     {
-      "id": "python/services/agent/tests/test_learning.py:102",
+      "id": "python/services/agent/tests/test_learning.py:101",
+      "name": "test_screened_document_never_reaches_synthesis",
+      "runner": "pytest",
+      "flow": "retrieval.grounding",
+      "category": "safety"
+    },
+    {
+      "id": "python/services/agent/tests/test_learning.py:105",
       "name": "test_real_sdk_request_escapes_injection_and_validates_citations",
       "runner": "pytest",
       "flow": "retrieval.grounding",
       "category": "safety"
     },
     {
-      "id": "python/services/agent/tests/test_learning.py:123",
+      "id": "python/services/agent/tests/test_learning.py:126",
       "name": "test_model_refusal_and_truncation_are_not_answers",
       "runner": "pytest",
       "flow": "retrieval.grounding",
       "category": "safety"
     },
     {
-      "id": "python/services/agent/tests/test_learning.py:134",
+      "id": "python/services/agent/tests/test_learning.py:137",
       "name": "test_no_evidence_abstains_without_a_model_call",
       "runner": "pytest",
       "flow": "retrieval.grounding",
       "category": "safety"
     },
     {
-      "id": "python/services/agent/tests/test_learning.py:151",
+      "id": "python/services/agent/tests/test_learning.py:154",
       "name": "test_embedding_response_order_and_dimensions",
       "runner": "pytest",
       "flow": "retrieval.grounding",
       "category": "safety"
     },
     {
-      "id": "python/services/agent/tests/test_learning.py:184",
+      "id": "python/services/agent/tests/test_learning.py:187",
       "name": "test_corpus_tampering_and_stale_embeddings_fail_closed",
       "runner": "pytest",
       "flow": "retrieval.grounding",
       "category": "safety"
     },
     {
-      "id": "python/services/agent/tests/test_learning.py:202",
+      "id": "python/services/agent/tests/test_learning.py:205",
       "name": "test_eval_retrieval_metrics_fail_for_the_wrong_passage",
       "runner": "pytest",
       "flow": "retrieval.grounding",
       "category": "safety"
     },
     {
-      "id": "python/services/agent/tests/test_learning.py:221",
+      "id": "python/services/agent/tests/test_learning.py:225",
       "name": "test_offline_eval_does_not_claim_to_measure_answers",
       "runner": "pytest",
       "flow": "retrieval.grounding",
       "category": "safety"
     },
     {
-      "id": "python/services/agent/tests/test_learning.py:245",
+      "id": "python/services/agent/tests/test_learning.py:250",
       "name": "test_authenticated_endpoint_rejects_other_roles",
       "runner": "pytest",
       "flow": "retrieval.grounding",
       "category": "safety"
     },
     {
-      "id": "python/services/agent/tests/test_learning.py:260",
+      "id": "python/services/agent/tests/test_learning.py:265",
       "name": "test_endpoint_returns_cited_answer_with_verified_artist",
       "runner": "pytest",
       "flow": "retrieval.grounding",
       "category": "safety"
     },
     {
-      "id": "python/services/agent/tests/test_learning.py:27",
-      "name": "test_shared_request_accepts",
-      "runner": "pytest",
-      "flow": "retrieval.grounding",
-      "category": "safety"
-    },
-    {
-      "id": "python/services/agent/tests/test_learning.py:286",
+      "id": "python/services/agent/tests/test_learning.py:291",
       "name": "test_provider_verification_reports_only_authentication_metadata",
       "runner": "pytest",
       "flow": "retrieval.grounding",
       "category": "safety"
     },
     {
-      "id": "python/services/agent/tests/test_learning.py:314",
+      "id": "python/services/agent/tests/test_learning.py:30",
+      "name": "test_shared_request_accepts",
+      "runner": "pytest",
+      "flow": "retrieval.grounding",
+      "category": "safety"
+    },
+    {
+      "id": "python/services/agent/tests/test_learning.py:319",
       "name": "test_gap_explanation_cannot_smuggle_uncited_model_facts",
       "runner": "pytest",
       "flow": "retrieval.grounding",
       "category": "safety"
     },
     {
-      "id": "python/services/agent/tests/test_learning.py:32",
-      "name": "test_shared_request_rejects",
-      "runner": "pytest",
-      "flow": "retrieval.grounding",
-      "category": "safety"
-    },
-    {
-      "id": "python/services/agent/tests/test_learning.py:338",
+      "id": "python/services/agent/tests/test_learning.py:344",
       "name": "test_live_eval_preserves_retrieval_when_judge_truncates",
       "runner": "pytest",
       "flow": "retrieval.grounding",
       "category": "safety"
     },
     {
-      "id": "python/services/agent/tests/test_learning.py:37",
+      "id": "python/services/agent/tests/test_learning.py:35",
+      "name": "test_shared_request_rejects",
+      "runner": "pytest",
+      "flow": "retrieval.grounding",
+      "category": "safety"
+    },
+    {
+      "id": "python/services/agent/tests/test_learning.py:40",
       "name": "test_citation_identity_and_metadata_are_resolved_from_evidence",
       "runner": "pytest",
       "flow": "retrieval.grounding",
       "category": "safety"
     },
     {
-      "id": "python/services/agent/tests/test_learning.py:387",
+      "id": "python/services/agent/tests/test_learning.py:402",
       "name": "test_response_contract_rejects_shared_invalid_examples",
       "runner": "pytest",
       "flow": "retrieval.grounding",
       "category": "safety"
     },
     {
-      "id": "python/services/agent/tests/test_learning.py:394",
+      "id": "python/services/agent/tests/test_learning.py:409",
       "name": "test_epub_nested_quote_is_extracted_once",
       "runner": "pytest",
       "flow": "retrieval.grounding",
       "category": "safety"
     },
     {
-      "id": "python/services/agent/tests/test_learning.py:415",
+      "id": "python/services/agent/tests/test_learning.py:430",
       "name": "test_vector_rebuild_recovers_incomplete_previous_bundle",
       "runner": "pytest",
       "flow": "retrieval.grounding",
       "category": "safety"
     },
     {
-      "id": "python/services/agent/tests/test_learning.py:435",
+      "id": "python/services/agent/tests/test_learning.py:450",
       "name": "test_followup_query_shares_retrieval_context",
       "runner": "pytest",
       "flow": "retrieval.grounding",
       "category": "safety"
     },
     {
-      "id": "python/services/agent/tests/test_learning.py:449",
+      "id": "python/services/agent/tests/test_learning.py:464",
       "name": "test_slow_metrics_sink_does_not_block_an_answer",
       "runner": "pytest",
       "flow": "retrieval.grounding",
       "category": "safety"
     },
     {
-      "id": "python/services/agent/tests/test_learning.py:477",
+      "id": "python/services/agent/tests/test_learning.py:492",
       "name": "test_response_contract_accepts_shared_defaults",
       "runner": "pytest",
       "flow": "retrieval.grounding",
       "category": "safety"
     },
     {
-      "id": "python/services/agent/tests/test_learning.py:48",
-      "name": "test_insufficient_evidence_cannot_contain_a_factual_answer",
-      "runner": "pytest",
-      "flow": "retrieval.grounding",
-      "category": "safety"
-    },
-    {
-      "id": "python/services/agent/tests/test_learning.py:483",
+      "id": "python/services/agent/tests/test_learning.py:498",
       "name": "test_budget_stop_returns_deliberate_limit_response",
       "runner": "pytest",
       "flow": "retrieval.grounding",
       "category": "safety"
     },
     {
-      "id": "python/services/agent/tests/test_learning.py:505",
+      "id": "python/services/agent/tests/test_learning.py:51",
+      "name": "test_insufficient_evidence_cannot_contain_a_factual_answer",
+      "runner": "pytest",
+      "flow": "retrieval.grounding",
+      "category": "safety"
+    },
+    {
+      "id": "python/services/agent/tests/test_learning.py:520",
       "name": "test_short_explicit_topic_switch_does_not_carry_old_topic",
       "runner": "pytest",
       "flow": "retrieval.grounding",
       "category": "safety"
     },
     {
-      "id": "python/services/agent/tests/test_learning.py:516",
+      "id": "python/services/agent/tests/test_learning.py:531",
       "name": "test_spanish_generic_followup_keeps_topic_without_diluting_a_new_topic",
       "runner": "pytest",
       "flow": "retrieval.grounding",
       "category": "safety"
     },
     {
-      "id": "python/services/agent/tests/test_learning.py:527",
+      "id": "python/services/agent/tests/test_learning.py:542",
       "name": "test_spanish_vectors_avoid_accidental_english_keyword_hits",
       "runner": "pytest",
       "flow": "retrieval.grounding",
       "category": "safety"
     },
     {
-      "id": "python/services/agent/tests/test_learning.py:53",
+      "id": "python/services/agent/tests/test_learning.py:56",
       "name": "test_epub_spine_order_preserves_headings_and_excludes_boilerplate",
       "runner": "pytest",
       "flow": "retrieval.grounding",
       "category": "safety"
     },
     {
-      "id": "python/services/agent/tests/test_learning.py:552",
+      "id": "python/services/agent/tests/test_learning.py:567",
       "name": "test_repeated_followups_keep_latest_explicit_subject",
       "runner": "pytest",
       "flow": "retrieval.grounding",
       "category": "safety"
     },
     {
-      "id": "python/services/agent/tests/test_learning.py:576",
+      "id": "python/services/agent/tests/test_learning.py:591",
       "name": "test_subject_bearing_followups_retain_the_comparison_and_its_context",
       "runner": "pytest",
       "flow": "retrieval.grounding",
       "category": "safety"
     },
     {
-      "id": "python/services/agent/tests/test_learning.py:61",
+      "id": "python/services/agent/tests/test_learning.py:604",
+      "name": "test_live_eval_rejects_mock_embeddings_before_any_model_call",
+      "runner": "pytest",
+      "flow": "retrieval.grounding",
+      "category": "safety"
+    },
+    {
+      "id": "python/services/agent/tests/test_learning.py:64",
       "name": "test_chunk_tail_survives_and_overlap_does_not_cross_sections",
       "runner": "pytest",
       "flow": "retrieval.grounding",
       "category": "safety"
     },
     {
-      "id": "python/services/agent/tests/test_learning.py:69",
+      "id": "python/services/agent/tests/test_learning.py:72",
       "name": "test_retrieval_prefers_specific_evidence_and_returns_no_unknown_term",
       "runner": "pytest",
       "flow": "retrieval.grounding",
       "category": "safety"
     },
     {
-      "id": "python/services/agent/tests/test_learning.py:83",
+      "id": "python/services/agent/tests/test_learning.py:86",
       "name": "test_semantic_retrieval_finds_a_paraphrase_without_keyword_overlap",
-      "runner": "pytest",
-      "flow": "retrieval.grounding",
-      "category": "safety"
-    },
-    {
-      "id": "python/services/agent/tests/test_learning.py:98",
-      "name": "test_screened_document_never_reaches_synthesis",
       "runner": "pytest",
       "flow": "retrieval.grounding",
       "category": "safety"
@@ -8770,91 +9419,98 @@
       "category": "functionality"
     },
     {
-      "id": "python/services/agent/tests/test_plan_graph.py:121",
+      "id": "python/services/agent/tests/test_plan_graph.py:124",
       "name": "test_an_evidence_defect_gathers_lessons_again_before_the_revision",
       "runner": "pytest",
       "flow": "plan.critique",
       "category": "functionality"
     },
     {
-      "id": "python/services/agent/tests/test_plan_graph.py:159",
+      "id": "python/services/agent/tests/test_plan_graph.py:162",
       "name": "test_a_second_revise_ships_with_caution_and_never_plans_a_third_time",
       "runner": "pytest",
       "flow": "plan.critique",
       "category": "functionality"
     },
     {
-      "id": "python/services/agent/tests/test_plan_graph.py:182",
+      "id": "python/services/agent/tests/test_plan_graph.py:185",
       "name": "test_a_planner_draft_that_is_no_plan_fails_the_run",
       "runner": "pytest",
       "flow": "plan.critique",
       "category": "functionality"
     },
     {
-      "id": "python/services/agent/tests/test_plan_graph.py:203",
+      "id": "python/services/agent/tests/test_plan_graph.py:206",
       "name": "test_the_plan_state_holds_no_credential",
       "runner": "pytest",
       "flow": "platform.agent-runtime",
       "category": "security"
     },
     {
-      "id": "python/services/agent/tests/test_plan_graph.py:60",
+      "id": "python/services/agent/tests/test_plan_graph.py:63",
       "name": "test_a_ready_plan_ends_the_run_with_one_verdict",
       "runner": "pytest",
       "flow": "plan.synthesis",
       "category": "functionality"
     },
     {
-      "id": "python/services/agent/tests/test_plan_graph.py:75",
+      "id": "python/services/agent/tests/test_plan_graph.py:78",
       "name": "test_the_critic_is_shown_the_figures_behind_every_finding",
       "runner": "pytest",
       "flow": "plan.critique",
       "category": "functionality"
     },
     {
-      "id": "python/services/agent/tests/test_plan_graph.py:88",
+      "id": "python/services/agent/tests/test_plan_graph.py:91",
       "name": "test_a_revise_without_an_evidence_defect_goes_straight_back_to_the_planner",
       "runner": "pytest",
       "flow": "plan.critique",
       "category": "functionality"
     },
     {
-      "id": "python/services/agent/tests/test_planner.py:118",
+      "id": "python/services/agent/tests/test_planner.py:121",
       "name": "test_a_first_plan_is_written_without_a_revision_block",
       "runner": "pytest",
       "flow": "plan.synthesis",
       "category": "functionality"
     },
     {
-      "id": "python/services/agent/tests/test_planner.py:24",
+      "id": "python/services/agent/tests/test_planner.py:138",
+      "name": "test_the_plan_is_streamed_so_its_length_is_not_bound_by_one_read",
+      "runner": "pytest",
+      "flow": "plan.synthesis",
+      "category": "functionality"
+    },
+    {
+      "id": "python/services/agent/tests/test_planner.py:27",
       "name": "test_each_basis_resolves_to_the_evidence_it_names",
       "runner": "pytest",
       "flow": "plan.synthesis",
       "category": "functionality"
     },
     {
-      "id": "python/services/agent/tests/test_planner.py:45",
+      "id": "python/services/agent/tests/test_planner.py:48",
       "name": "test_a_claim_that_cannot_resolve_is_dropped_and_becomes_a_defect",
       "runner": "pytest",
       "flow": "plan.synthesis",
       "category": "functionality"
     },
     {
-      "id": "python/services/agent/tests/test_planner.py:61",
+      "id": "python/services/agent/tests/test_planner.py:64",
       "name": "test_a_material_whose_reason_cannot_resolve_leaves_the_list",
       "runner": "pytest",
       "flow": "plan.synthesis",
       "category": "functionality"
     },
     {
-      "id": "python/services/agent/tests/test_planner.py:80",
+      "id": "python/services/agent/tests/test_planner.py:83",
       "name": "test_what_is_not_a_plan_at_all_stops_the_run",
       "runner": "pytest",
       "flow": "plan.synthesis",
       "category": "functionality"
     },
     {
-      "id": "python/services/agent/tests/test_planner.py:85",
+      "id": "python/services/agent/tests/test_planner.py:88",
       "name": "test_a_revision_is_shown_the_previous_plan_and_its_verdict",
       "runner": "pytest",
       "flow": "plan.synthesis",
@@ -8903,84 +9559,84 @@
       "category": "functionality"
     },
     {
-      "id": "python/services/agent/tests/test_routing.py:100",
+      "id": "python/services/agent/tests/test_routing.py:103",
       "name": "test_no_face_pre_declines_head_construction_and_never_offers_it",
       "runner": "pytest",
       "flow": "intake.project-intent",
       "category": "functionality"
     },
     {
-      "id": "python/services/agent/tests/test_routing.py:126",
+      "id": "python/services/agent/tests/test_routing.py:129",
       "name": "test_an_answer_that_does_not_account_for_its_tools_stops_the_run",
       "runner": "pytest",
       "flow": "intake.project-intent",
       "category": "functionality"
     },
     {
-      "id": "python/services/agent/tests/test_routing.py:134",
+      "id": "python/services/agent/tests/test_routing.py:137",
       "name": "test_a_refusal_stops_the_run_before_its_content_is_read",
       "runner": "pytest",
       "flow": "intake.project-intent",
       "category": "functionality"
     },
     {
-      "id": "python/services/agent/tests/test_routing.py:160",
+      "id": "python/services/agent/tests/test_routing.py:163",
       "name": "test_an_answer_that_misses_its_schema_stops_the_run_and_stays_on_the_ledger",
       "runner": "pytest",
       "flow": "intake.project-intent",
       "category": "functionality"
     },
     {
-      "id": "python/services/agent/tests/test_routing.py:178",
+      "id": "python/services/agent/tests/test_routing.py:181",
       "name": "test_a_truncated_answer_stops_the_run",
       "runner": "pytest",
       "flow": "intake.project-intent",
       "category": "functionality"
     },
     {
-      "id": "python/services/agent/tests/test_routing.py:185",
+      "id": "python/services/agent/tests/test_routing.py:188",
       "name": "test_the_ledger_prices_the_model_that_answered",
       "runner": "pytest",
       "flow": "intake.project-intent",
       "category": "functionality"
     },
     {
-      "id": "python/services/agent/tests/test_routing.py:196",
+      "id": "python/services/agent/tests/test_routing.py:199",
       "name": "test_the_request_asks_for_a_structured_decision_with_fallbacks_on",
       "runner": "pytest",
       "flow": "intake.project-intent",
       "category": "functionality"
     },
     {
-      "id": "python/services/agent/tests/test_routing.py:214",
+      "id": "python/services/agent/tests/test_routing.py:217",
       "name": "test_the_model_id_is_configuration",
       "runner": "pytest",
       "flow": "intake.project-intent",
       "category": "functionality"
     },
     {
-      "id": "python/services/agent/tests/test_routing.py:225",
+      "id": "python/services/agent/tests/test_routing.py:229",
       "name": "test_no_pixels_reach_the_model",
       "runner": "pytest",
       "flow": "intake.project-intent",
       "category": "functionality"
     },
     {
-      "id": "python/services/agent/tests/test_routing.py:238",
+      "id": "python/services/agent/tests/test_routing.py:242",
       "name": "test_the_artists_goal_travels_as_data_and_cannot_close_its_block",
       "runner": "pytest",
       "flow": "safety.untrusted-input",
       "category": "safety"
     },
     {
-      "id": "python/services/agent/tests/test_routing.py:70",
+      "id": "python/services/agent/tests/test_routing.py:73",
       "name": "test_the_model_decides_every_tool_the_gate_left_open",
       "runner": "pytest",
       "flow": "intake.project-intent",
       "category": "functionality"
     },
     {
-      "id": "python/services/agent/tests/test_routing.py:89",
+      "id": "python/services/agent/tests/test_routing.py:92",
       "name": "test_every_tool_is_accounted_for_exactly_once",
       "runner": "pytest",
       "flow": "intake.project-intent",

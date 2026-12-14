@@ -1,0 +1,318 @@
+.tray {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem 0;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  padding: 3rem 0.25rem 1.75rem;
+  background:
+    radial-gradient(color-mix(in srgb, var(--foreground) 14%, transparent) 1px, transparent 1px)
+      center / 16px 16px,
+    var(--card);
+  box-shadow: inset 0 3px 12px #172d3810;
+  overflow: hidden;
+}
+
+@media (width >= 560px) {
+  .tray {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (width >= 1024px) {
+  .tray {
+    grid-template-columns: repeat(6, 1fr);
+    padding-block: 5rem 3rem;
+  }
+}
+
+.die {
+  display: grid;
+  justify-items: center;
+  gap: 1.75rem;
+  container-type: inline-size;
+  cursor: pointer;
+}
+
+.stage {
+  position: relative;
+
+  --size: min(70cqw, 148px);
+
+  width: var(--size);
+  height: var(--size);
+  perspective: 850px;
+}
+
+.stage::before {
+  content: "";
+  position: absolute;
+  inset: 78% 0 -10%;
+  background: #10202a50;
+  filter: blur(8px);
+  border-radius: 50%;
+}
+
+.cube {
+  display: block;
+  height: 100%;
+  transform-style: preserve-3d;
+  transform: rotateX(-13deg) rotateY(15deg);
+}
+
+.face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6%;
+  padding: 7%;
+  border-radius: 5%;
+  background: linear-gradient(145deg, #fff4, transparent 70%), var(--paint);
+  color: #162e40;
+  font-size: clamp(12px, 9cqw, 18px);
+  font-weight: 700;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+  box-shadow:
+    inset 0 0 0 1px #13253326,
+    inset 0 2px 3px #fffa;
+  transform: var(--rotation, rotateY(0deg)) translateZ(calc(var(--size) * 0.495));
+  backface-visibility: hidden;
+}
+
+.face:first-child::after {
+  position: absolute;
+  content: "";
+  inset: 5%;
+  border: 1px solid #162e4040;
+  border-radius: 9%;
+}
+
+.face svg {
+  width: 27%;
+  height: 27%;
+}
+
+.face span {
+  max-width: 100%;
+}
+
+.face:nth-child(2) {
+  --rotation: rotateY(-90deg);
+
+  filter: brightness(0.76);
+}
+
+.face:nth-child(3) {
+  --rotation: rotateY(90deg);
+
+  filter: brightness(0.85);
+}
+
+.face:nth-child(4) {
+  --rotation: rotateX(90deg);
+
+  filter: brightness(1.1);
+}
+
+.face:nth-child(5) {
+  --rotation: rotateX(-90deg);
+}
+
+.face:nth-child(6) {
+  --rotation: rotateY(180deg);
+}
+
+.pips {
+  width: 10%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #162e4070;
+  box-shadow:
+    -1.4em -1.4em #162e4070,
+    1.4em 1.4em #162e4070;
+}
+
+.label {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+  padding: 0.3rem 0.75rem;
+  border-radius: 2rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.die:hover .label {
+  background: var(--muted);
+}
+
+.die[aria-pressed="true"] .label {
+  background: var(--paint);
+  color: #162e40;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .die[data-roll="true"] {
+    z-index: 1;
+  }
+
+  .die[data-roll="true"] .stage {
+    animation: approach var(--flight) linear var(--delay) both;
+  }
+
+  .die[data-roll="true"] .stage::before {
+    animation: shadow var(--flight) ease-in-out var(--delay) both;
+  }
+
+  .die[data-roll="true"] .cube {
+    animation: tumble var(--flight) linear var(--delay) both;
+  }
+
+  .die[data-roll="true"] .label {
+    animation: reveal var(--flight) ease-out var(--delay) both;
+  }
+
+  .die[data-roll="true"] .stage::after {
+    content: "";
+    position: absolute;
+    width: 6%;
+    aspect-ratio: 1;
+    left: 47%;
+    top: 70%;
+    color: var(--paint);
+    border-radius: 50%;
+    box-shadow:
+      -57cqw -24cqw,
+      49cqw -47cqw,
+      38cqw -68cqw,
+      -40cqw -61cqw,
+      54cqw 5cqw,
+      -48cqw 10cqw;
+    animation: splatter calc(var(--flight) * 0.2) calc(var(--delay) + var(--flight) * 0.79) both;
+  }
+}
+
+/* The stage follows the table. Only the cube lifts away from its shadow. */
+@keyframes approach {
+  0% {
+    transform: translate(var(--launch-x), var(--launch-y)) scale(0.055);
+    opacity: 0;
+  }
+
+  6% {
+    opacity: 1;
+  }
+
+  42% {
+    transform: translate(calc(var(--launch-x) * 0.62), calc(var(--launch-y) * 0.62)) scale(0.36);
+  }
+
+  70% {
+    transform: translate(calc(var(--launch-x) * 0.19), calc(var(--launch-y) * 0.19)) scale(0.76);
+  }
+
+  90% {
+    transform: translate(calc(var(--launch-x) * 0.012), calc(var(--launch-y) * 0.012)) scale(0.99);
+  }
+
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+}
+
+@keyframes tumble {
+  0% {
+    transform: translateY(-70%) rotateX(825deg) rotateY(calc(var(--spin) * 410deg)) rotateZ(60deg);
+  }
+
+  22% {
+    transform: translateY(-93%) rotateX(619deg) rotateY(calc(var(--spin) * 300deg)) rotateZ(-25deg);
+  }
+
+  44% {
+    transform: translateY(-6%) rotateX(445deg) rotateY(calc(var(--spin) * 185deg)) rotateZ(8deg);
+  }
+
+  56% {
+    transform: translateY(-46%) rotateX(325deg) rotateY(calc(var(--spin) * 124deg)) rotateZ(-17deg);
+  }
+
+  69% {
+    transform: translateY(-4%) rotateX(177deg) rotateY(calc(var(--spin) * 88deg)) rotateZ(5deg);
+  }
+
+  77% {
+    transform: translateY(-25%) rotateX(96deg) rotateY(calc(var(--spin) * 42deg)) rotateZ(-9deg);
+  }
+
+  85% {
+    transform: translateY(2%) rotateX(-5deg) rotateY(20deg) rotateZ(3deg);
+  }
+
+  92% {
+    transform: translateY(-6%) rotateX(-21deg) rotateY(12deg) rotateZ(-2deg);
+  }
+
+  100% {
+    transform: translateY(0) rotateX(-13deg) rotateY(15deg) rotateZ(0deg);
+  }
+}
+
+@keyframes shadow {
+  0%,
+  22% {
+    opacity: 0.15;
+    transform: scale(0.6);
+  }
+
+  44%,
+  69%,
+  85%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  56%,
+  77% {
+    opacity: 0.35;
+    transform: scale(0.78);
+  }
+}
+
+@keyframes reveal {
+  0%,
+  70% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes splatter {
+  0% {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+
+  40% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(1.16);
+    opacity: 0;
+  }
+}
+
+@media (width < 1024px) {
+  .tray {
+    order: 1;
+  }
+}

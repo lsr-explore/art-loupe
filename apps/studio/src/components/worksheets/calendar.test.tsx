@@ -6,6 +6,7 @@ import messages from '../../../messages/en.json';
 import { Calendar } from './calendar';
 import { calendarSample } from './calendar-sample';
 afterEach(cleanup);
+// @trace flow=practice.worksheets category=data
 it.each([
   [2026, 2, 28, 0],
   [2028, 2, 29, 2],
@@ -27,6 +28,7 @@ it.each([
   expect(screen.getByRole('img').querySelectorAll('path')).toHaveLength(count);
 });
 
+// @trace flow=practice.worksheets category=functionality
 it('embeds the two image sheets once and assigns day 17 to the second sheet', () => {
   const date = { year: 2026, month: 12 };
   const artwork = {

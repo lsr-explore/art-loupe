@@ -26,10 +26,18 @@ const renderEditor = () => {
   return { close, apply };
 };
 
+// @trace flow=analysis.deterministic-studies category=a11y
+it('moves focus to the heading that names the study editor', () => {
+  renderEditor();
+  const region = screen.getByRole('region', { name: 'Value map' });
+  const heading = screen.getByRole('heading', { name: 'Value map' });
+  expect(region).toContainElement(heading);
+  expect(heading).toHaveFocus();
+});
+
 // @trace flow=analysis.deterministic-studies category=functionality
 it('closes the inline editor without saving its draft', () => {
   const { close, apply } = renderEditor();
-  expect(screen.getByRole('heading', { name: 'Value map' })).toHaveFocus();
   fireEvent.click(screen.getByRole('button', { name: 'Close study' }));
   expect(close).toHaveBeenCalledOnce();
   expect(apply).not.toHaveBeenCalled();

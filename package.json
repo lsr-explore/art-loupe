@@ -33,7 +33,7 @@
     "contrast:report": "node scripts/reports/contrast-report.mjs",
     "contrast:check": "node scripts/reports/contrast-report.mjs --check",
     "contrast:check:strict": "node scripts/reports/contrast-report.mjs --check --strict",
-    "traceability:report": "node scripts/reports/traceability-report.mjs",
+    "traceability:report": "node scripts/reports/traceability-report.mjs && oxfmt docs/test-traceability-reports/traceability.json",
     "traceability:check": "node scripts/reports/traceability-report.mjs --check",
     "traceability:fix": "node scripts/reports/traceability-report.mjs --fix",
     "traceability:run": "node scripts/reports/traceability-report.mjs --run",

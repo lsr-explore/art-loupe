@@ -33,8 +33,8 @@ Three things are different here:
 
 ## Tagging a test
 
-One line, next to the test. Untagged tests simply don't appear in the matrix — adoption is
-incremental, and *missing* is reported, never failed.
+Put the annotation next to the test or on its enclosing suite. CI checks each package
+against [its untagged baseline](untagged-baseline.json). The default allowance is zero.
 
 ```python
 # python — module-level default, per-test override
@@ -134,9 +134,11 @@ Hard failure:
   isn't `{ type, description }`, or a `@trace` comment binding to nothing
 - a half-annotation — a flow with no category, or a category with no flow
 - catalog integrity — duplicate ids, a bad severity, an alias pointing at a non-category
+- a test outside the surfaces declared for its flow
+- a package exceeding its untagged baseline
 
-Reported only: untagged tests, flows with no covering test, and expected-category
-shortfalls.
+The report also flags flows without tests and missing expected categories. These warnings
+do not fail CI.
 
 ## Limits — read before quoting a number
 

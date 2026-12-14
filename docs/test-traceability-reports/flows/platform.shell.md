@@ -13,11 +13,11 @@ App shell, navigation, theming, and localization
 | **Severity** | P2 |
 | **Why** | The chrome every surface renders identically. Regressions here are wide but shallow, and a11y lives here. |
 | **Surfaces** | `apps/entry` · `apps/studio` · `apps/operations` · `packages/fascia` |
-| **Tests** | 144 (7 parametrized) |
-| **Covered** | a11y 34 · functionality 110 |
+| **Tests** | 145 (8 parametrized) |
+| **Covered** | a11y 35 · functionality 110 |
 | **Not covered** | security · privacy · safety · data · performance |
 
-## Vitest — 136
+## Vitest — 137
 
 | Category | Test | Location |
 | --- | --- | --- |
@@ -61,13 +61,14 @@ App shell, navigation, theming, and localization
 | functionality | renders static fallback ReactNode when provided | `apps/operations/src/components/ui/error-boundary.test.tsx:42` |
 | functionality | renders fallback render function with error and reset | `apps/operations/src/components/ui/error-boundary.test.tsx:56` |
 | functionality | resets error state when reset is called | `apps/operations/src/components/ui/error-boundary.test.tsx:80` |
-| functionality | renders the page heading | `apps/studio/src/app/[locale]/home/page.test.tsx:29` |
-| functionality | offers intake as a link to the project route | `apps/studio/src/app/[locale]/home/page.test.tsx:37` |
-| a11y | has no accessibility violations | `apps/studio/src/app/[locale]/home/page.test.tsx:47` |
+| functionality | renders the page heading | `apps/studio/src/app/[locale]/home/page.test.tsx:47` |
+| functionality | offers intake as a link to the project route | `apps/studio/src/app/[locale]/home/page.test.tsx:55` |
+| a11y | has no accessibility violations | `apps/studio/src/app/[locale]/home/page.test.tsx:65` |
 | functionality | renders the heading and the login section | `apps/studio/src/app/[locale]/page.test.tsx:29` |
 | functionality | renders the backdrop as a decorative image, not an announced one | `apps/studio/src/app/[locale]/page.test.tsx:36` |
 | functionality | applies the 0.75 to the image itself rather than as a scrim over it | `apps/studio/src/app/[locale]/page.test.tsx:49` |
 | a11y | has no accessibility violations | `apps/studio/src/app/[locale]/page.test.tsx:59` |
+| a11y | links to the active $path page in $locale | `apps/studio/src/components/layout/studio-nav.test.tsx:15` |
 | functionality | renders children when no error occurs | `apps/studio/src/components/ui/error-boundary.test.tsx:15` |
 | functionality | renders default fallback when a child throws | `apps/studio/src/components/ui/error-boundary.test.tsx:25` |
 | functionality | renders static fallback ReactNode when provided | `apps/studio/src/components/ui/error-boundary.test.tsx:42` |

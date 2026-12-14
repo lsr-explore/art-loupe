@@ -21,26 +21,26 @@ The Plan Critic judges the plan, never the artwork
 
 | Category | Test | Location |
 | --- | --- | --- |
-| functionality | test_a_plan_that_agrees_with_itself_and_its_budget_passes_every_check | `python/services/agent/tests/test_critic.py:44` |
-| functionality | test_the_timebox_allows_ten_percent_either_way | `python/services/agent/tests/test_critic.py:53` |
-| functionality | test_materials_and_stages_must_agree_in_both_directions | `python/services/agent/tests/test_critic.py:61` |
-| functionality | test_a_stage_resting_on_nothing_and_an_unmeasured_assessment_are_missing_evidence | `python/services/agent/tests/test_critic.py:73` |
-| functionality | test_the_verdict_is_held_inside_fr_704s_bounds | `python/services/agent/tests/test_critic.py:95` |
-| functionality | test_the_checks_and_the_model_merge_into_one_verdict | `python/services/agent/tests/test_critic.py:106` |
-| functionality | test_each_finding_reaches_the_critic_with_the_figures_it_was_written_from | `python/services/agent/tests/test_critic.py:141` |
-| functionality | test_the_planners_dropped_claims_reach_the_verdict | `python/services/agent/tests/test_critic.py:160` |
-| functionality | test_the_critic_is_shown_the_figures_behind_every_finding | `python/services/agent/tests/test_plan_graph.py:75` |
-| functionality | test_a_revise_without_an_evidence_defect_goes_straight_back_to_the_planner | `python/services/agent/tests/test_plan_graph.py:88` |
-| functionality | test_an_evidence_defect_gathers_lessons_again_before_the_revision | `python/services/agent/tests/test_plan_graph.py:121` |
-| functionality | test_a_second_revise_ships_with_caution_and_never_plans_a_third_time | `python/services/agent/tests/test_plan_graph.py:159` |
-| functionality | test_a_planner_draft_that_is_no_plan_fails_the_run | `python/services/agent/tests/test_plan_graph.py:182` |
+| functionality | test_a_plan_that_agrees_with_itself_and_its_budget_passes_every_check | `python/services/agent/tests/test_critic.py:47` |
+| functionality | test_the_timebox_allows_ten_percent_either_way | `python/services/agent/tests/test_critic.py:56` |
+| functionality | test_materials_and_stages_must_agree_in_both_directions | `python/services/agent/tests/test_critic.py:64` |
+| functionality | test_a_stage_resting_on_nothing_and_an_unmeasured_assessment_are_missing_evidence | `python/services/agent/tests/test_critic.py:76` |
+| functionality | test_the_verdict_is_held_inside_fr_704s_bounds | `python/services/agent/tests/test_critic.py:98` |
+| functionality | test_the_checks_and_the_model_merge_into_one_verdict | `python/services/agent/tests/test_critic.py:109` |
+| functionality | test_each_finding_reaches_the_critic_with_the_figures_it_was_written_from | `python/services/agent/tests/test_critic.py:144` |
+| functionality | test_the_planners_dropped_claims_reach_the_verdict | `python/services/agent/tests/test_critic.py:163` |
+| functionality | test_the_critic_is_shown_the_figures_behind_every_finding | `python/services/agent/tests/test_plan_graph.py:78` |
+| functionality | test_a_revise_without_an_evidence_defect_goes_straight_back_to_the_planner | `python/services/agent/tests/test_plan_graph.py:91` |
+| functionality | test_an_evidence_defect_gathers_lessons_again_before_the_revision | `python/services/agent/tests/test_plan_graph.py:124` |
+| functionality | test_a_second_revise_ships_with_caution_and_never_plans_a_third_time | `python/services/agent/tests/test_plan_graph.py:162` |
+| functionality | test_a_planner_draft_that_is_no_plan_fails_the_run | `python/services/agent/tests/test_plan_graph.py:185` |
 
 ## Vitest — 3
 
 | Category | Test | Location |
 | --- | --- | --- |
-| functionality | shows the final verdict with its open defects, and what the first review found | `apps/studio/src/components/project/plan-summary.test.tsx:81` |
-| functionality | says the Plan Critic found nothing when a first plan is ready | `apps/studio/src/components/project/plan-summary.test.tsx:97` |
+| functionality | shows the final verdict with its open defects, and what the first review found | `apps/studio/src/components/project/plan-summary.test.tsx:127` |
+| functionality | says the Plan Critic found nothing when a first plan is ready | `apps/studio/src/components/project/plan-summary.test.tsx:142` |
 | safety | refuses a plan the contract refuses, such as a measured claim with no finding | `apps/studio/src/lib/runs/relay-run-events.test.ts:61` |
 
 ---

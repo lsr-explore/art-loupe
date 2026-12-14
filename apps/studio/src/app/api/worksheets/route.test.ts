@@ -24,7 +24,32 @@ afterEach(() => {
   readFile.mockReset();
   vi.restoreAllMocks();
 });
+// @trace flow=practice.worksheets category=functionality
 describe('worksheet generation', () => {
+  // @trace flow=practice.drawing-dice category=data
+  it('generates localized dice and rejects incomplete sets', async () => {
+    const faces = ['uno', 'dos', 'tres', 'cuatro', 'cinco', 'seis'];
+    const dice = {
+      subject: faces,
+      place: faces,
+      light: faces,
+      medium: faces,
+      palette: faces,
+      twist: faces,
+    };
+    session.mockResolvedValue({ role: 'artist', username: 'dice' });
+    const provider = vi
+      .spyOn(globalThis, 'fetch')
+      .mockResolvedValueOnce(answer(dice))
+      .mockResolvedValueOnce(answer({ ...dice, light: [] }));
+    const response = await POST(request('dice', 'el mar'));
+    expect(await response.json()).toEqual(dice);
+    expect(provider.mock.calls[0][1]?.body).toContain('Spanish');
+    expect(provider.mock.calls[0][1]?.body).toContain('el mar');
+    session.mockResolvedValue({ role: 'artist', username: 'incomplete-dice' });
+    expect((await POST(request('dice'))).status).toBe(502);
+  });
+
   it('uses the shared key file when no direct key is configured', async () => {
     session.mockResolvedValue({ role: 'artist', username: 'file-key' });
     config.OPENAI_API_KEY = '';
@@ -34,6 +59,7 @@ describe('worksheet generation', () => {
     expect(readFile).toHaveBeenCalledWith('/test/key', 'utf8');
     expect(provider.mock.calls[0][1]?.headers).toMatchObject({ Authorization: 'Bearer file-key' });
   });
+  // @trace category=privacy
   it('keeps unreadable and empty files private and skips OpenAI', async () => {
     session.mockResolvedValue({ role: 'artist', username: 'missing-key' });
     config.OPENAI_API_KEY = '';
@@ -45,6 +71,7 @@ describe('worksheet generation', () => {
     expect((await POST(request('steps'))).status).toBe(503);
     expect(provider).not.toHaveBeenCalled();
   });
+  // @trace category=security
   it('requires a session, same origin and bounded input before calling OpenAI', async () => {
     const provider = vi.spyOn(globalThis, 'fetch');
     session.mockResolvedValue(null);
@@ -76,6 +103,7 @@ describe('worksheet generation', () => {
       expect(provider).toHaveBeenCalledTimes(1);
     },
   );
+  // @trace category=data
   it('requests exactly one example per day and rejects missing days', async () => {
     const date = { month: 2, year: new Date().getFullYear() };
     const calendarRequest = (month: number) =>
@@ -117,6 +145,7 @@ describe('worksheet generation', () => {
     session.mockResolvedValue({ role: 'artist', username: 'incomplete' });
     expect((await POST(calendarRequest(2))).status).toBe(502);
   });
+  // @trace category=security
   it('rejects markup in a drawing', async () => {
     session.mockResolvedValue({ role: 'artist', username: 'malformed' });
     const sheet = sample('steps', false);
@@ -126,6 +155,7 @@ describe('worksheet generation', () => {
   });
 });
 
+// @trace flow=practice.worksheets category=data
 it.each([
   ['birds', 'en', 'Robin'],
   ['aves', 'es', 'Petirrojo'],
@@ -171,6 +201,7 @@ const imageRequest = (format: string) =>
       ...(format === 'calendar' ? { date: { month: 12, year: new Date().getFullYear() } } : {}),
     }),
   });
+// @trace flow=practice.worksheets category=performance
 it.each([
   { format: 'calendar', count: 31, pages: 2, columns: 4 },
   { format: 'sketches', count: 9, pages: 1, columns: 3 },
@@ -213,6 +244,7 @@ it.each([
     }
   },
 );
+// @trace flow=practice.worksheets category=privacy
 it('rejects malformed image responses without leaking provider content', async () => {
   session.mockResolvedValue({ role: 'artist', username: 'invalid-image' });
   vi.spyOn(globalThis, 'fetch')

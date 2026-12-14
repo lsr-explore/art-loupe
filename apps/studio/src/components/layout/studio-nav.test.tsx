@@ -11,7 +11,10 @@ vi.mock('@/i18n/navigation', () => ({ Link: 'a', usePathname }));
 
 afterEach(cleanup);
 
+// @trace flow=platform.shell category=a11y
 it.each([
+  { locale: 'en', messages: english, label: 'Drawing dice', path: '/drawing-dice' },
+  { locale: 'es', messages: spanish, label: 'Dados de dibujo', path: '/drawing-dice' },
   { locale: 'en', messages: english, label: 'Worksheets', path: '/worksheets' },
   { locale: 'es', messages: spanish, label: 'Hojas de dibujo', path: '/worksheets' },
   { locale: 'en', messages: english, label: 'Get inspired', path: '/get-inspired' },

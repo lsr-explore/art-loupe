@@ -11,6 +11,7 @@ afterEach(() => {
   vi.useRealTimers();
   vi.restoreAllMocks();
 });
+// @trace flow=practice.worksheets category=functionality
 it('allows an editable random topic, keeps the last result on failure and adjusts practice space locally', async () => {
   const provider = vi
     .spyOn(globalThis, 'fetch')
@@ -44,6 +45,7 @@ it('allows an editable random topic, keeps the last result on failure and adjust
   expect(container.querySelectorAll('path[fill^="#"]')).toHaveLength(3);
 });
 
+// @trace flow=practice.worksheets category=functionality
 it('shows the selected month of this year and allows a blank theme', async () => {
   const year = new Date().getFullYear();
   const provider = vi
@@ -70,6 +72,7 @@ it('shows the selected month of this year and allows a blank theme', async () =>
   });
 });
 
+// @trace flow=practice.worksheets category=functionality
 it.each([200, 502])('rotates warm-ups until the request resolves with %i', async (status) => {
   vi.useFakeTimers();
   let finish!: (response: Response) => void;
@@ -96,4 +99,18 @@ it.each([200, 502])('rotates warm-ups until the request resolves with %i', async
   });
   expect(screen.queryByRole('timer')).toBeNull();
   expect(screen.getByText('Download SVG')).toBeEnabled();
+});
+
+// @trace flow=practice.worksheets category=a11y
+it('updates the topic label and required state when switching to a calendar', () => {
+  render(
+    <NextIntlClientProvider locale="en" messages={messages}>
+      <WorksheetMaker />
+    </NextIntlClientProvider>,
+  );
+  expect(screen.getByRole('textbox', { name: messages.worksheets.topic })).toBeRequired();
+  fireEvent.change(screen.getByRole('combobox', { name: messages.worksheets.format }), {
+    target: { value: 'calendar' },
+  });
+  expect(screen.getByRole('textbox', { name: messages.worksheets.theme })).not.toBeRequired();
 });
