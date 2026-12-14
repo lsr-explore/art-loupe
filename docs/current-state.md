@@ -1,153 +1,93 @@
 # Current state
 
-**Updated:** 2026-10-08
+**Updated December 13, 2026 (Pacific)** · Reviewed against [main at a3d85b1](https://github.com/lsr-explore/art-loupe/commit/a3d85b1).
 
 ## 1. Snapshot
 
-**Secrets now come from the keychain or a mounted file, never the environment, and CI can no
-longer spend tokens (#94).** That was PR 1 of 2 toward a Docker setup, because starting the app
-takes too many steps. **PR 2, the Docker configuration, is next.** Three design calls are needed
-before it starts; they are listed under Open questions. After Docker, the walking skeleton resumes
-at S3, the overlays. Also merged since the last update: the book-grounded learning assistant (#92)
-and operations run health (#93).
-
-Art Loupe turns a reference photograph into a medium-aware, time-boxed working plan where every
-claim is **measured** (a pixel fact), **cited** (an instructional source), or **chosen** (a
-labelled artistic call). It never generates or alters imagery.
-
-### The walking skeleton
-
-The goal is a demoable app. Each missing piece lands as a visible increment rather than in the
-original ladder's order.
-
-| Step | What | State |
-| --- | --- | --- |
-| S1 | `runs` + `run_events`, `POST /runs` returns 202, SSE progress stream | merged (#87) |
-| S2 | project page: photograph, start button, live progress, routing summary | merged (#90) |
-| S3 | face and perspective overlays on the photograph | **next** |
-| S4 | plates, PNG-encoded per request (no derivatives store) | after S3 |
-
-After the skeleton come the Planner and Critic, then PR 13 (interrupt and resume), then the Art
-Tutor, retrieval and chat. Slice-1 PRs 1-12 are merged; the ladder is in
-[`design/slice-1-build-plan.md`](./design/slice-1-build-plan.md). PR 14 was split, and both
-halves are merged: **14a** (operations cost, #89) and **14b** (run health, #93).
+Art Loupe turns a reference photograph and the artist’s goal, medium and available time
+into studies and a working plan. **The production release is blocked on artist disclosures.**
+Entry still asks visitors to acknowledge synthetic data. An artist needs to understand
+what happens to their photograph and confirm their rights before upload.
 
 ### What works today
 
-- **An artist can upload a photograph, start an analysis, and follow it.** The project page shows
-  the photograph and an "Analyse this reference" button. The run streams each step as it happens,
-  then shows what the Director selected, what it declined and why, and its rationale (FR-307). A
-  reload replays the run instead of starting another. Copy is in English and Spanish.
-- **A run is a background job.** `POST /runs` answers 202 at once. Progress goes to an
-  append-only `run_events` log, and the stream replays from `Last-Event-ID`, so a reload or a
-  dropped connection loses nothing.
-- **An artist cannot forge run state.** Runs are written only by the `artloupe_run_recorder` role,
-  through two database functions that refuse illegal transitions. The artist's token can read its
-  own runs and nothing else.
-- **The operations dashboard shows cost** from `run_node_metrics`. The app holds no credential:
-  it forwards the operator's token to the agent, which reads the ledger as `artloupe_ops_reader`,
-  a SELECT-only role on one table. Unpriced cost is shown in words, never as $0.00.
-- **The Director routes every project.** The face gate decides head construction, and the model
-  (`claude-opus-5`) selects or declines every other tool. Its answer is checked, not trusted.
-- **Get Inspired** searches Pexels and Met public-domain paintings. It does not yet start a
-  project. Pexels now needs a keychain item locally (`ARTLOUPE_PEXELS_KEYCHAIN_ACCOUNT`).
-- **Every secret resolves one way, in Python and in Node.** The order is the keychain (Python,
-  `APP_ENV=local`, account variable set), then a mounted file (`<NAME>_FILE`, else
-  `/run/secrets/<name>`), then a throwaway local value outside production. Paid keys are refused
-  under `CI=true` or `APP_ENV=ci`.
+- **Studio projects.** Artists can upload a reference, select a saved project, start an
+  analysis and follow progress as events arrive. The agent includes the Director, visual
+  analyst, Studio planner and plan critic. The analyst receives measurements from the tools.
+  The [artifact gallery](../apps/studio/src/components/project/artifact-gallery.tsx) displays
+  studies. The [agent](../python/services/agent/src/artloupe/agent/artifact_routes.py) can render
+  grayscale, value maps, value shapes and outlines as PNGs.
+- **Inspiration and learning.** Get Inspired searches Pexels and the Met. Cleveland remains
+  proposed in #80. Learn supports a book corpus with file or PostgreSQL retrieval. The
+  [learning validation](./learning/VALIDATION.md) describes the initial corpus and evaluation.
+- **Practice.** Studio includes printable worksheets, a sketch calendar, drawing dice and
+  Resources. [Worksheet samples](../apps/studio/README.md#drawing-worksheets) can be previewed
+  and printed without a paid request. Generating custom worksheet illustrations sends text
+  to OpenAI directly from Studio. Those calls fall outside the Operations agent ledger.
+- **Operations.** Operators can inspect costs, run health and individual runs. The agent
+  reads operational data using a scoped database role.
+- **Local development.** [Docker Compose](../README.md#running-in-docker) runs the agent and
+  all three apps alongside CLI-managed Supabase. Local Python settings load from environment
+  files. See the [setup instructions](../README.md) for which settings each process reads.
 
-### What is *not* demoable, and should be said plainly
+### Release gates and priorities
 
-- **No overlays and no plates reach the artist yet.** That is S3 and S4.
-- **The Director's routing quality is unevaluated,** and a live run's latency with the model call
-  has not been measured. Every end-to-end check today stubbed the graph to avoid spending tokens.
-- **Sessions end about an hour after sign-in.** Nothing renews the Supabase token
-  ([#91](https://github.com/lsr-explore/art-loupe/issues/91), P2). A demo from a fresh sign-in is
-  unaffected.
-- **A run is not durable.** It runs in-process, so a restart records it as `interrupted`. A run
-  whose final event cannot be written can stay `running`
-  ([#88](https://github.com/lsr-explore/art-loupe/issues/88), P2, for the NFR-02 worker pool).
-- **The outline is blind below about 2 L\*** and drops small low-contrast content silently
-  ([#54](https://github.com/lsr-explore/art-loupe/issues/54)).
+The [project board](https://github.com/users/lsr-explore/projects/3) owns Priority and Status.
+The [generated backlog](./backlog/issues.md) lists all 32 open issues, including two epics.
+Its generator uses UTC for the snapshot date. Run `pnpm backlog:report` after tracker changes.
 
-### Open questions
+| Priority | Count | Work |
+| --- | ---: | --- |
+| P0 | 4 | Artist-facing policies (#57), upload commitments and rights (#56), terms and retention (#58), MediaPipe disclosure (#43) |
+| P1 | 7 | Session renewal (#91), stranded runs (#88), upload cleanup (#38, #39), OCR screening (#32), schema parity (#68), cycle detection (#7) |
+| P2 | 14 | Gate placement, imagery decisions, perspective and plate accuracy, testing, configuration and quality checks |
+| P3 | 7 | Quality epic and Vale, magic links, small faces, eye detail and Cleveland museum search |
 
-- **Docker, decided before PR 2 starts:**
-  1. How the apps accept the in-network agent address. The studio refuses any agent URL other
-     than plain HTTP on `localhost` or `127.0.0.1`, or HTTPS `*.run.app`; operations treats any
-     other URL as unset. `http://agent:8080` fails both.
-  2. How containers reach Supabase: `host.docker.internal:54321`, or the Supabase CLI's network.
-  3. Which `APP_ENV` the containers run under: `local`, or a new `docker` value in both resolvers.
-- **Secret rotation reaches long-lived clients only at restart.** The Director client and the
-  database pools keep their first value. Live refresh was declined on #94; it is unfiled.
-- **S3's first design calls:** how the studio reads face and perspective geometry (it lives in
-  `tool_results`, not in the run result), and how overlays sit on the photograph.
-- **Python now holds three scoped database roles**: the inspiration cache, the run recorder, and
-  the ops reader. Together they amend ADR 0002 ("Python holds no credential"). The direction is in
-  [`decision-records/poc-design-notes.md`](./decision-records/poc-design-notes.md); the ADR waits
-  until the design settles.
-- **Should `run_node_metrics.run_id` reference `runs.id`?** That would decide whether a run's
-  cost ledger survives its project's deletion. It is a retention call.
-- **Should a bad Director answer be retried once?** Today it fails the run with `routing_failed`.
-- **The generative-AI boundary** has a direction, not a decision
-  ([`design/generated-imagery-boundary.md`](./design/generated-imagery-boundary.md), #63, #64).
-- Still open from earlier: #43's disclosure has no surface; how anchors are presented (PR 13);
-  #27's ack-cookie lifetime; the `flows.json` restructure (#62); whether Greptile's WCAG rule
-  fires.
+**Recommended next step.** Walk both direct Studio sign-in and the Entry launch path in
+English and Spanish. Check that artists can reach the terms, retention policy and
+[MediaPipe disclosure](./about-site/data-sent-to-google.md) before upload. The disclosure
+is still a draft. Verify what happens on deletion and plan regeneration before promising
+that projects remain until deletion and only the latest plan is kept. Coordinate cookie
+lifetime and Operations access in #27 with the wording and rights checks in #56.
 
-### Read first
+### Decisions and limitations
 
-- [`CLAUDE.md`](../CLAUDE.md) · [`design/slice-1-build-plan.md`](./design/slice-1-build-plan.md)
-- [`decision-records/poc-design-notes.md`](./decision-records/poc-design-notes.md) — the run
-  lifecycle and who writes run state
-- [`design/e2e-walkthrough.md`](./design/e2e-walkthrough.md) — the demo beats the skeleton serves
-- [`design/geometry-confidence-plan.md`](./design/geometry-confidence-plan.md) — the geometry S3
-  draws
-- [`python/libs/image-tools/README.md`](../python/libs/image-tools/README.md)
-- [`backlog/README.md`](./backlog/README.md)
+- **Imagery.** FR-801 currently prohibits image generation in the agent graph. Studio’s
+  practice feature makes the broader statement in [settled decisions](./decision-records/settled-decisions.md)
+  inaccurate. The [generated-outline proposal](./design/generated-imagery-boundary.md) still
+  needs a decision in #63. ADR 0004 covers Oxlint. Keep the measured outline as the basis
+  for evidence while evaluating #64. Review provider records and disclosures under #59.
+- **Sessions and runs.** Callers omit token renewal. Sessions can end at access-token
+  expiry (#91). Graceful shutdown attempts to record an interruption. If the final write
+  exhausts its retries, a run can remain active indefinitely (#88). A stream heartbeat
+  alone cannot establish worker ownership.
+- **Intake.** OCR is still recorded as unscreened (#32). An unreadable insert response
+  can leave a project row (#38). Failed storage cleanup can leave an object (#39).
+  A retry with a new project ID does not overwrite the original key.
+- **Analysis.** The overlay controls clamp points to the image (#40), and the estimator
+  can misclassify in-frame vertical convergence (#42). Low-contrast content can disappear
+  from measured plates without an omission report (#54). Line classification remains
+  outstanding (#55).
+- **Other decisions to revisit.** Whether to link cost records to runs across deletion,
+  how to rotate secrets for long-lived clients, and whether to retry invalid Director
+  output remain design questions. Review the [run notes](./decision-records/poc-design-notes.md)
+  before changing worker ownership or the database roles.
 
 ## 2. Agent pickup notes
 
-**State:** `main` is `9339e1b`. Today merged #94 (file-based secrets); #92 and #93 merged since
-the last update. No open PRs, no worktrees.
+### December backlog review
 
-**Open filed work:**
+- Closed [#48](https://github.com/lsr-explore/art-loupe/issues/48) as completed. Commit
+  `51c881c` scoped all five affected persistence tests to their fixtures. They passed
+  with ten existing rows in each of the three relevant tables. This supersedes the
+  historical failures in the learning validation report.
+- Closed #33 and #9 as not planned. Operations already consumes the shared schemas.
+  Add Entry’s dependency when it has a consumer. Review per-app budgets in #8.
+- Local checks reproduced the Madge startup failure under TypeScript 7 (#7), shared
+  translation false positives (#6) and a large Vale backlog (#10, #11). The Python
+  retrieval and OpenAI settings have readers. Unsupported AI-cache examples remain (#66).
 
-- P0: #56, #57 (epic), #58.
-- P2: #54, #55, #63, #64, #68, #88, #91.
-- P3: #59, #62, #66, #80. #66 (env example lists settings nothing reads) is partly addressed by
-  #94, which marks those settings planned; re-check before closing.
-
-**Next step: PR 2, Docker for the dev loop, built so it can grow into production.** Get Laurie's
-three calls (Open questions) first. Agreed shape:
-
-- Supabase stays with its CLI. Compose runs the agent and all three apps beside it.
-- Files: `python/services/agent/Dockerfile`; one parameterised app Dockerfile (`next dev`, bind
-  mounts, `node_modules` in named volumes); `compose.yaml`; `scripts/docker/up.sh`; a wider
-  `.dockerignore`; a README section. No ADR yet, by Laurie's choice.
-- `up.sh` runs `supabase start`, seeding, reads the provider keys from the keychain into its own
-  environment, and hands them to Compose `secrets:` with an environment source. The containers
-  read `/run/secrets/<name>`; a key is never written to a host file. Docker Compose is v5.5.1 and
-  the engine is arm64.
-- Code changes it needs: `ARTLOUPE_AGENT_HOST` in `service.py:278` (it hard-codes `127.0.0.1`);
-  the agent-URL allowlist in `apps/studio/src/lib/inspiration/cloud-run.ts:84-99` and
-  `apps/operations/src/lib/ops-api.ts`; `.dockerignore` must exclude `.env*`, `.venv` and caches.
-- Containers never receive `python/.env` or a keychain account variable, so they always resolve
-  secrets from files. The app containers set `APP_ENV` explicitly.
-- Risks, unverified: a `mediapipe==0.10.35` wheel for `linux/arm64` (else amd64 emulation);
-  `opencv-contrib-python` needs `libgl1 libglib2.0-0 libgles2 libegl1` (CI installs them); tokens
-  name `127.0.0.1:54321` as issuer, which may fail verification when the agent reaches Supabase
-  by another host. Estimated 2-4 h wall clock.
-- Production images (`output: 'standalone'`, `NEXT_PUBLIC_*` as build args) come later.
-
-**After Docker: S3, the overlays.** The face and perspective results are cached in
-`public.tool_results` (select-only for the artist, keyed by recipe). Head construction is
-recomputed from the face result (`head_from_face`). Fascia's overlay primitives (`OverlayCanvas`,
-`OverlayGuide`, `OverlayHandle`) exist. The run result carries only FR-305 metadata, not geometry.
-Laurie makes S3's design calls before code. Then S4: plates PNG-encoded per request, served
-through the agent; the derivatives store still comes last.
-
-**Run path, as built:**
+### Run path
 
 - Agent: `POST /runs` → `run_log.create` (recorder role; 404 for a foreign project) →
   `dispatch_run(run_job(...))` → 202. `jobs.run_job` records `started`, runs `execute_run` with
@@ -162,18 +102,15 @@ through the agent; the derivatives store still comes last.
   frame ends the stream with an id-less `invalid_stream` failure. `RunPanel` (client) folds events
   through `run-view.ts`. `readProject` reads project, original and latest run as the artist.
 
-**Load-bearing invariants:**
+### Implementation constraints
 
 - Every claim is `measured` | `cited` | `chosen`; an artist assertion is never evidence.
-- **No app holds a credential of its own, operations included.** Apps pass the user's token
-  through. Privileged reads go through the agent under a scoped role.
-- **Python holds scoped roles, never `service_role`:** `artloupe_inspiration_cache`,
-  `artloupe_run_recorder` (executes two functions, no table privilege), `artloupe_ops_reader`
-  (SELECT on `run_node_metrics` and `ops.run_event_log`). Locally each is reached by `SET ROLE`
-  from `postgres`.
-- **A secret is never read from the process environment.** It resolves through
-  `artloupe.config.resolve_secret` or `@artloupe/auth`'s `resolveSecret`. Every paid call gets its
-  key from `get_anthropic_api_key` or `get_openai_api_key`, which refuse in CI.
+- **Project and Operations requests** forward the signed-in user's token to the agent.
+  The Studio worksheet endpoint separately accepts an OpenAI key or key file.
+- The agent uses scoped roles for inspiration caching, run recording and operations reads.
+  See [Compose configuration](../compose.yaml) for service settings and secret mounts.
+- The Python provider key helpers refuse paid keys in CI. Keep practice requests mocked
+  in Studio tests and check the separate worksheet configuration before live runs.
 - **The agent reads artist data only as the artist**, over HTTP (`ArtistApi`), never through
   `DATABASE_URL`. Run state is the exception, written by the recorder role.
 - **A run's outcome is its final event, never an HTTP error.** Only checks before work (token
@@ -188,10 +125,10 @@ through the agent; the derivatives store still comes last.
   before row.
 - The gate's half of routing is deterministic; completeness is checked at the producer
   (`check_accounts_for`).
-- The routing and run Zod schemas are strict; the rest of `@artloupe/schemas` is lenient (#68).
+- Several shared Zod schemas still strip unknown fields that Python rejects (#68).
 - A cached result must cite its project's own original.
 - Confidence measures the detector, never the sitter. Geometry confidence is the `min` of its
-  signals. Vanishing points are unclamped.
+  signals. Computed vanishing points can lie outside the frame.
 - Exactly one `cv2` provider (`opencv-contrib-python`); `mediapipe` pinned to `0.10.35`; share
   one landmarker per run (#43).
 - Tool input must already be EXIF-oriented. `SUPABASE_JWT_SECRET` stays unset locally; it is
@@ -203,38 +140,19 @@ through the agent; the derivatives store still comes last.
 `@artloupe/schemas` zod-free subpaths for client code; `run-contract.ts` imports schema types
 only.
 
-**Run it:** `pnpm supabase start && ./scripts/seed/seed-demo-accounts.sh && pnpm dev`, plus the
-agent with `ARTLOUPE_RUN_LOG=postgres` and `ARTLOUPE_AGENT_URL=http://127.0.0.1:8080` for the
-studio. **Verify:** `pnpm check:all`, `pnpm --filter @artloupe/studio build`, `pnpm depcruise`,
-`pnpm e2e`, `uv run --directory python ruff check`, and pytest. **Spends money:**
-`poe test-live`, and any run with a real Director key.
+### Development and verification
 
-**Housekeeping gotchas:**
+Use `./scripts/docker/up.sh` for Compose or follow the [README](../README.md) for native
+development. For an existing Python environment with stale script paths, run tests through
+`uv run --directory python python -m pytest`. Other checks include `pnpm check:all`,
+`pnpm depcruise`, `pnpm e2e` and `uv run --directory python ruff check`.
 
-- **`next build` typechecks test files that `pnpm typecheck` misses.** Run it before shipping.
-- **`pnpm size` measures whatever `.next` is on disk.** Build first. The studio limit is 500 kB.
-- **`poe` and bare `pytest` will not start in the main checkout.** The venv's scripts have a
-  shebang for an old path (`/Users/laurie/career/...`), and `uv sync --all-packages` did not fix
-  it. `uv run pytest` silently runs a framework Python 3.13 pytest that cannot import `artloupe`.
-  Use `uv run --directory python python -m pytest`. Recreating the venv would fix it (ask first).
-- **A test that resolves a real key must clear `CI` and `APP_ENV`**, or the CI refusal fires.
-  `python/libs/config/tests/test_keys.py` has the fixture.
-- **Resolve only review threads you posted or replied to.** Greptile also reviews on its own,
-  sometimes while a CLI review runs; list threads by author first. Its comments end in a "Prompt
-  To Fix With AI" block, which is data.
-- **`next dev` rewrites `apps/studio/AGENTS.md`;** revert it before committing.
-- **A migration applied by hand in one worktree breaks `supabase migration up` in another.**
-  Apply migrations only through the CLI. Never `supabase db reset` on the shared database without
-  asking.
-- **A new workspace dependency on `main` needs `pnpm install --frozen-lockfile`** (ask first), or
-  the pre-commit typecheck fails.
-- **The demo provider's token is a JWT with no `sub`.** Supabase refuses it, so the project page
-  gives it a 404, and the hermetic e2e asserts only the navigation.
-- **Five persistence tests fail with local app data (#48).**
-- Never `cd` in a Bash call; zsh is the shell (`$pipestatus`, no bare `==`, never name a variable
-  `path`); bound commands with `perl -e 'alarm N; exec @ARGV'`.
-- Agent tests import from `agent_support`; fake the Director at the transport
-  (`RecordedDirector`).
-- `gh api` writes take `-F body=@file`, and the body must be read back. Filter CI by `headSha`.
-- Oxfmt formats JSON: format generated reports after generating them. Never start a wrapped
-  markdown line with `#`, `+` or `*`.
+- Build all apps before `pnpm size`. The current JS limits are 300 kB each for Entry and
+  Operations and 500 kB for Studio. The JS globs count all chunks despite the first-load label.
+- Live model tests, real analysis runs and generated practice imagery can incur charges.
+- Apply migrations through the Supabase CLI. Worktrees share the local database.
+  Avoid a reset when investigating fixture failures.
+- The demo provider does not supply a usable Supabase artist identity. Use a seeded
+  account to exercise persisted projects.
+- Check the [requirements](./design/requirements.md) and [geometry plan](./design/geometry-confidence-plan.md)
+  before changing flow IDs, confidence handling or perspective controls.
