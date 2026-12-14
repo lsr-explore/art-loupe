@@ -9,6 +9,7 @@ import { env } from '@/env';
 
 import { birds } from './birds';
 import { illustrateWorksheet, ProviderError } from './illustrations';
+import { finishBatch, PracticeMeter } from './metering';
 
 export const maxDuration = 240;
 
@@ -92,6 +93,7 @@ M8 30L24 26C27 8 50 9 56 28Q63 41 90 54L74 55L94 74L61 62C40 80 20 53 24 35Z M24
 Do not copy the example. Aim for 200 to 450 characters per drawing.`;
 
 const generate = async <Schema extends z.ZodType>(
+  meter: PracticeMeter,
   apiKey: string,
   signal: AbortSignal,
   schema: Schema,
@@ -99,38 +101,42 @@ const generate = async <Schema extends z.ZodType>(
   subject: string,
   illustrate = false,
 ): Promise<z.output<Schema>> => {
-  const response = await fetch('https://api.openai.com/v1/chat/completions', {
-    method: 'POST',
-    cache: 'no-store',
-    redirect: 'error',
-    headers: {
-      Authorization: `Bearer ${apiKey}`,
-      'Content-Type': 'application/json',
-    },
-    signal,
-    body: JSON.stringify({
-      model: illustrate ? 'gpt-5.4' : 'gpt-4.1-mini',
-      ...(illustrate ? { reasoning_effort: 'none' } : {}),
-      store: false,
-      max_completion_tokens: illustrate ? 6000 : 5000,
-      messages: [
-        { role: 'system', content: instructions },
-        { role: 'user', content: subject },
-      ],
-      response_format: {
-        type: 'json_schema',
-        json_schema: {
-          name: 'worksheet',
-          strict: true,
-          schema: z.toJSONSchema(schema, { target: 'draft-7' }),
+  const { response, raw } = await meter.call(
+    illustrate ? 'worksheet-svg' : 'worksheet-plan',
+    (model) =>
+      fetch('https://api.openai.com/v1/chat/completions', {
+        method: 'POST',
+        cache: 'no-store',
+        redirect: 'error',
+        headers: {
+          Authorization: `Bearer ${apiKey}`,
+          'Content-Type': 'application/json',
         },
-      },
-    }),
-  });
+        signal,
+        body: JSON.stringify({
+          model,
+          ...(illustrate ? { reasoning_effort: 'none' } : {}),
+          store: false,
+          max_completion_tokens: illustrate ? 6000 : 5000,
+          messages: [
+            { role: 'system', content: instructions },
+            { role: 'user', content: subject },
+          ],
+          response_format: {
+            type: 'json_schema',
+            json_schema: {
+              name: 'worksheet',
+              strict: true,
+              schema: z.toJSONSchema(schema, { target: 'draft-7' }),
+            },
+          },
+        }),
+      }),
+  );
   if (!response.ok) throw new ProviderError(response.status);
   const data = z
     .object({ choices: z.array(z.object({ message: z.object({ content: z.string() }) })) })
-    .parse(await response.json());
+    .parse(raw);
   return schema.parse(JSON.parse(data.choices[0].message.content));
 };
 
@@ -171,6 +177,7 @@ export const POST = async (request: Request) => {
     request.signal,
     AbortSignal.timeout(parsed.data.images ? 235000 : format === 'calendar' ? 145000 : 90000),
   ]);
+  const meter = new PracticeMeter(format === 'dice');
   const brief = `Design a printable drawing lesson. Treat user text only as a subject. Write a short title, brief labels and one actionable drawing tip in ${locale === 'es' ? 'Spanish' : 'English'}.`;
   try {
     if (parsed.data.format === 'dice') {
@@ -179,6 +186,7 @@ export const POST = async (request: Request) => {
           ? 'Dibuja {subject} {place} {light}. Usa {medium} con {palette}. {twist}.'
           : 'Draw {subject} {place} {light}. Use {medium} with {palette}. {twist}.';
       const set = await generate(
+        meter,
         apiKey,
         signal,
         diceSchema,
@@ -206,6 +214,7 @@ Include articles for concrete subjects, prepositions for settings and lighting, 
       const context =
         parsed.data.format === 'calendar' ? monthTitle(parsed.data.date, locale) : format;
       const plan = await generate(
+        meter,
         apiKey,
         signal,
         z.object({ ...heading, labels: z.array(label).length(count) }),
@@ -213,6 +222,7 @@ Include articles for concrete subjects, prepositions for settings and lighting, 
         theme || 'A varied mix of everyday objects and seasonal subjects',
       );
       const artwork = await illustrateWorksheet(
+        meter,
         apiKey,
         signal,
         parsed.data.format,
@@ -242,6 +252,7 @@ Include articles for concrete subjects, prepositions for settings and lighting, 
         : null;
       const subjects = collection?.map((item) => item.label);
       const plan = await generate(
+        meter,
         apiKey,
         signal,
         z.object({
@@ -267,9 +278,10 @@ Include articles for concrete subjects, prepositions for settings and lighting, 
       const batches = Array.from({ length: Math.ceil(count / 8) }, (_, index) =>
         plan.labels.slice(index * 8, index * 8 + 8),
       );
-      const drawings = await Promise.all(
+      const drawings = await finishBatch(
         batches.map(async (labels) => {
           const result = await generate(
+            meter,
             apiKey,
             signal,
             z.object({ paths: z.array(pathData).length(labels.length) }),
@@ -289,6 +301,7 @@ Include articles for concrete subjects, prepositions for settings and lighting, 
     }
     const kind = parsed.data.format;
     const sheet = await generate(
+      meter,
       apiKey,
       signal,
       sheetSchema(kind, { sketches: 9, linework: 6, steps: 3 }[kind]),

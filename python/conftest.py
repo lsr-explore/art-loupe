@@ -31,6 +31,7 @@ match on keyword arguments, which is why these options exist.
 from __future__ import annotations
 
 import json
+import os
 from functools import cache
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
@@ -39,6 +40,9 @@ import pytest
 
 if TYPE_CHECKING:
     from collections.abc import Iterator
+
+# Local agent settings may enable real third-party tracing. Never inherit it in tests.
+os.environ["ARTLOUPE_LANGSMITH_ENABLED"] = "0"
 
 _REPO_ROOT = Path(__file__).resolve().parent.parent
 CATALOG_PATH = _REPO_ROOT / "docs" / "test-traceability-reports" / "flows.json"

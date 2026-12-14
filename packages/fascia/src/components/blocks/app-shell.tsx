@@ -1,12 +1,10 @@
+import { AboutMenu } from './about-menu';
 import { AppFooter, type AppFooterLabels } from './app-footer';
 import { AppHeader, type AppHeaderLabels } from './app-header';
 import { AppSidebar, type AppSidebarLabels } from './app-sidebar';
-import { DemoBanner } from './demo-banner';
 import type { LinkComponent } from './link-component';
 
 export interface AppShellLabels extends AppHeaderLabels, AppSidebarLabels {
-  /** Permanent synthetic-data disclaimer above the header. */
-  banner: string;
   skipToContent: string;
   footer: AppFooterLabels;
 }
@@ -20,7 +18,7 @@ interface AppShellProps {
   orgHref?: string;
   languageControl: React.ReactNode;
   userControl?: React.ReactNode;
-  leadingControl?: React.ReactNode;
+  showAboutMenu?: boolean;
   /**
    * Navigation rail. Omitted by operations, which has one route — a sidebar holding
    * a single item is furniture pretending to be navigation.
@@ -34,12 +32,12 @@ interface AppShellProps {
 const MAIN_ID = 'main-content';
 
 /**
- * The chrome every surface renders: disclaimer banner, header, optional sidebar,
+ * The chrome every surface renders: header, optional sidebar,
  * main region, footer.
  *
  * It lives in `fascia` rather than being copy-pasted a fourth time. The dividing
  * line for what it owns: **anything `fascia` can render from strings alone** — the
- * logo, the theme toggle, the banner, the footer — and **slots for anything needing
+ * logo, the theme toggle, the footer — and **slots for anything needing
  * app context** — the locale-aware `Link`, the locale router, the session-bound
  * sign-out. That is what lets `.dependency-cruiserrc.mjs`'s `no-fascia-to-app` rule
  * stay an error rather than a warning.
@@ -61,7 +59,7 @@ export const AppShell = ({
   orgHref,
   languageControl,
   userControl,
-  leadingControl,
+  showAboutMenu,
   sidebar,
   aboutBaseHref,
   issuesHref,
@@ -82,8 +80,9 @@ export const AppShell = ({
       orgHref={orgHref}
       languageControl={languageControl}
       userControl={userControl}
-      leadingControl={leadingControl}
-      banner={<DemoBanner message={labels.banner} />}
+      leadingControl={
+        showAboutMenu ? <AboutMenu labels={labels.footer} aboutBaseHref={aboutBaseHref} /> : null
+      }
     />
     <div className="flex flex-1 flex-col lg:flex-row">
       {sidebar ? <AppSidebar labels={labels}>{sidebar}</AppSidebar> : null}

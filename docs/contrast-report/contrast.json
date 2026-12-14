@@ -1,11 +1,11 @@
 {
   "provenance": {
-    "generated_on": "2026-10-07",
+    "generated_on": "2026-12-14",
     "generated_by": "scripts/reports/contrast-report.mjs",
     "version": "0.1.0",
-    "head_commit": "3f0a055860aa3b6dd017447a03025d6c9652d811",
-    "inputs_dirty": true,
-    "inputs_fingerprint": "cc007930a3c49bf5",
+    "head_commit": "9895b1309ac7eeabd32457f96fa21848ec6d6f94",
+    "inputs_dirty": false,
+    "inputs_fingerprint": "f4c4e8ecc6f317a2",
     "inputs": [
       {
         "path": "apps/entry/src/app/globals.css",
@@ -13,7 +13,7 @@
       },
       {
         "path": "apps/studio/src/app/globals.css",
-        "sha256": "ebf273eade21334443880c181a4a9ac43c63b28b9636020535cdada2212fa0e3"
+        "sha256": "b7cb28769046095671904aaebfb00da33addb5295d727ae3c540d9dcc79a54f9"
       },
       {
         "path": "apps/operations/src/app/globals.css",

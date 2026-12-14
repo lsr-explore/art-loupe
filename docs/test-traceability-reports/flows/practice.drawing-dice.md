@@ -22,7 +22,7 @@ Drawing prompt generation, dice rolls and saved sets
 | Category | Test | Location |
 | --- | --- | --- |
 | privacy | keeps saved dice separate for artists sharing a browser | `apps/studio/src/app/[locale]/drawing-dice/page.test.tsx:17` |
-| data | generates localized dice and rejects incomplete sets | `apps/studio/src/app/api/worksheets/route.test.ts:30` |
+| data | generates localized dice and rejects incomplete sets | `apps/studio/src/app/api/worksheets/route.test.ts:40` |
 | functionality | generates a draft, saves edits and rolls locally while retaining held faces | `apps/studio/src/components/drawing-dice/drawing-dice.test.tsx:27` |
 | data | limits the library to ten sets while allowing updates and deletion | `apps/studio/src/components/drawing-dice/drawing-dice.test.tsx:60` |
 | data | round-trips a set through JSON when storage is full and prevents duplicate names | `apps/studio/src/components/drawing-dice/drawing-dice.test.tsx:80` |

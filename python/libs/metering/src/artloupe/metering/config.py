@@ -28,6 +28,9 @@ class MeteringSettings(BaseSettings):
 
     model_config = SettingsConfigDict(env_file=".env", extra="ignore", case_sensitive=False)
 
+    artloupe_langsmith_enabled: bool = False
+    artloupe_trace_limit: int = Field(default=1000, ge=0)
+
     artloupe_metering: MeteringMode = Field(
         default="memory",
         description=(

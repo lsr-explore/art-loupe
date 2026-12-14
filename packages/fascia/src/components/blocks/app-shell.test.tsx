@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import type { ComponentProps } from 'react';
 import { describe, expect, it } from 'vitest';
 import { axe } from 'vitest-axe';
@@ -16,7 +16,6 @@ const Link = ({ href, className, children, ...rest }: ComponentProps<'a'>) => (
 const labels: AppShellLabels = {
   orgName: 'Art Loupe',
   appName: 'Artist Studio',
-  banner: 'Demonstration only — not a valuation, authentication, or legal opinion.',
   skipToContent: 'Skip to main content',
   sidebarLabel: 'Sections',
   openSidebar: 'Open sections menu',
@@ -24,6 +23,7 @@ const labels: AppShellLabels = {
   theme: { label: 'Theme', system: 'System', light: 'Light', dark: 'Dark' },
   footer: {
     label: 'Site information',
+    about: 'About',
     accessibility: 'Accessibility',
     privacy: 'Privacy Policy',
     reportIssue: 'Report an Issue',
@@ -79,22 +79,9 @@ describe('AppShell', () => {
     expect(screen.getByRole('link', { name: /Art Loupe/ })).toHaveAttribute('href', '/');
   });
 
-  // role="note", never role="alert": an alert that never clears and cannot be
-  // dismissed trains people to ignore alerts.
-  it('carries the demo disclaimer as a permanent note, not an alert', () => {
+  it('keeps the header free of permanent notices', () => {
     renderShell();
-
-    expect(screen.getByRole('note')).toHaveTextContent('not a valuation');
-    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
-  });
-
-  // role="note" is not a landmark, so a banner sitting between <body> and <header>
-  // leaves page content outside every landmark — axe's `region` rule, caught by the
-  // browser e2e run and invisible to jsdom.
-  it('keeps the disclaimer inside the banner landmark', () => {
-    renderShell();
-
-    expect(screen.getByRole('banner')).toContainElement(screen.getByRole('note'));
+    expect(within(screen.getByRole('banner')).queryByRole('note')).not.toBeInTheDocument();
   });
 
   it('puts the skip link ahead of the banner and points it at main', () => {
@@ -120,7 +107,7 @@ describe('AppShell', () => {
 
   it('orders the header controls: leading, theme, language, user', () => {
     renderShell({
-      leadingControl: <a href="/about">About</a>,
+      showAboutMenu: true,
       userControl: (
         <UserChip
           username="demo.artist@demo.artloupestudio.com"
@@ -133,7 +120,7 @@ describe('AppShell', () => {
 
     const header = screen.getByRole('banner');
     const order = [
-      within(header).getByRole('link', { name: 'About' }),
+      within(header).getByRole('button', { name: 'About' }),
       within(header).getByRole('group', { name: 'Theme' }),
       within(header).getByTestId('language-control'),
       within(header).getByText('demo.artist@demo.artloupestudio.com'),
@@ -167,9 +154,32 @@ describe('AppShell', () => {
     expect(screen.getByRole('button', { name: /Open sections menu/ })).toBeInTheDocument();
   });
 
+  it('opens the localized About menu and dismisses it with Escape', async () => {
+    renderShell({ showAboutMenu: true, aboutBaseHref: 'https://artloupestudio.com/es' });
+    const trigger = screen.getByRole('button', { name: 'About' });
+    fireEvent.click(trigger);
+    const menu = await screen.findByRole('menu');
+    const items = within(menu).getAllByRole('menuitem');
+    expect(items.map((item) => item.textContent)).toEqual([
+      'About',
+      'Accessibility',
+      'Privacy Policy',
+    ]);
+    expect(items.map((item) => item.getAttribute('href'))).toEqual([
+      'https://artloupestudio.com/es/about',
+      'https://artloupestudio.com/es/about/accessibility',
+      'https://artloupestudio.com/es/about/privacy',
+    ]);
+    fireEvent.keyDown(menu, { key: 'Escape' });
+    await waitFor(() => expect(trigger).toHaveAttribute('aria-expanded', 'false'));
+  });
+
   it('points the footer links at the About site and the repo issues', () => {
     renderShell({ aboutBaseHref: 'https://artloupestudio.com' });
 
+    expect(
+      within(screen.getByRole('contentinfo')).getByRole('link', { name: 'About' }),
+    ).toHaveAttribute('href', 'https://artloupestudio.com/about');
     expect(screen.getByRole('link', { name: 'Accessibility' })).toHaveAttribute(
       'href',
       'https://artloupestudio.com/about/accessibility',

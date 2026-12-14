@@ -1,6 +1,7 @@
 import { peekAccessToken } from '@artloupe/auth/server';
 import { getTranslations } from 'next-intl/server';
 
+import { DeleteProjectButton } from '@/components/project/delete-project-button';
 import { env } from '@/env';
 import { Link } from '@/i18n/navigation';
 import { readProjects, type ProjectLibrary } from '@/lib/projects/read-projects';
@@ -33,6 +34,7 @@ const HomePage = async ({
       : { ok: false };
   const th = await getTranslations('home');
   const media = await getTranslations('intake.media');
+  const fidelity = await getTranslations('intake.fidelity');
   const studio = await getTranslations('studio');
   const names = await getTranslations('project.tools');
 
@@ -50,12 +52,6 @@ const HomePage = async ({
           href={'/projects/new' + suffix}
         >
           {th('startProject')}
-        </Link>
-        <Link
-          className="inline-flex min-h-11 items-center rounded-lg border border-foreground px-4 font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
-          href="/worksheets"
-        >
-          {th('worksheets')}
         </Link>
       </div>
       <section aria-labelledby="saved-projects-heading" className="flex flex-col gap-4">
@@ -82,10 +78,10 @@ const HomePage = async ({
                   : th('untitled'),
               );
               return (
-                <li key={project.id} className="min-w-0">
+                <li key={project.id} className="flex min-w-0 flex-col rounded-lg border bg-card">
                   <Link
                     href={`/projects/${project.id}${suffix}`}
-                    className="flex h-full flex-col overflow-hidden rounded-lg border bg-card transition-colors hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                    className="flex flex-1 flex-col overflow-hidden rounded-lg hover:bg-muted/30 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                   >
                     {project.source_images ? (
                       // Private reference bytes bypass the shared Next image optimizer cache.
@@ -106,7 +102,10 @@ const HomePage = async ({
                           {media.has(project.intent.medium)
                             ? media(project.intent.medium)
                             : project.intent.medium}{' '}
-                          · {th('minutes', { minutes: project.intent.time_budget_minutes })}
+                          ·{' '}
+                          {project.intent.sketch_fidelity
+                            ? fidelity(project.intent.sketch_fidelity)
+                            : th('minutes', { minutes: project.intent.time_budget_minutes })}
                         </p>
                       ) : null}
                       <p className="text-sm text-muted-foreground">
@@ -126,6 +125,7 @@ const HomePage = async ({
                       <span className="mt-auto pt-2 text-sm underline">{th('openProject')}</span>
                     </div>
                   </Link>
+                  <DeleteProjectButton projectId={project.id} title={title} />
                 </li>
               );
             })}

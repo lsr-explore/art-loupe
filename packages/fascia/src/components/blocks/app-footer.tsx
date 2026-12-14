@@ -3,6 +3,7 @@ import { cn } from '../../lib/utils';
 export interface AppFooterLabels {
   /** Accessible name for the links row, e.g. "Site information". */
   label: string;
+  about: string;
   accessibility: string;
   privacy: string;
   reportIssue: string;
@@ -14,12 +15,7 @@ export interface AppFooterLabels {
 
 interface AppFooterProps {
   labels: AppFooterLabels;
-  /**
-   * Origin of the surface hosting the About site. The three apps pass the
-   * entry-point origin so all four footers point at **one** canonical copy rather
-   * than four translated duplicates; the entry point itself
-   * omits it and links same-origin.
-   */
+  /** Entry app origin and optional locale prefix for the About pages. */
   aboutBaseHref?: string;
   /** Repository issues URL behind "Report an Issue". */
   issuesHref?: string;
@@ -43,12 +39,10 @@ const linkClass =
   'rounded-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring';
 
 /**
- * Shared footer: three links centered, copyright centered on its own line below.
+ * Shared footer: links centered, copyright centered on its own line below.
  *
  * The About links are plain `<a>` rather than the shell's `linkComponent` on
- * purpose. They are cross-origin from three of the four surfaces, and the About
- * site is English-only, so routing them through a locale-aware `Link` would
- * produce `/es/about/…` URLs that do not exist.
+ * purpose. They can cross origins and the entry app negotiates the locale.
  */
 export const AppFooter = ({
   labels,
@@ -60,6 +54,11 @@ export const AppFooter = ({
     <div className="mx-auto flex max-w-6xl flex-col items-center gap-2 px-4 py-4 text-muted-foreground text-sm">
       <nav aria-label={labels.label}>
         <ul className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
+          <li>
+            <a href={`${aboutBaseHref}/about`} className={linkClass}>
+              {labels.about}
+            </a>
+          </li>
           <li>
             <a href={`${aboutBaseHref}/about/accessibility`} className={linkClass}>
               {labels.accessibility}

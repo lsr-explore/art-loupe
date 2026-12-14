@@ -1,7 +1,14 @@
-import { render, screen } from '@testing-library/react';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { axe } from 'vitest-axe';
 
+const refresh = vi.hoisted(() => vi.fn());
+vi.mock('next-intl', () => ({
+  useTranslations: () => (key: string, values?: { title: string }) => values?.title ?? key,
+}));
+afterEach(() => {
+  vi.unstubAllGlobals();
+});
 const readProjects = vi.hoisted(() => vi.fn());
 const peekAccessToken = vi.hoisted(() => vi.fn());
 vi.mock('@artloupe/auth/server', () => ({ peekAccessToken }));
@@ -33,6 +40,7 @@ vi.mock('next-intl/server', () => ({
 }));
 
 vi.mock('@/i18n/navigation', () => ({
+  useRouter: () => ({ refresh }),
   Link: ({ href, children, ...props }: { href: string; children: React.ReactNode }) => (
     <a href={href} {...props}>
       {children}
@@ -54,6 +62,7 @@ describe('Studio home page', () => {
   // in a new tab and announced as a link. Asserting the role is what keeps it one.
   it('offers intake as a link to the project route', async () => {
     render(await HomePage());
+    expect(document.querySelector('a[href="/worksheets"]')).toBeNull();
 
     expect(screen.getByRole('link', { name: 'Start a project' })).toHaveAttribute(
       'href',
@@ -95,6 +104,34 @@ describe('saved project selection', () => {
     expect(readProjects).toHaveBeenCalledWith(
       expect.objectContaining({ accessToken: 'artist-token', page: 1 }),
     );
+  });
+  it('confirms the selected project, reports incomplete deletion and refreshes only on success', async () => {
+    readProjects.mockResolvedValue({
+      ok: true,
+      hasNext: false,
+      projects: [
+        { id: 'saved', title: 'Canal study', created_at: '2026-10-27T18:00:00Z', runs: [] },
+      ],
+    });
+    const confirm = vi.fn().mockReturnValueOnce(false).mockReturnValue(true);
+    const request = vi
+      .fn()
+      .mockResolvedValueOnce({ status: 500 })
+      .mockResolvedValueOnce({ status: 204 });
+    vi.stubGlobal('confirm', confirm);
+    vi.stubGlobal('fetch', request);
+    render(await HomePage());
+    const button = screen.getByRole('button', { name: /deleteProject.*Canal study/ });
+    fireEvent.click(button);
+    expect(confirm).toHaveBeenCalledWith('Canal study');
+    expect(request).not.toHaveBeenCalled();
+    fireEvent.click(button);
+    expect(button).toBeDisabled();
+    expect(await screen.findByRole('alert')).toHaveTextContent('deleteFailed');
+    expect(refresh).not.toHaveBeenCalled();
+    fireEvent.click(button);
+    expect(request).toHaveBeenCalledWith('/api/projects/saved', { method: 'DELETE' });
+    await waitFor(() => expect(refresh).toHaveBeenCalledOnce());
   });
   it('offers pagination for older projects', async () => {
     readProjects.mockResolvedValue({ ok: true, projects: [], hasNext: true });

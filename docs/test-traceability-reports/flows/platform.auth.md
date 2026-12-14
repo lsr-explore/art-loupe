@@ -13,8 +13,8 @@ Acknowledgement gate, sign-in, and the route guard
 | **Severity** | P1 |
 | **Why** | Two independent gates in a fixed order. Reorder them and every visitor lands somewhere wrong, silently — the gate chain is snapshot-tested for exactly that reason. |
 | **Surfaces** | `apps/entry` · `apps/studio` · `apps/operations` · `packages/auth` · `packages/fascia` · `python/libs/auth` · `python/services/agent` |
-| **Tests** | 140 (4 parametrized) |
-| **Covered** | a11y 5 · security 122 · functionality 13 |
+| **Tests** | 132 (4 parametrized) |
+| **Covered** | a11y 5 · security 114 · functionality 13 |
 | **Not covered** | privacy · safety · data · performance |
 
 ## pytest — 23
@@ -45,7 +45,7 @@ Acknowledgement gate, sign-in, and the route guard
 | security | test_following_a_run_without_a_token_is_refused | `python/services/agent/tests/test_service.py:455` |
 | security | test_another_artists_run_is_not_found | `python/services/agent/tests/test_service.py:499` |
 
-## Vitest — 100
+## Vitest — 94
 
 | Category | Test | Location |
 | --- | --- | --- |
@@ -71,20 +71,13 @@ Acknowledgement gate, sign-in, and the route guard
 | security | forbids sniffing and keeps the response out of shared caches | `apps/studio/src/app/api/images/[...key]/route.test.ts:184` |
 | security | carries the artist token and the service identity, and refuses redirects | `apps/studio/src/lib/runs/agent-request.test.ts:14` |
 | security | cannot be pointed off the agent by the path | `apps/studio/src/lib/runs/agent-request.test.ts:38` |
-| security | matches the committed route × visitor gate matrix | `apps/studio/src/proxy.test.ts:228` |
-| security | admits no anonymous visitor to any route but the landing | `apps/studio/src/proxy.test.ts:268` |
-| security | applies the acknowledgement gate before the auth gate | `apps/studio/src/proxy.test.ts:293` |
-| security | refuses an operator session rather than treating it as authorized | `apps/studio/src/proxy.test.ts:305` |
-| security | never answers a route handler with a redirect | `apps/studio/src/proxy.test.ts:312` |
-| security | refuses an unauthenticated or cross-app caller at every route handler with 401 | `apps/studio/src/proxy.test.ts:335` |
-| security | lets an artist through to the handler without requiring the acknowledgement | `apps/studio/src/proxy.test.ts:350` |
-| security | is true when the cookie is present | `packages/auth/src/ack.test.ts:17` |
-| security | is false when it is absent | `packages/auth/src/ack.test.ts:21` |
-| security | does not accept the session cookie in its place | `packages/auth/src/ack.test.ts:25` |
-| security | sends the visitor to the entry point carrying an absolute next= | `packages/auth/src/ack.test.ts:32` |
-| security | preserves the deep link query string | `packages/auth/src/ack.test.ts:43` |
-| security | prefers the configured public origin over the request origin | `packages/auth/src/ack.test.ts:56` |
-| security | is the name the entry point writes and the apps read | `packages/auth/src/ack.test.ts:75` |
+| security | matches the committed route × visitor gate matrix | `apps/studio/src/proxy.test.ts:204` |
+| security | admits no anonymous visitor to any route but the landing | `apps/studio/src/proxy.test.ts:244` |
+| security | serves the login directly and redirects anonymous page requests there | `apps/studio/src/proxy.test.ts:269` |
+| security | refuses an operator session rather than treating it as authorized | `apps/studio/src/proxy.test.ts:275` |
+| security | never answers a route handler with a redirect | `apps/studio/src/proxy.test.ts:282` |
+| security | refuses an unauthenticated or cross-app caller at every route handler with 401 | `apps/studio/src/proxy.test.ts:305` |
+| security | lets artists reach their pages and API handlers directly | `apps/studio/src/proxy.test.ts:320` |
 | security | reads the sub claim | `packages/auth/src/claims.test.ts:14` |
 | security | lowercases the subject | `packages/auth/src/claims.test.ts:18` |
 | security | survives multi-byte claims alongside the subject | `packages/auth/src/claims.test.ts:26` |
@@ -125,16 +118,17 @@ Acknowledgement gate, sign-in, and the route guard
 | security | throws on an empty secret file | `packages/auth/src/secrets.test.ts:71` |
 | security | reads a rotated file on the next call | `packages/auth/src/secrets.test.ts:77` |
 | security | rejects an unrecognised APP_ENV rather than treating it as local | `packages/auth/src/secrets.test.ts:86` |
-| security | persists the session for an accepted principal | `packages/auth/src/server.test.ts:44` |
-| security | refuses invalid credentials without writing a session | `packages/auth/src/server.test.ts:55` |
-| security | admits a principal whose role is on the allow list | `packages/auth/src/server.test.ts:65` |
-| security | refuses a valid principal whose role is not on the allow list | `packages/auth/src/server.test.ts:81` |
-| security | writes no session at all for a refused role | `packages/auth/src/server.test.ts:91` |
-| security | reports a refused role identically to a bad password | `packages/auth/src/server.test.ts:106` |
-| security | accepts any authenticated role when no allow list is given | `packages/auth/src/server.test.ts:122` |
-| security | returns a token with more than the refresh margin left | `packages/auth/src/server.test.ts:144` |
-| security | reports a token inside the refresh margin as expired, and changes nothing | `packages/auth/src/server.test.ts:149` |
-| security | tells a session without tokens apart from an expired one | `packages/auth/src/server.test.ts:156` |
+| security | returns no principal before sign-in and destroys the signed-in session on exit | `packages/auth/src/server.test.ts:44` |
+| security | persists the session for an accepted principal | `packages/auth/src/server.test.ts:52` |
+| security | refuses invalid credentials without writing a session | `packages/auth/src/server.test.ts:63` |
+| security | admits a principal whose role is on the allow list | `packages/auth/src/server.test.ts:73` |
+| security | refuses a valid principal whose role is not on the allow list | `packages/auth/src/server.test.ts:89` |
+| security | writes no session at all for a refused role | `packages/auth/src/server.test.ts:99` |
+| security | reports a refused role identically to a bad password | `packages/auth/src/server.test.ts:114` |
+| security | accepts any authenticated role when no allow list is given | `packages/auth/src/server.test.ts:130` |
+| security | returns a token with more than the refresh margin left | `packages/auth/src/server.test.ts:152` |
+| security | reports a token inside the refresh margin as expired, and changes nothing | `packages/auth/src/server.test.ts:157` |
+| security | tells a session without tokens apart from an expired one | `packages/auth/src/server.test.ts:164` |
 | functionality | renders the title as the page h1 | `packages/fascia/src/components/blocks/login-card.test.tsx:15` |
 | functionality | renders the description and the form slot | `packages/fascia/src/components/blocks/login-card.test.tsx:21` |
 | functionality | omits the description paragraph when none is given | `packages/fascia/src/components/blocks/login-card.test.tsx:28` |
@@ -150,7 +144,7 @@ Acknowledgement gate, sign-in, and the route guard
 | functionality | applies an extra className to the root | `packages/fascia/src/components/blocks/login-card.test.tsx:122` |
 | a11y | has no accessibility violations | `packages/fascia/src/components/blocks/login-card.test.tsx:129` |
 
-## Playwright — 17
+## Playwright — 15
 
 | Category | Test | Location |
 | --- | --- | --- |
@@ -160,17 +154,15 @@ Acknowledgement gate, sign-in, and the route guard
 | security | labels the console credentials for an operator and carries no secondary links | `apps/operations/e2e/auth.spec.ts:49` |
 | security | signs in and reaches the gated operations home | `apps/operations/e2e/auth.spec.ts:65` |
 | a11y | the authenticated operations home has no accessibility violations | `apps/operations/e2e/auth.spec.ts:83` |
-| a11y | renders the public landing with no accessibility violations | `apps/studio/e2e/auth.spec.ts:31` |
-| security | redirects the gated home to the landing when unauthenticated | `apps/studio/e2e/auth.spec.ts:44` |
-| security | carries no acknowledgement checkbox and enables sign-in immediately | `apps/studio/e2e/auth.spec.ts:56` |
-| security | labels the identifier for an artist and carries no secondary links | `apps/studio/e2e/auth.spec.ts:65` |
-| security | serves the backdrop through the optimizer in a modern format | `apps/studio/e2e/auth.spec.ts:77` |
-| security | signs in, reaches the gated home, and bounces an authed user off the landing | `apps/studio/e2e/auth.spec.ts:101` |
-| security | shows the signed-in identity in the header on every gated page | `apps/studio/e2e/auth.spec.ts:117` |
-| security | the authenticated header reflows at 320 CSS px | `apps/studio/e2e/auth.spec.ts:132` |
-| a11y | the authenticated home has no accessibility violations | `apps/studio/e2e/auth.spec.ts:148` |
-| security | redirects an unacknowledged visitor to the entry point with a resume link | `apps/studio/e2e/auth.spec.ts:188` |
-| security | gates the public landing as well, not just authenticated routes | `apps/studio/e2e/auth.spec.ts:202` |
+| a11y | renders the public landing with no accessibility violations | `apps/studio/e2e/auth.spec.ts:28` |
+| security | redirects the gated home to the landing when unauthenticated | `apps/studio/e2e/auth.spec.ts:41` |
+| security | carries no acknowledgement checkbox and enables sign-in immediately | `apps/studio/e2e/auth.spec.ts:46` |
+| security | labels the identifier for an artist and carries no secondary links | `apps/studio/e2e/auth.spec.ts:55` |
+| security | serves the backdrop through the optimizer in a modern format | `apps/studio/e2e/auth.spec.ts:67` |
+| security | signs in, reaches the gated home, and bounces an authed user off the landing | `apps/studio/e2e/auth.spec.ts:91` |
+| security | shows the signed-in identity in the header on every gated page | `apps/studio/e2e/auth.spec.ts:107` |
+| security | the authenticated header reflows at 320 CSS px | `apps/studio/e2e/auth.spec.ts:122` |
+| a11y | the authenticated home has no accessibility violations | `apps/studio/e2e/auth.spec.ts:138` |
 
 ---
 

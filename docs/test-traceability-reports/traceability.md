@@ -30,28 +30,28 @@ exists, the detail tells you what it covers.
 | **critique** | | – | – | – | 6 | – | – | – | **6** |
 | [`inspiration.search`](flows/inspiration.search.md) | P2 | 3 | 13 | – | – | 6 | 4 | 43 | 69 |
 | **inspiration** | | 3 | 13 | – | – | 6 | 4 | 43 | **69** |
-| [`intake.project-intent`](flows/intake.project-intent.md) | P2 | 10 | 78 | – | 5 | 61 | – | 145 | 299 |
-| **intake** | | 10 | 78 | – | 5 | 61 | – | 145 | **299** |
-| [`ops.observability`](flows/ops.observability.md) | P2 | 11 | 10 | 1 | – | 16 | – | 85 | 123 |
-| **ops** | | 11 | 10 | 1 | – | 16 | – | 85 | **123** |
+| [`intake.project-intent`](flows/intake.project-intent.md) | P2 | 10 | 78 | – | 5 | 61 | – | 148 | 302 |
+| **intake** | | 10 | 78 | – | 5 | 61 | – | 148 | **302** |
+| [`ops.observability`](flows/ops.observability.md) | P2 | 11 | 10 | 3 | – | 17 | – | 94 | 135 |
+| **ops** | | 11 | 10 | 3 | – | 17 | – | 94 | **135** |
 | `palette.extraction` | P2 | – | – | – | – | – | – | – | **none** |
 | **palette** | | – | – | – | – | – | – | – | **0** |
 | [`plan.critique`](flows/plan.critique.md) | P1 | – | – | – | 1 | – | – | 15 | 16 |
 | [`plan.synthesis`](flows/plan.synthesis.md) | P1 | 1 | – | – | 1 | 1 | – | 27 | 30 |
 | **plan** | | 1 | – | – | 2 | 1 | – | 42 | **46** |
 | [`platform.agent-runtime`](flows/platform.agent-runtime.md) | P1 | – | 83 | 1 | – | 3 | 1 | 87 | 175 |
-| [`platform.auth`](flows/platform.auth.md) | P1 | 5 | 122 | – | – | – | – | 13 | 140 |
+| [`platform.auth`](flows/platform.auth.md) | P1 | 5 | 114 | – | – | – | – | 13 | 132 |
 | [`platform.contracts`](flows/platform.contracts.md) | P2 | – | – | – | – | 30 | – | – | 30 |
-| [`platform.shell`](flows/platform.shell.md) | P2 | 35 | – | – | – | – | – | 110 | 145 |
-| **platform** | | 40 | 205 | 1 | – | 33 | 1 | 210 | **490** |
+| [`platform.shell`](flows/platform.shell.md) | P2 | 38 | – | – | – | – | – | 98 | 136 |
+| **platform** | | 43 | 197 | 1 | – | 33 | 1 | 198 | **473** |
 | [`practice.drawing-dice`](flows/practice.drawing-dice.md) | P2 | 1 | – | 1 | – | 4 | – | 3 | 9 |
-| [`practice.worksheets`](flows/practice.worksheets.md) | P2 | 1 | 2 | 2 | – | 3 | 1 | 7 | 16 |
-| **practice** | | 2 | 2 | 3 | – | 7 | 1 | 10 | **25** |
-| [`retrieval.grounding`](flows/retrieval.grounding.md) | P0 | 2 | 8 | – | 39 | 8 | – | 4 | 61 |
-| **retrieval** | | 2 | 8 | – | 39 | 8 | – | 4 | **61** |
+| [`practice.worksheets`](flows/practice.worksheets.md) | P2 | 1 | 2 | 2 | – | 3 | 1 | 10 | 19 |
+| **practice** | | 2 | 2 | 3 | – | 7 | 1 | 13 | **28** |
+| [`retrieval.grounding`](flows/retrieval.grounding.md) | P0 | 2 | 8 | – | 39 | 8 | – | 5 | 62 |
+| **retrieval** | | 2 | 8 | – | 39 | 8 | – | 5 | **62** |
 | [`safety.untrusted-input`](flows/safety.untrusted-input.md) | P0 | – | 18 | – | 55 | – | – | – | 73 |
 | **safety** | | – | 18 | – | 55 | – | – | – | **73** |
-| **all flows** | | **79** | **334** | **5** | **107** | **132** | **6** | **689** | **1352** |
+| **all flows** | | **82** | **326** | **7** | **107** | **133** | **6** | **693** | **1354** |
 
 ## Gaps
 
@@ -89,7 +89,7 @@ Three specific limits:
 
 | Runner | Tagged | Untagged | Total |
 | --- | --- | --- | --- |
-| pytest | 574 | 0 | 574 |
-| Vitest | 736 | 0 | 736 |
-| Playwright | 42 | 0 | 42 |
-| **All** | **1352** | **0** | **1352** |
+| pytest | 580 | 0 | 580 |
+| Vitest | 733 | 0 | 733 |
+| Playwright | 41 | 0 | 41 |
+| **All** | **1354** | **0** | **1354** |

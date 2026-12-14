@@ -7,14 +7,10 @@
     "about": "Acerca de",
     "title": "Dos superficies, un estudio",
     "description": "Un estudio para artistas y una vista de operaciones de los agentes que lo sostienen.",
-    "gate": {
-      "label": "Entiendo que esta es una demostración con datos sintéticos y colecciones de dominio público, no una tasación, autenticación ni opinión legal. <info>Cómo se generan los datos</info>",
-      "error": "Confirma el aviso sobre datos sintéticos antes de abrir una aplicación."
-    },
     "panels": {
       "studio": {
         "title": "Estudio del artista",
-        "description": "Crítica estructurada de tu propia obra, estudios de paleta y valor, y planificación de sesiones, fundamentados en fuentes de historia del arte y nunca en imágenes generadas.",
+        "description": "Estudia una foto de referencia, explora el color y el valor y prepara un plan para tu próximo dibujo o pintura.",
         "cta": "Abrir aplicación"
       },
       "operations": {
@@ -27,6 +23,39 @@
   },
   "metadata": {
     "title": "Art Loupe",
-    "description": "Punto de entrada de la demostración de Art Loupe: el estudio del artista y el control de operaciones de un sistema multiagente de crítica y planificación de estudio."
+    "description": "Un estudio para artistas y una vista de operaciones de los agentes que lo sostienen."
+  },
+  "about": {
+    "constructionNotice": "La sección «Acerca de» está en construcción. Aún estamos añadiendo información.",
+    "overview": {
+      "title": "Acerca de Art Loupe",
+      "intro": "Art Loupe ayuda a los artistas a estudiar una foto de referencia y decidir qué dibujar o pintar.",
+      "practiceTitle": "De la referencia al boceto",
+      "practice": "Empieza un proyecto con una foto, elige la técnica y selecciona el nivel de detalle. Compara formas, valores y colores en los estudios y adapta el plan sugerido a tu manera de trabajar.",
+      "guidanceTitle": "Trabajar con IA",
+      "guidance": "Art Loupe utiliza IA para apoyar la exploración artística y el aprendizaje. Sus sugerencias sirven de orientación creativa y pueden contener errores. Confía en tu propio criterio artístico."
+    },
+    "accessibility": {
+      "title": "Accesibilidad",
+      "intro": "En la cabecera puedes cambiar el idioma y elegir el tema claro, oscuro o del sistema.",
+      "keyboardTitle": "Navegación con teclado",
+      "keyboard": "Usa Tab y Mayús+Tab para desplazarte entre controles. Pulsa Intro para abrir un enlace. Para subir una foto sin arrastrarla, usa el selector de archivos del formulario.",
+      "visualTitle": "Estudios visuales",
+      "visual": "Algunos estudios dependen de diferencias de color, valor o posición. Las descripciones pueden omitir detalles visibles en la imagen.",
+      "reportTitle": "Comunicar una barrera",
+      "report": "Usa el enlace del pie de página para informar de un problema en GitHub. Indica la página, lo que intentaste y las tecnologías de asistencia que utilizaste. Evita publicar fotos privadas o datos de tu cuenta."
+    },
+    "privacy": {
+      "title": "Privacidad",
+      "intro": "Usa fotos que tengas permiso para compartir. Evita incluir información sensible en imágenes, objetivos y preguntas.",
+      "projectsTitle": "Proyectos guardados",
+      "projects": "Art Loupe guarda la foto, los ajustes y el análisis en Supabase para que puedas volver a abrir el proyecto. Elige Eliminar proyecto en la biblioteca para borrar el proyecto y sus archivos.",
+      "providersTitle": "Funciones de IA",
+      "providers": "El análisis puede enviar contenido del proyecto a proveedores de IA. Las propuestas de dibujo y las hojas generadas utilizan OpenAI. El asistente de aprendizaje envía las preguntas y los mensajes recientes al proveedor de respuestas y puede enviar preguntas a un proveedor de vectores.",
+      "cookiesTitle": "Cookies y preferencias",
+      "cookies": "Las cookies mantienen tu sesión. El navegador también recuerda tus preferencias de idioma y tema.",
+      "tracingTitle": "Supervisión del rendimiento",
+      "tracing": "Si está activado, LangSmith recibe nombres de pasos y modelos, tiempos, uso de tokens, costes estimados, reintentos y categorías de error de proyectos y consultas de aprendizaje. Las trazas excluyen las obras, las instrucciones, las respuestas y los identificadores de cuenta."
+    }
   }
 }

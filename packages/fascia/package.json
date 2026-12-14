@@ -30,8 +30,6 @@
     "./components/blocks/app-shell": "./src/components/blocks/app-shell.tsx",
     "./components/blocks/app-sidebar": "./src/components/blocks/app-sidebar.tsx",
     "./components/blocks/brand-logo": "./src/components/blocks/brand-logo.tsx",
-    "./components/blocks/consent-checkbox": "./src/components/blocks/consent-checkbox.tsx",
-    "./components/blocks/demo-banner": "./src/components/blocks/demo-banner.tsx",
     "./components/blocks/landing-hero": "./src/components/blocks/landing-hero.tsx",
     "./components/blocks/language-select": "./src/components/blocks/language-select.tsx",
     "./components/blocks/link-component": "./src/components/blocks/link-component.ts",

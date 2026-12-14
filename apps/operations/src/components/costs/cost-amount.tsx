@@ -35,7 +35,7 @@ export const CostAmount = ({ totals }: CostAmountProps) => {
       style: 'currency',
       currency: 'USD',
       minimumFractionDigits: 2,
-      maximumFractionDigits: 4,
+      maximumFractionDigits: value > 0 && value < 0.0001 ? 8 : 4,
     });
 
   if (figure.kind === 'priced')

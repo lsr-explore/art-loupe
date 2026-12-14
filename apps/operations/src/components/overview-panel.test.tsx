@@ -41,6 +41,21 @@ const renderPanel = (props: Partial<ComponentProps<typeof OverviewPanel>> = {}) 
 
 // @trace flow=ops.observability category=functionality
 describe('Operations overview', () => {
+  it('labels active runs without reporting a failure', () => {
+    renderPanel({
+      runs: {
+        status: 'ok',
+        data: {
+          ...quietReport,
+          run_count: 1,
+          status_counts: { ...quietReport.status_counts, running: 1 },
+        },
+      },
+    });
+    expect(screen.getByRole('heading', { name: 'Run status' })).toBeInTheDocument();
+    expect(screen.getByText('Runs in progress')).toBeInTheDocument();
+    expect(screen.queryByText(/Needs attention/)).toBeNull();
+  });
   it('calculates success rate from completed runs and flags attention', () => {
     renderPanel({
       runs: {
@@ -53,7 +68,7 @@ describe('Operations overview', () => {
       },
     });
     expect(screen.getByText('33.3%')).toBeInTheDocument();
-    expect(screen.getByText('Review failed or stalled runs')).toBeInTheDocument();
+    expect(screen.getByText(/Needs attention/)).toBeInTheDocument();
     expect(screen.getByText('Stalled across all time')).toBeInTheDocument();
   });
 

@@ -10,11 +10,15 @@ from datetime import UTC, datetime
 from psycopg import AsyncConnection
 from psycopg.rows import dict_row
 
+from artloupe.agent.ai.registry import ConfigurationError, registry
+from artloupe.agent.ai.resolver import resolve_task
 from artloupe.agent.ops_cost_models import (
     RECENT_RUNS_LIMIT,
     CostReport,
     CostTotals,
     CostWindow,
+    FeatureCost,
+    ModelBinding,
     ModelCost,
     NodeCost,
     RunCost,
@@ -34,6 +38,29 @@ LEDGER_TOTALS = """
 """
 
 _IN_WINDOW = "from public.run_node_metrics where started_at >= %(since)s"
+
+
+def active_models() -> list[ModelBinding]:
+    bindings = []
+    for task in registry().tasks:
+        try:
+            spec = resolve_task(task).model
+        except ConfigurationError:
+            # A bad override should not obscure the historical ledger.
+            bindings.append(ModelBinding(task=task, provider="unavailable", model="—"))
+        else:
+            bindings.append(ModelBinding(task=task, provider=spec.provider, model=spec.model))
+    return bindings
+
+
+# The plan critic (node "critique") belongs to Projects. Reserve critique-*
+# for the independent artwork critique feature.
+_FEATURE = """case
+    when starts_with(node, 'learning-') then 'learning'
+    when starts_with(node, 'worksheet-') then 'worksheets'
+    when node = 'drawing-dice' then 'dice'
+    when starts_with(node, 'critique-') then 'critique'
+    else 'projects' end"""
 
 
 async def build_cost_report(
@@ -56,6 +83,13 @@ async def build_cost_report(
             params,
         )
         by_model = [ModelCost(**row) for row in await cur.fetchall()]
+
+        await cur.execute(
+            f"select {_FEATURE} as feature, {LEDGER_TOTALS} {_IN_WINDOW} "
+            "group by feature order by priced_cost_usd desc, feature",
+            params,
+        )
+        by_feature = [FeatureCost(**row) for row in await cur.fetchall()]
 
         await cur.execute(
             f"select node, {LEDGER_TOTALS} {_IN_WINDOW} group by node "
@@ -88,6 +122,8 @@ async def build_cost_report(
         run_count=run_count,
         totals=CostTotals(**totals_row),
         by_model=by_model,
+        by_feature=by_feature,
+        active_models=active_models(),
         by_node=by_node,
         recent_runs=recent_runs,
     )

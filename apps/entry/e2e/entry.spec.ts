@@ -1,11 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
-/**
- * Smoke coverage for the scaffold. The real state machine — acknowledgement checkbox,
- * error banner, focus move, cookie, and the gate redirect from the other apps — is
- * not built yet.
- */
 test.describe(
   'Entry point',
   {
@@ -39,6 +34,8 @@ test.describe(
     test('does not gate the landing page behind a login', async ({ page }) => {
       const response = await page.goto('/en');
 
+      await expect(page.getByRole('checkbox')).toHaveCount(0);
+      await expect(page.getByRole('link', { name: 'Launch App' })).toBeVisible();
       expect(response?.status()).toBe(200);
       await expect(page).toHaveURL(/\/en$/);
     });

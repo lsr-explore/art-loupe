@@ -4,13 +4,12 @@ Built from `runs` and `run_events`, read as `artloupe_ops_reader`, which cannot 
 `result` or its owner. Nothing here carries either.
 """
 
-from decimal import Decimal
 from typing import Literal
 from uuid import UUID
 
 from pydantic import AwareDatetime, BaseModel, ConfigDict, Field
 
-from artloupe.agent.ops_cost_models import CostWindow, NodeCost
+from artloupe.agent.ops_cost_models import USD, CostWindow, NodeCost
 
 RunStatus = Literal["queued", "running", "succeeded", "failed"]
 RunEventKind = Literal["started", "node_started", "node_finished", "succeeded", "failed"]
@@ -49,7 +48,7 @@ class RunLedger(_Strict):
     """What the run's ledger rows say it cost. Unpriced rows are counted, never summed as zero."""
 
     node_executions: int = Field(ge=0)
-    priced_cost_usd: Decimal = Field(ge=0)
+    priced_cost_usd: USD = Field(ge=0)
     unpriced_rows: int = Field(ge=0)
 
 
@@ -111,7 +110,14 @@ class NodeStep(_Strict):
     duration_ms: int | None = Field(ge=0)
 
 
+class TraceLink(_Strict):
+    workspace_id: UUID
+    project_id: UUID
+    trace_id: UUID
+
+
 class RunDetail(_Strict):
+    trace: TraceLink | None = None
     run: RunSummary
     # The artist-safe detail the failure recorded, which the studio also shows.
     error_detail: str | None

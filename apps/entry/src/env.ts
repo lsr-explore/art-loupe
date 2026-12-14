@@ -9,18 +9,6 @@ export const env = createEnv({
   server: {
     NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
     LOG_LEVEL: z.enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace']).default('info'),
-
-    /**
-     * `Domain` for the acknowledgement cookie — e.g. `.artloupestudio.com`, so
-     * all three app subdomains can read what the apex sets.
-     *
-     * Deliberately optional, and deliberately *unset* in development. Cookies ignore
-     * the port, so on localhost the four surfaces already share one cookie jar as a
-     * plain host-only cookie; setting a literal `.artloupestudio.com` there would have
-     * the browser reject the `Set-Cookie` outright as a domain mismatch, and the gate
-     * would silently never engage. Leave unset locally, set it at deploy.
-     */
-    ACK_COOKIE_DOMAIN: z.string().optional(),
   },
 
   /**
@@ -37,7 +25,7 @@ export const env = createEnv({
     NEXT_PUBLIC_APP_URL: z.url().optional(),
 
     /**
-     * Origins of the three app surfaces the launch panels point at.
+     * Origins of the two app surfaces the launch panels point at.
      *
      * These serve double duty: they are the panel hrefs *and* the allowlist the
      * `?next=` handoff is validated against, so a deep link that
@@ -56,7 +44,6 @@ export const env = createEnv({
   runtimeEnv: {
     NODE_ENV: process.env.NODE_ENV,
     LOG_LEVEL: process.env.LOG_LEVEL,
-    ACK_COOKIE_DOMAIN: process.env.ACK_COOKIE_DOMAIN,
     NEXT_PUBLIC_APP_URL: process.env.NEXT_PUBLIC_APP_URL,
     NEXT_PUBLIC_STUDIO_URL: process.env.NEXT_PUBLIC_STUDIO_URL,
     NEXT_PUBLIC_OPERATIONS_URL: process.env.NEXT_PUBLIC_OPERATIONS_URL,

@@ -76,9 +76,6 @@ importers:
 
   apps/entry:
     dependencies:
-      '@artloupe/auth':
-        specifier: workspace:*
-        version: link:../../packages/auth
       '@artloupe/fascia':
         specifier: workspace:*
         version: link:../../packages/fascia

@@ -1,8 +1,7 @@
 """Where a secret comes from — the one module that knows.
 
 Ported from veloce-trace's `veloce-config`, key resolution only (`docs/design/routing-plan.md`
-§6). Veloce's AI cache, LangSmith tracing, hard-stop mode and pre-LLM scrubbing were left behind
-on purpose.
+§6). Art Loupe uses a separate metadata-only exporter for LangSmith.
 
 A secret is anything that grants access: a provider key, or a database URL with a password in it.
 Every secret resolves the same way, first match wins:
@@ -88,6 +87,8 @@ class SecretSettings(BaseSettings):
     artloupe_pexels_keychain_account: str | None = None
     anthropic_api_key_file: str | None = None
     openai_api_key_file: str | None = None
+    langsmith_api_key_file: str | None = None
+    practice_metering_key_file: str | None = None
     pexels_api_key_file: str | None = None
 
 

@@ -2,18 +2,6 @@ import createMiddleware from 'next-intl/middleware';
 
 import { routing } from '@/i18n/routing';
 
-/**
- * Locale negotiation only.
- *
- * Unlike the three app surfaces, the entry point has **no auth gate** — it is never
- * authenticated, so there is no session to read and nothing to redirect to a login.
- * It also does not check the acknowledgement cookie: the
- * entry point is where that cookie gets *set*, so gating it on its own cookie would
- * lock the door from the inside.
- *
- * The acknowledgement gate is the mirror image of this — middleware in the *other*
- * three apps redirecting here when the cookie is absent. Not built yet.
- */
 export const proxy = createMiddleware(routing);
 
 export const config = {

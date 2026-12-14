@@ -1,35 +1,14 @@
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { axe } from 'vitest-axe';
 
-import { entryMessages, GATE_INFO_LINK_TEXT } from './page.fixtures';
+import { entryMessages } from './page.fixtures';
 
 vi.mock('next-intl/server', () => ({
   getTranslations: () => Promise.resolve((key: string) => entryMessages[key] ?? key),
 }));
 
-vi.mock('next-intl', () => {
-  const translate = (key: string) => entryMessages[key] ?? key;
-  // `rich` runs the <info> chunk through the callback the component supplies, so
-  // the About link is exercised rather than stubbed away.
-  // Returned as a fragment, not an array: an array of mixed strings and elements
-  // cannot carry keys, and the resulting warning is indistinguishable from a real
-  // missing-key bug in the component under test.
-  translate.rich = (key: string, tags: Record<string, (chunks: string) => unknown>) =>
-    key === 'gate.label' ? (
-      <>I understand this is a demonstration. {tags.info(GATE_INFO_LINK_TEXT)}</>
-    ) : (
-      key
-    );
-  return { useTranslations: () => translate };
-});
-
-// The server action is a 'use server' module — its own path (cookie, redirect) is
-// covered by actions' unit test and by the entry point's Playwright run.
-const acknowledgeAndLaunch = vi.fn();
-vi.mock('@/app/[locale]/actions', () => ({
-  acknowledgeAndLaunch: (formData: FormData) => acknowledgeAndLaunch(formData),
-}));
+vi.mock('next-intl', () => ({ useTranslations: () => (key: string) => entryMessages[key] ?? key }));
 
 vi.mock('@/env', () => ({
   env: {
@@ -38,30 +17,10 @@ vi.mock('@/env', () => ({
   },
 }));
 
-// The page reads the acknowledgement cookie to decide the checkbox's initial state.
-// Hoisted so the `vi.mock` factory below — which is itself hoisted above the imports —
-// can close over it and each test can set the answer.
-const ackCookieSet = vi.hoisted(() => ({ value: false }));
-vi.mock('next/headers', () => ({
-  cookies: () => Promise.resolve({ has: () => ackCookieSet.value }),
-}));
-
 import EntryPage from './page';
 
-const renderPage = async (
-  searchParams: { next?: string } = {},
-  { acknowledged = false }: { acknowledged?: boolean } = {},
-) => {
-  ackCookieSet.value = acknowledged;
-  return render(await EntryPage({ searchParams: Promise.resolve(searchParams) }));
-};
-
-/** base-ui updates state asynchronously after a click; `act` flushes it. */
-const click = async (element: HTMLElement) => {
-  await act(async () => {
-    fireEvent.click(element);
-  });
-};
+const renderPage = async (searchParams: { next?: string } = {}) =>
+  render(await EntryPage({ searchParams: Promise.resolve(searchParams) }));
 
 // @trace flow=platform.shell category=functionality
 describe('Entry landing page', () => {
@@ -124,105 +83,38 @@ describe('launch panels', () => {
     expect(screen.getAllByText('Authorized access only')).toHaveLength(1);
   });
 
-  it('keeps the launch buttons enabled while unacknowledged', async () => {
+  it('links directly to both apps without requiring a checkbox', async () => {
     await renderPage();
-
-    const buttons = screen.getAllByRole('button', { name: /Launch App|Go to Login/ });
-    expect(buttons).toHaveLength(2);
-    for (const button of buttons) {
-      expect(button).toBeEnabled();
-    }
-  });
-});
-
-// @trace flow=platform.shell category=functionality
-describe('the acknowledgement gate', () => {
-  it('shows no error before the user acts', async () => {
-    await renderPage();
-
-    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
-    expect(screen.getByRole('checkbox')).not.toHaveAttribute('aria-invalid');
-  });
-
-  it('blocks launch, announces, and moves focus when unacknowledged', async () => {
-    await renderPage();
-
-    await click(screen.getAllByRole('button', { name: 'Launch App' })[0]);
-
-    const alert = screen.getByRole('alert');
-    expect(alert).toHaveTextContent(
-      'Please acknowledge the synthetic-data notice before launching an app.',
-    );
-
-    const checkbox = screen.getByRole('checkbox');
-    expect(checkbox).toHaveAttribute('aria-invalid', 'true');
-    expect(checkbox).toHaveAttribute('aria-describedby', alert.id);
-    expect(checkbox).toHaveFocus();
-    expect(acknowledgeAndLaunch).not.toHaveBeenCalled();
-  });
-
-  it('clears the error once the box is ticked', async () => {
-    await renderPage();
-
-    await click(screen.getAllByRole('button', { name: 'Launch App' })[0]);
-    expect(screen.getByRole('alert')).toBeInTheDocument();
-
-    await click(screen.getByRole('checkbox'));
-
-    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
-    expect(screen.getByRole('checkbox')).not.toHaveAttribute('aria-invalid');
-  });
-
-  it('posts the acknowledgement once the box is ticked', async () => {
-    const { container } = await renderPage();
-
-    await click(screen.getByRole('checkbox'));
-
-    expect(container.querySelector('input[name="acknowledged"]')).toHaveValue('on');
-  });
-
-  // The cookie is httpOnly, so only the server can see it — a visitor who has already
-  // acknowledged in this session should not be asked to tick the box again on every
-  // return to the entry point.
-  it('pre-ticks the box when the acknowledgement cookie is already set', async () => {
-    const { container } = await renderPage({}, { acknowledged: true });
-
-    expect(screen.getByRole('checkbox')).toBeChecked();
-    expect(container.querySelector('input[name="acknowledged"]')).toHaveValue('on');
-  });
-
-  it('leaves the box unticked when the cookie is absent', async () => {
-    const { container } = await renderPage();
-
-    expect(screen.getByRole('checkbox')).not.toBeChecked();
-    expect(container.querySelector('input[name="acknowledged"]')).toHaveValue('');
-  });
-
-  it('links the notice into the About site synthetic-data section', async () => {
-    await renderPage();
-
-    expect(screen.getByRole('link', { name: GATE_INFO_LINK_TEXT })).toHaveAttribute(
+    expect(screen.queryByRole('checkbox')).toBeNull();
+    expect(screen.getByRole('link', { name: 'Launch App' })).toHaveAttribute(
       'href',
-      '/about#synthetic-data',
+      'http://localhost:3001',
+    );
+    expect(screen.getByRole('link', { name: 'Go to Login' })).toHaveAttribute(
+      'href',
+      'http://localhost:3000',
     );
   });
-});
-
-// @trace flow=platform.shell category=functionality
-describe('the next= handoff', () => {
-  it('forwards an allowed resume URL as a hidden field', async () => {
-    const { container } = await renderPage({ next: 'http://localhost:3001/en/home' });
-
-    expect(container.querySelector('input[name="next"]')).toHaveValue(
-      'http://localhost:3001/en/home',
+  it('resumes a saved link only on the matching panel', async () => {
+    const next = 'http://localhost:3000/en/home?page=2';
+    await renderPage({ next });
+    expect(screen.getByRole('link', { name: 'Launch App' })).toHaveAttribute(
+      'href',
+      'http://localhost:3001',
+    );
+    expect(screen.getByRole('link', { name: 'Go to Login' })).toHaveAttribute('href', next);
+  });
+  it('preserves a Studio project link without changing the Operations destination', async () => {
+    const next = 'http://localhost:3001/en/projects/123';
+    await renderPage({ next });
+    expect(screen.getByRole('link', { name: 'Launch App' })).toHaveAttribute('href', next);
+    expect(screen.getByRole('link', { name: 'Go to Login' })).toHaveAttribute(
+      'href',
+      'http://localhost:3000',
     );
   });
-
-  // The allowlist itself is covered in app-origins.test.ts; this asserts the page
-  // never hands a rejected value to the browser at all.
-  it('drops an off-origin resume URL rather than rendering it', async () => {
-    const { container } = await renderPage({ next: 'https://evil.test/steal' });
-
-    expect(container.querySelector('input[name="next"]')).toBeNull();
+  it('ignores an off-site resume URL', async () => {
+    const { container } = await renderPage({ next: 'https://example.org/' });
+    expect(container.innerHTML).not.toContain('example.org');
   });
 });

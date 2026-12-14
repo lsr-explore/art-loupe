@@ -9,6 +9,7 @@ import {
   TableRow,
 } from '@artloupe/fascia/components/ui/table';
 import type { CostReport } from '@artloupe/schemas/ops-cost';
+import { practiceModels } from '@artloupe/schemas/practice-models';
 import { useFormatter, useTranslations } from 'next-intl';
 import type { ReactNode } from 'react';
 
@@ -33,6 +34,40 @@ const Stat = ({ label, children, hint }: { label: string; children: ReactNode; h
   </Card>
 );
 
+const ModelConfiguration = ({ report }: { report: CostReport }) => {
+  const tc = useTranslations('costs');
+  const agents = report.active_models ?? [];
+  const tasks = [
+    ...agents,
+    ...Object.entries(practiceModels).map(([task, model]) => ({ task, model, provider: 'openai' })),
+  ];
+  return (
+    <section aria-labelledby="active-models" className="space-y-3 rounded-xl border bg-card p-5">
+      <h3 id="active-models" className="text-lg font-semibold">
+        {tc('configuration')}
+      </h3>
+      <p className="text-sm text-muted-foreground">{tc('configurationHint')}</p>
+      {agents.length === 0 && <p className="text-sm">{tc('noAgentConfig')}</p>}
+      <dl className="grid gap-x-8 sm:grid-cols-2">
+        {tasks.map(({ task, provider, model }) => (
+          <div
+            key={task}
+            className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t py-3 text-sm"
+          >
+            <dt>{tc.has(`tasks.${task}`) ? tc(`tasks.${task}`) : task}</dt>
+            <dd className="flex flex-wrap items-center gap-2">
+              <span className="rounded bg-muted px-2 py-1 text-xs">
+                {tc.has(`providers.${provider}`) ? tc(`providers.${provider}`) : provider}
+              </span>
+              <code className="break-all text-xs">{model}</code>
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  );
+};
+
 const CostTables = ({ report }: { report: CostReport }) => {
   const tc = useTranslations('costs');
   const format = useFormatter();
@@ -42,6 +77,31 @@ const CostTables = ({ report }: { report: CostReport }) => {
 
   return (
     <div className="flex flex-col gap-8">
+      {report.by_feature?.length ? (
+        <Table regionLabelledBy="costs-by-feature">
+          <TableCaption id="costs-by-feature">{tc('tables.byFeature')}</TableCaption>
+          <TableHeader>
+            <TableRow>
+              <TableHead>{tc('columns.feature')}</TableHead>
+              <TableHead className={NUMERIC}>{tc('columns.executions')}</TableHead>
+              <TableHead className={NUMERIC}>{tc('stats.unpriced')}</TableHead>
+              <TableHead className={NUMERIC}>{tc('columns.cost')}</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {report.by_feature.map((row) => (
+              <TableRow key={row.feature}>
+                <TableHead scope="row">{tc(`features.${row.feature}`)}</TableHead>
+                <TableCell className={NUMERIC}>{num(row.node_executions)}</TableCell>
+                <TableCell className={NUMERIC}>{num(row.unpriced_rows)}</TableCell>
+                <TableCell className={NUMERIC}>
+                  <CostAmount totals={row} />
+                </TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      ) : null}
       <Table regionLabelledBy="costs-by-model">
         <TableCaption id="costs-by-model">{tc('tables.byModel')}</TableCaption>
         <TableHeader>
@@ -192,6 +252,7 @@ export const CostPanel = ({ result }: CostPanelProps) => {
           <CostTables report={result.data} />
         </>
       )}
+      {result.status === 'ok' && <ModelConfiguration report={result.data} />}
     </section>
   );
 };

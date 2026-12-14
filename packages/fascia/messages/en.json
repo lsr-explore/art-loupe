@@ -20,7 +20,6 @@
     "label": "Language"
   },
   "shell": {
-    "banner": "Demonstration only — not a valuation, authentication, or legal opinion.",
     "skipToContent": "Skip to main content",
     "sidebarLabel": "Sections",
     "openSidebar": "Open sections menu",
@@ -28,6 +27,7 @@
   },
   "footer": {
     "label": "Site information",
+    "about": "About",
     "accessibility": "Accessibility",
     "privacy": "Privacy Policy",
     "reportIssue": "Report an Issue",

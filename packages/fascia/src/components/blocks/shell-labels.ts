@@ -25,7 +25,6 @@ export const shellLabels = (
 ): AppShellLabels => ({
   orgName: translate('common.orgName'),
   appName: translate('common.appName'),
-  banner: translate('shell.banner'),
   skipToContent: translate('shell.skipToContent'),
   sidebarLabel: translate('shell.sidebarLabel'),
   openSidebar: translate('shell.openSidebar'),
@@ -38,6 +37,7 @@ export const shellLabels = (
   },
   footer: {
     label: translate('footer.label'),
+    about: translate('footer.about'),
     accessibility: translate('footer.accessibility'),
     privacy: translate('footer.privacy'),
     reportIssue: translate('footer.reportIssue'),

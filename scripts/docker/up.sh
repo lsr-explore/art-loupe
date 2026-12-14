@@ -58,6 +58,7 @@ export ARTLOUPE_DOCKER_DATABASE_URL="$(
 # One password for both apps. They share the host-only `artloupe_session` cookie on localhost,
 # which ignores the port, so distinct passwords would make each sign-in overwrite the other
 # app's cookie. This matches the host setup; production separates the apps by subdomain.
+export ARTLOUPE_DOCKER_PRACTICE_KEY="$(openssl rand -hex 32)"
 export ARTLOUPE_DOCKER_SESSION_PASSWORD="$(openssl rand -base64 36)"
 
 # --- Provider keys from the keychain -------------------------------------------------------
@@ -154,11 +155,18 @@ override() {
     printf 'services: {}\n'
     return
   fi
+  # The Studio server and agent share a separate ephemeral usage signing key.
   printf 'services:\n  agent:\n    secrets:\n'
   for secret in "${attached[@]}"; do
     printf '      - %s\n' "$secret"
   done
+  if [[ -n "${ARTLOUPE_DOCKER_SECRET_OPENAI_API_KEY:-}" ]]; then
+    printf '      - practice_metering_key\n  studio:\n    environment:\n      OPENAI_API_KEY_FILE: /run/secrets/openai_api_key\n    secrets:\n      - openai_api_key\n      - practice_metering_key\n'
+  fi
   printf 'secrets:\n'
+  if [[ -n "${ARTLOUPE_DOCKER_SECRET_OPENAI_API_KEY:-}" ]]; then
+    printf '  practice_metering_key:\n    environment: ARTLOUPE_DOCKER_PRACTICE_KEY\n'
+  fi
   for secret in "${attached[@]}"; do
     printf '  %s:\n    environment: ARTLOUPE_DOCKER_SECRET_%s\n' "$secret" "$(upper "$secret")"
   done

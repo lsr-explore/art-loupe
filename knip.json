@@ -22,6 +22,7 @@
       ]
     },
     "apps/studio": {
+      "entry": ["scripts/generate-worksheet-samples.mjs"],
       "ignore": ["src/components/ui/inline-alert.tsx", "src/lib/timezone.ts"],
       "ignoreDependencies": [
         "@base-ui/react",

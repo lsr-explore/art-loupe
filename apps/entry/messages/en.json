@@ -7,14 +7,10 @@
     "about": "About",
     "title": "Two surfaces, one studio",
     "description": "An artist studio and an operations view of the agents behind it.",
-    "gate": {
-      "label": "I understand this is a demonstration using synthetic data and public-domain collections — not a valuation, authentication, or legal opinion. <info>How the data is generated</info>",
-      "error": "Please acknowledge the synthetic-data notice before launching an app."
-    },
     "panels": {
       "studio": {
         "title": "Artist Studio",
-        "description": "Structured critique of your own work, palette and value studies, and session planning — grounded in art-historical sources, never generated imagery.",
+        "description": "Study a reference photo, explore colour and value, and build a plan for your next drawing or painting.",
         "cta": "Launch App"
       },
       "operations": {
@@ -27,6 +23,39 @@
   },
   "metadata": {
     "title": "Art Loupe",
-    "description": "Entry point for the Art Loupe demonstration — the artist studio and operations control surfaces of a multi-agent critique and studio-planning system."
+    "description": "An artist studio and an operations view of the agents behind it."
+  },
+  "about": {
+    "constructionNotice": "The About section is under construction. Some information is still being added.",
+    "overview": {
+      "title": "About Art Loupe",
+      "intro": "Art Loupe helps artists study a reference photograph and decide what to draw or paint next.",
+      "practiceTitle": "From reference to sketch",
+      "practice": "Start a project with a photo, choose your medium and pick a level of detail. Compare shapes, values and colours in the studies, then adapt the suggested plan to your own process.",
+      "guidanceTitle": "Working with AI",
+      "guidance": "Art Loupe uses AI to support artistic exploration and learning. Suggestions are intended as creative guidance and may contain inaccuracies. Trust your own artistic judgement."
+    },
+    "accessibility": {
+      "title": "Accessibility",
+      "intro": "You can change the language and choose a light, dark or system theme in the header.",
+      "keyboardTitle": "Keyboard navigation",
+      "keyboard": "Use Tab and Shift+Tab to move between controls. Press Enter to follow a link. To upload a reference without dragging it, use the file browser in the project form.",
+      "visualTitle": "Visual studies",
+      "visual": "Some studies rely on differences in colour, value or position. Text descriptions may leave out details that are visible in the image.",
+      "reportTitle": "Report a barrier",
+      "report": "Use Report an Issue in the footer to open GitHub. Include the page, what you tried and any assistive technology you used. Leave private photos and account information out of public reports."
+    },
+    "privacy": {
+      "title": "Privacy",
+      "intro": "Use photos you have permission to share. Avoid sensitive information in images, project goals and questions.",
+      "projectsTitle": "Saved projects",
+      "projects": "Art Loupe stores your reference photo, project settings and analysis in Supabase so you can reopen the project. Choose Delete project in the project library to remove the project and its stored files.",
+      "providersTitle": "AI features",
+      "providers": "Analysis may send project content to AI providers. Drawing prompts and generated worksheets use OpenAI. The learning assistant sends questions and recent messages to its answer provider and may send questions to an embedding provider.",
+      "cookiesTitle": "Cookies and preferences",
+      "cookies": "Cookies keep you signed in. Your browser also remembers your language and theme preferences.",
+      "tracingTitle": "Performance monitoring",
+      "tracing": "When enabled, LangSmith receives step names, timing, model names, token counts, estimated costs, retry counts and error categories for projects and learning requests. These traces exclude artwork, prompts, answers and account identifiers."
+    }
   }
 }

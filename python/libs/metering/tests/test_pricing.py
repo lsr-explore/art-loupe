@@ -80,3 +80,13 @@ def test_model_ids_carry_no_date_suffix() -> None:
     """
     for model in MODEL_PRICES:
         assert re.search(r"-\d{8}$", model) is None
+
+
+def test_practice_and_embedding_rates() -> None:
+    assert estimate_cost_usd("text-embedding-3-small", input_tokens=8) == Decimal("0.00000016")
+    for model in ("gpt-4.1-mini", "gpt-4.1-mini-2025-04-14"):
+        assert estimate_cost_usd(
+            model, input_tokens=60, cache_read_tokens=40, output_tokens=10
+        ) == Decimal("0.000044")
+    for model in ("gpt-image-2.5-flare", "gpt-image-2.5-flare-2026-09-08"):
+        assert estimate_cost_usd(model, input_tokens=150, output_tokens=900) == Decimal("0.02775")

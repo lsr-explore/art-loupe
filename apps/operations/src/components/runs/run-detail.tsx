@@ -31,7 +31,7 @@ export const RunDetailView = ({ detail }: { detail: RunDetail }) => {
   const format = useFormatter();
   const duration = useDuration();
   const reasonLabel = useReasonLabel();
-  const { run } = detail;
+  const { run, trace } = detail;
   const when = (value: string | null) =>
     value === null
       ? td('fields.notYet')
@@ -52,6 +52,18 @@ export const RunDetailView = ({ detail }: { detail: RunDetail }) => {
           <Field term={td('fields.runId')}>
             <span className="font-mono">{run.run_id}</span>
           </Field>
+          {trace && (
+            <Field term="LangSmith">
+              <a
+                className="inline-flex min-h-10 items-center underline underline-offset-4"
+                href={`https://smith.langchain.com/o/${trace.workspace_id}/projects/p/${trace.project_id}/r/${trace.trace_id}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {td('trace')}
+              </a>
+            </Field>
+          )}
           <Field term={td('fields.projectId')}>
             <span className="font-mono">{run.project_id}</span>
           </Field>

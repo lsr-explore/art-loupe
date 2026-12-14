@@ -22,14 +22,14 @@
   },
   "costs": {
     "title": "Agent cost",
-    "description": "Spend, tokens and node executions from the run ledger. Times are in UTC.",
+    "description": "Estimated spend from recorded usage. Times are in UTC.",
     "stats": {
       "label": "Totals for this window",
       "spend": "Spend",
       "runs": "Runs",
       "tokens": "Tokens (input + output)",
       "unpriced": "Unpriced executions",
-      "unpricedHint": "Calls to a model missing from the price table. Their cost is unknown, not zero."
+      "unpricedHint": "Missing rates or usage details. These calls are excluded from spend."
     },
     "amount": {
       "unpriced": "Unpriced",
@@ -41,7 +41,8 @@
       "byNode": "Spend by node",
       "recentRuns": "Recent runs",
       "deterministic": "Deterministic (no model)",
-      "truncated": "Showing the {shown} most recent of {total} runs."
+      "truncated": "Showing the {shown} most recent of {total} runs.",
+      "byFeature": "Spend by feature"
     },
     "columns": {
       "model": "Model",
@@ -55,10 +56,40 @@
       "cacheRead": "Cache read",
       "cacheWrite": "Cache write",
       "time": "Total time",
-      "cost": "Cost"
+      "cost": "Cost",
+      "feature": "Feature"
     },
     "seconds": "{value} s",
-    "empty": "No agent activity was recorded in this window."
+    "empty": "No agent activity was recorded in this window.",
+    "configuration": "Active model configuration",
+    "configurationHint": "Current agent settings and Studio model assignments. The date filter only affects recorded spend.",
+    "noAgentConfig": "Agent settings are unavailable.",
+    "features": {
+      "projects": "Projects",
+      "learning": "Learning",
+      "worksheets": "Worksheets",
+      "dice": "Drawing dice",
+      "critique": "Critique"
+    },
+    "providers": {
+      "openai": "OpenAI",
+      "anthropic": "Anthropic",
+      "mock": "Mock",
+      "unavailable": "Unavailable"
+    },
+    "tasks": {
+      "director": "Project direction",
+      "analyst": "Reference analysis",
+      "planner": "Project planning",
+      "critic": "Plan review",
+      "learning-answer": "Learning answers",
+      "learning-judge": "Learning evaluation",
+      "learning-embeddings": "Learning embeddings",
+      "worksheet-plan": "Worksheet planning",
+      "worksheet-image": "Worksheet images",
+      "worksheet-svg": "Calendar vector drawings",
+      "drawing-dice": "Drawing dice"
+    }
   },
   "window": {
     "label": "Time window",
@@ -173,7 +204,8 @@
         "succeeded": "Run succeeded",
         "failed": "Run failed"
       },
-      "notRecorded": "Not recorded"
+      "notRecorded": "Not recorded",
+      "trace": "View in LangSmith (opens in a new tab)"
     },
     "stallRule": "A run still queued or running after {minutes} minutes is marked stalled, because the agent's own deadline would have stopped it by then."
   },
@@ -196,8 +228,7 @@
     "runtimeHint": "Measured runs in this window",
     "spend": "Agent spend",
     "spendHint": "Recorded spend from the run ledger",
-    "attention": "Needs attention",
-    "issues": "Review failed or stalled runs",
+    "issues": "Needs attention — review failed or stalled runs",
     "clear": "No failed or stalled runs reported",
     "noRuns": "No monitored runs in this window",
     "failed": "Failed in this window",
@@ -213,6 +244,8 @@
     "partialPricing": "Some executions have unknown costs. Spend may be incomplete.",
     "priced": "No unpriced executions reported.",
     "viewCosts": "Explore costs",
-    "recentActivity": "Recent activity"
+    "recentActivity": "Recent activity",
+    "runStatus": "Run status",
+    "running": "Runs in progress"
   }
 }

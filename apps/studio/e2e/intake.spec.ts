@@ -71,7 +71,7 @@ const fillIntake = async (page: Page, { goal = 'likeness over finish' } = {}) =>
     buffer: PNG_BYTES,
   });
   await page.getByLabel('Medium').selectOption('graphite');
-  await page.getByLabel('Time available').fill('180');
+  await page.getByLabel('Sketch fidelity').selectOption('detailed');
   await page.getByLabel('Width').fill('9');
   await page.getByLabel('Height').fill('12');
   await page.getByLabel('Units').selectOption('in');
@@ -121,6 +121,7 @@ test.describe(
       expect(intent).toBeDefined();
       expect(JSON.parse(intent as string)).toEqual({
         medium: 'graphite',
+        sketch_fidelity: 'detailed',
         time_budget_minutes: 180,
         support: { width: 9, height: 12, units: 'in' },
         skill_level: 'advanced',
@@ -151,7 +152,7 @@ test.describe(
       const upload = page.waitForRequest((request) => request.url().includes(PROJECTS_ENDPOINT));
       await stubUpload(page, 201, created());
       await page.getByLabel('Medium').selectOption('graphite');
-      await page.getByLabel('Time available').fill('180');
+      await page.getByLabel('Sketch fidelity').selectOption('detailed');
       await submit(page);
 
       expect((await upload).postData() ?? '').toContain('filename="dropped-reference.png"');

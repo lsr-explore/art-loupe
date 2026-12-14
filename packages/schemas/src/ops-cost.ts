@@ -38,6 +38,19 @@ export const costReportSchema = z
     generated_at: z.iso.datetime({ offset: true }),
     run_count: count,
     totals: costTotalsSchema,
+    by_feature: z
+      .array(
+        z
+          .object({
+            ...costTotalsShape,
+            feature: z.enum(['projects', 'learning', 'worksheets', 'dice', 'critique']),
+          })
+          .strict(),
+      )
+      .optional(),
+    active_models: z
+      .array(z.object({ task: z.string(), provider: z.string(), model: z.string() }).strict())
+      .optional(),
     by_model: z.array(z.object({ ...costTotalsShape, model: z.string().nullable() }).strict()),
     by_node: z.array(z.object({ ...costTotalsShape, node: z.string() }).strict()),
     recent_runs: z

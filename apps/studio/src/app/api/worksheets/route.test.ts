@@ -17,6 +17,7 @@ const sample = (format: 'steps' | 'linework' | 'sketches', es: boolean) =>
 const session = vi.hoisted(() => vi.fn());
 const readFile = vi.hoisted(() => vi.fn());
 const config = vi.hoisted(() => ({ OPENAI_API_KEY: 'test-key', OPENAI_API_KEY_FILE: '/test/key' }));
+vi.mock('@/lib/inspiration/cloud-run', () => ({ cloudRunHeaders: async () => ({}) }));
 vi.mock('node:fs/promises', () => ({ readFile }));
 vi.mock('@artloupe/auth/server', () => ({ getSession: session }));
 vi.mock('@/env', () => ({ env: config }));

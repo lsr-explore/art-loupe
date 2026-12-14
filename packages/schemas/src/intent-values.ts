@@ -41,6 +41,8 @@ export const MEDIA = [
   'oil',
 ] as const;
 
+export const SKETCH_FIDELITIES = ['quick', 'medium', 'detailed'] as const;
+
 export const SKILL_LEVELS = ['beginner', 'intermediate', 'advanced'] as const;
 
 export type Medium = (typeof MEDIA)[number];

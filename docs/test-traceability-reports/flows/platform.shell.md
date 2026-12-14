@@ -13,39 +13,28 @@ App shell, navigation, theming, and localization
 | **Severity** | P2 |
 | **Why** | The chrome every surface renders identically. Regressions here are wide but shallow, and a11y lives here. |
 | **Surfaces** | `apps/entry` · `apps/studio` · `apps/operations` · `packages/fascia` |
-| **Tests** | 145 (8 parametrized) |
-| **Covered** | a11y 35 · functionality 110 |
+| **Tests** | 136 (11 parametrized) |
+| **Covered** | a11y 38 · functionality 98 |
 | **Not covered** | security · privacy · safety · data · performance |
 
-## Vitest — 137
+## Vitest — 127
 
 | Category | Test | Location |
 | --- | --- | --- |
-| functionality | launches the studio when the studio panel is clicked | `apps/entry/src/app/[locale]/actions.test.ts:63` |
-| functionality | launches operations when the operations panel is clicked | `apps/entry/src/app/[locale]/actions.test.ts:67` |
-| functionality | records the acknowledgement before launching | `apps/entry/src/app/[locale]/actions.test.ts:71` |
-| functionality | resumes a deep link that points at the clicked surface | `apps/entry/src/app/[locale]/actions.test.ts:77` |
-| functionality | prefers the clicked panel over a deep link to a different surface | `apps/entry/src/app/[locale]/actions.test.ts:91` |
-| functionality | ignores a deep link to a surface we do not own | `apps/entry/src/app/[locale]/actions.test.ts:97` |
-| functionality | does not launch or set the cookie when the box is unticked | `apps/entry/src/app/[locale]/actions.test.ts:107` |
-| functionality | does not launch for a target that is not a known surface | `apps/entry/src/app/[locale]/actions.test.ts:112` |
-| functionality | renders the headline and supporting copy | `apps/entry/src/app/[locale]/page.test.tsx:68` |
-| functionality | renders the logo decoratively | `apps/entry/src/app/[locale]/page.test.tsx:76` |
-| a11y | has no accessibility violations | `apps/entry/src/app/[locale]/page.test.tsx:84` |
-| functionality | renders both surfaces with their own headings | `apps/entry/src/app/[locale]/page.test.tsx:93` |
-| functionality | scopes the operations panel to its app palette | `apps/entry/src/app/[locale]/page.test.tsx:107` |
-| functionality | leaves the studio panel on the ambient skin | `apps/entry/src/app/[locale]/page.test.tsx:115` |
-| functionality | badges only Operations as authorized-access | `apps/entry/src/app/[locale]/page.test.tsx:121` |
-| functionality | keeps the launch buttons enabled while unacknowledged | `apps/entry/src/app/[locale]/page.test.tsx:127` |
-| functionality | shows no error before the user acts | `apps/entry/src/app/[locale]/page.test.tsx:140` |
-| functionality | blocks launch, announces, and moves focus when unacknowledged | `apps/entry/src/app/[locale]/page.test.tsx:147` |
-| functionality | clears the error once the box is ticked | `apps/entry/src/app/[locale]/page.test.tsx:164` |
-| functionality | posts the acknowledgement once the box is ticked | `apps/entry/src/app/[locale]/page.test.tsx:176` |
-| functionality | pre-ticks the box when the acknowledgement cookie is already set | `apps/entry/src/app/[locale]/page.test.tsx:187` |
-| functionality | leaves the box unticked when the cookie is absent | `apps/entry/src/app/[locale]/page.test.tsx:194` |
-| functionality | links the notice into the About site synthetic-data section | `apps/entry/src/app/[locale]/page.test.tsx:201` |
-| functionality | forwards an allowed resume URL as a hidden field | `apps/entry/src/app/[locale]/page.test.tsx:213` |
-| functionality | drops an off-origin resume URL rather than rendering it | `apps/entry/src/app/[locale]/page.test.tsx:223` |
+| a11y | explains how to interpret AI suggestions | `apps/entry/src/app/[locale]/about/page.test.tsx:21` |
+| a11y | links all three pages from %s | `apps/entry/src/app/[locale]/about/page.test.tsx:25` |
+| functionality | renders the headline and supporting copy | `apps/entry/src/app/[locale]/page.test.tsx:27` |
+| functionality | renders the logo decoratively | `apps/entry/src/app/[locale]/page.test.tsx:35` |
+| a11y | has no accessibility violations | `apps/entry/src/app/[locale]/page.test.tsx:43` |
+| functionality | renders both surfaces with their own headings | `apps/entry/src/app/[locale]/page.test.tsx:52` |
+| functionality | scopes the operations panel to its app palette | `apps/entry/src/app/[locale]/page.test.tsx:66` |
+| functionality | leaves the studio panel on the ambient skin | `apps/entry/src/app/[locale]/page.test.tsx:74` |
+| functionality | badges only Operations as authorized-access | `apps/entry/src/app/[locale]/page.test.tsx:80` |
+| functionality | links directly to both apps without requiring a checkbox | `apps/entry/src/app/[locale]/page.test.tsx:86` |
+| functionality | resumes a saved link only on the matching panel | `apps/entry/src/app/[locale]/page.test.tsx:98` |
+| functionality | preserves a Studio project link without changing the Operations destination | `apps/entry/src/app/[locale]/page.test.tsx:107` |
+| functionality | ignores an off-site resume URL | `apps/entry/src/app/[locale]/page.test.tsx:116` |
+| functionality | keeps robots and sitemap on the same origin with NEXT_PUBLIC_APP_URL=%s | `apps/entry/src/app/metadata.test.ts:10` |
 | functionality | falls back to the dev ports when the env vars are unset | `apps/entry/src/lib/app-origins.test.ts:16` |
 | functionality | accepts a URL on an allowed app origin and preserves its path | `apps/entry/src/lib/app-origins.test.ts:32` |
 | functionality | returns null for %s | `apps/entry/src/lib/app-origins.test.ts:36` |
@@ -61,13 +50,14 @@ App shell, navigation, theming, and localization
 | functionality | renders static fallback ReactNode when provided | `apps/operations/src/components/ui/error-boundary.test.tsx:42` |
 | functionality | renders fallback render function with error and reset | `apps/operations/src/components/ui/error-boundary.test.tsx:56` |
 | functionality | resets error state when reset is called | `apps/operations/src/components/ui/error-boundary.test.tsx:80` |
-| functionality | renders the page heading | `apps/studio/src/app/[locale]/home/page.test.tsx:47` |
-| functionality | offers intake as a link to the project route | `apps/studio/src/app/[locale]/home/page.test.tsx:55` |
-| a11y | has no accessibility violations | `apps/studio/src/app/[locale]/home/page.test.tsx:65` |
+| functionality | renders the page heading | `apps/studio/src/app/[locale]/home/page.test.tsx:55` |
+| functionality | offers intake as a link to the project route | `apps/studio/src/app/[locale]/home/page.test.tsx:63` |
+| a11y | has no accessibility violations | `apps/studio/src/app/[locale]/home/page.test.tsx:74` |
 | functionality | renders the heading and the login section | `apps/studio/src/app/[locale]/page.test.tsx:29` |
 | functionality | renders the backdrop as a decorative image, not an announced one | `apps/studio/src/app/[locale]/page.test.tsx:36` |
 | functionality | applies the 0.75 to the image itself rather than as a scrim over it | `apps/studio/src/app/[locale]/page.test.tsx:49` |
 | a11y | has no accessibility violations | `apps/studio/src/app/[locale]/page.test.tsx:59` |
+| a11y | renders the resource directory in $locale | `apps/studio/src/app/[locale]/resources/page.test.tsx:14` |
 | a11y | links to the active $path page in $locale | `apps/studio/src/components/layout/studio-nav.test.tsx:15` |
 | functionality | renders children when no error occurs | `apps/studio/src/components/ui/error-boundary.test.tsx:15` |
 | functionality | renders default fallback when a child throws | `apps/studio/src/components/ui/error-boundary.test.tsx:25` |
@@ -78,18 +68,18 @@ App shell, navigation, theming, and localization
 | functionality | omits the app name when the surface has none | `packages/fascia/src/components/blocks/app-shell.test.tsx:56` |
 | functionality | sends the org lockup to the entry point and the app name to this surface | `packages/fascia/src/components/blocks/app-shell.test.tsx:65` |
 | functionality | falls the org lockup back to homeHref when no entry origin is supplied | `packages/fascia/src/components/blocks/app-shell.test.tsx:76` |
-| functionality | carries the demo disclaimer as a permanent note, not an alert | `packages/fascia/src/components/blocks/app-shell.test.tsx:84` |
-| functionality | keeps the disclaimer inside the banner landmark | `packages/fascia/src/components/blocks/app-shell.test.tsx:94` |
-| functionality | puts the skip link ahead of the banner and points it at main | `packages/fascia/src/components/blocks/app-shell.test.tsx:100` |
-| functionality | renders children inside the main landmark | `packages/fascia/src/components/blocks/app-shell.test.tsx:115` |
-| functionality | orders the header controls: leading, theme, language, user | `packages/fascia/src/components/blocks/app-shell.test.tsx:121` |
-| functionality | omits the user chip when signed out | `packages/fascia/src/components/blocks/app-shell.test.tsx:148` |
-| functionality | renders no sidebar when the slot is omitted | `packages/fascia/src/components/blocks/app-shell.test.tsx:155` |
-| functionality | renders the sidebar and its mobile trigger when the slot is filled | `packages/fascia/src/components/blocks/app-shell.test.tsx:162` |
-| functionality | points the footer links at the About site and the repo issues | `packages/fascia/src/components/blocks/app-shell.test.tsx:170` |
-| functionality | links the About site same-origin when no base href is supplied | `packages/fascia/src/components/blocks/app-shell.test.tsx:189` |
-| functionality | renders the copyright the app formatted | `packages/fascia/src/components/blocks/app-shell.test.tsx:198` |
-| a11y | has no accessibility violations when signed in with a sidebar | `packages/fascia/src/components/blocks/app-shell.test.tsx:205` |
+| functionality | keeps the header free of permanent notices | `packages/fascia/src/components/blocks/app-shell.test.tsx:82` |
+| functionality | puts the skip link ahead of the banner and points it at main | `packages/fascia/src/components/blocks/app-shell.test.tsx:87` |
+| functionality | renders children inside the main landmark | `packages/fascia/src/components/blocks/app-shell.test.tsx:102` |
+| functionality | orders the header controls: leading, theme, language, user | `packages/fascia/src/components/blocks/app-shell.test.tsx:108` |
+| functionality | omits the user chip when signed out | `packages/fascia/src/components/blocks/app-shell.test.tsx:135` |
+| functionality | renders no sidebar when the slot is omitted | `packages/fascia/src/components/blocks/app-shell.test.tsx:142` |
+| functionality | renders the sidebar and its mobile trigger when the slot is filled | `packages/fascia/src/components/blocks/app-shell.test.tsx:149` |
+| functionality | opens the localized About menu and dismisses it with Escape | `packages/fascia/src/components/blocks/app-shell.test.tsx:157` |
+| functionality | points the footer links at the About site and the repo issues | `packages/fascia/src/components/blocks/app-shell.test.tsx:177` |
+| functionality | links the About site same-origin when no base href is supplied | `packages/fascia/src/components/blocks/app-shell.test.tsx:199` |
+| functionality | renders the copyright the app formatted | `packages/fascia/src/components/blocks/app-shell.test.tsx:208` |
+| a11y | has no accessibility violations when signed in with a sidebar | `packages/fascia/src/components/blocks/app-shell.test.tsx:215` |
 | functionality | names the persistent rail as a navigation landmark | `packages/fascia/src/components/blocks/app-sidebar.test.tsx:43` |
 | functionality | keeps the overlay closed until the trigger is used | `packages/fascia/src/components/blocks/app-sidebar.test.tsx:50` |
 | functionality | opens a dialog carrying the same links | `packages/fascia/src/components/blocks/app-sidebar.test.tsx:57` |
@@ -159,18 +149,19 @@ App shell, navigation, theming, and localization
 | a11y | uses cyan as the dark chart lead | `packages/fascia/src/theme/contrast.test.ts:264` |
 | a11y | never assigns cyan to a text-bearing token | `packages/fascia/src/theme/contrast.test.ts:269` |
 
-## Playwright — 8
+## Playwright — 9
 
 | Category | Test | Location |
 | --- | --- | --- |
-| functionality | serves the landing page and negotiates a locale | `apps/entry/e2e/entry.spec.ts:18` |
-| functionality | serves the Spanish locale | `apps/entry/e2e/entry.spec.ts:26` |
-| functionality | does not gate the landing page behind a login | `apps/entry/e2e/entry.spec.ts:39` |
-| a11y | has no detectable accessibility violations | `apps/entry/e2e/entry.spec.ts:46` |
+| functionality | serves the landing page and negotiates a locale | `apps/entry/e2e/entry.spec.ts:13` |
+| functionality | serves the Spanish locale | `apps/entry/e2e/entry.spec.ts:21` |
+| functionality | does not gate the landing page behind a login | `apps/entry/e2e/entry.spec.ts:34` |
+| a11y | has no detectable accessibility violations | `apps/entry/e2e/entry.spec.ts:43` |
 | functionality | ${route} is served directly | `apps/entry/e2e/metadata-routes.spec.ts:31` |
 | functionality | ${route} is served directly | `apps/operations/e2e/metadata-routes.spec.ts:31` |
-| functionality | renders the form in Spanish on the Spanish route | `apps/studio/e2e/intake.spec.ts:244` |
+| functionality | renders the form in Spanish on the Spanish route | `apps/studio/e2e/intake.spec.ts:245` |
 | functionality | ${route} is served directly | `apps/studio/e2e/metadata-routes.spec.ts:31` |
+| functionality | prints the full destination of each resource without the Studio controls | `apps/studio/e2e/resources.spec.ts:3` |
 
 ---
 

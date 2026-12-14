@@ -92,10 +92,13 @@ const ProjectPage = async ({ params, searchParams }: ProjectPageProps) => {
   const skills = await getTranslations('intake.skills');
   const intent = project.intent;
   const mediumName = typeof intent?.medium === 'string' ? medium(intent.medium) : '';
-  const time =
-    typeof intent?.time_budget_minutes === 'number'
-      ? tp('plan.minutes', { minutes: intent.time_budget_minutes })
-      : '';
+  const fidelity = await getTranslations('intake.fidelity');
+  const detail =
+    typeof intent?.sketch_fidelity === 'string' && fidelity.has(intent.sketch_fidelity)
+      ? fidelity(intent.sketch_fidelity)
+      : typeof intent?.time_budget_minutes === 'number'
+        ? tp('plan.minutes', { minutes: intent.time_budget_minutes })
+        : '';
   const level = typeof intent?.skill_level === 'string' ? skills(intent.skill_level) : '';
 
   return (
@@ -138,7 +141,7 @@ const ProjectPage = async ({ params, searchParams }: ProjectPageProps) => {
             <figcaption className="text-xs text-muted-foreground">
               {tp('referenceLabel')}
             </figcaption>
-            <p className="font-medium">{[mediumName, time, level].filter(Boolean).join(' · ')}</p>
+            <p className="font-medium">{[mediumName, detail, level].filter(Boolean).join(' · ')}</p>
             {typeof intent?.goal === 'string' ? (
               <p className="max-h-36 overflow-auto break-words text-sm print:max-h-none print:overflow-visible">
                 {intent.goal}

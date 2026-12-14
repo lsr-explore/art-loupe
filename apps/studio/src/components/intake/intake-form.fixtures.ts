@@ -35,7 +35,7 @@ export const oversizedPhotograph = (): File => {
 /** The values a well-formed intake carries, as the artist would type them. */
 export const VALID_ENTRY = {
   medium: 'graphite',
-  timeBudgetMinutes: '180',
+  fidelity: 'detailed',
   supportWidth: '9',
   supportHeight: '12',
   supportUnits: 'in',

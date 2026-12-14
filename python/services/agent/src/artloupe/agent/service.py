@@ -46,9 +46,11 @@ from artloupe.agent.jobs import cancel_pending_runs, dispatch_run, run_job
 from artloupe.agent.learning.routes import router as learning_router
 from artloupe.agent.ops_db import close_ops_pool
 from artloupe.agent.ops_routes import router as ops_router
+from artloupe.agent.practice_metrics import router as practice_router
 from artloupe.agent.resources import RunResources, StudySelection
 from artloupe.agent.state import RunState
 from artloupe.agent.stream import closes_at, follow, fully_consumed, parse_cursor
+from artloupe.agent.trace_export import drain_traces
 from artloupe.auth.dependencies import CurrentUser, HttpClient, auth_lifespan
 from artloupe.auth.tokens import VerifiedToken
 from artloupe.config import SecretUnavailable
@@ -83,6 +85,7 @@ async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
             yield
         finally:
             await cancel_pending_runs()
+            await drain_traces()
             await close_director_client()
             await close_cache_pool()
             await close_ops_pool()
@@ -94,6 +97,7 @@ app.include_router(artifact_router)
 app.include_router(inspiration_router)
 app.include_router(ops_router)
 app.include_router(learning_router)
+app.include_router(practice_router)
 
 # Compiled once at import rather than per request. The graph is stateless and immutable;
 # rebuilding it per call would re-validate the topology on every request for no benefit.

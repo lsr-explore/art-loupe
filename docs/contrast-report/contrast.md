@@ -102,11 +102,11 @@ regression, so they should never sit above a pairing that is one anchor nudge fr
 
 | | |
 | --- | --- |
-| Generated | 2026-10-07 |
+| Generated | 2026-12-14 |
 | Repo version | `0.1.0` |
-| HEAD | `3f0a055860aa3b6dd017447a03025d6c9652d811` |
-| Working tree | **dirty** — inputs differ from HEAD |
-| Inputs fingerprint | `cc007930a3c49bf5` |
+| HEAD | `9895b1309ac7eeabd32457f96fa21848ec6d6f94` |
+| Working tree | clean |
+| Inputs fingerprint | `f4c4e8ecc6f317a2` |
 
 The fingerprint is a SHA-256 over the exact bytes of every file that can change a
 number below. It is what makes staleness detectable: `pnpm contrast:check` recomputes
@@ -117,7 +117,7 @@ it moves on commits that touch none of these files, so it is not the staleness s
 | Input | sha256 |
 | --- | --- |
 | `apps/entry/src/app/globals.css` | `e1438426bdbda295` |
-| `apps/studio/src/app/globals.css` | `ebf273eade213344` |
+| `apps/studio/src/app/globals.css` | `b7cb287690460956` |
 | `apps/operations/src/app/globals.css` | `7ea9f5604e156b3b` |
 | `packages/fascia/src/theme/contrast.ts` | `a3081af6ddaca7e7` |
 | `scripts/reports/contrast-report.mjs` | `fe20bfaf9db85850` |
