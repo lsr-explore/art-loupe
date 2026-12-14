@@ -4,7 +4,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 
 import { Calendar } from './calendar';
-import { calendarSample } from './calendar-sample';
+import { calendarMonths, calendarSample } from './calendar-sample';
 import { serializeSheet } from './export';
 import { locateDrawings } from './grid';
 import { formats, monthTitle, type Format, type Worksheet } from './model';
@@ -12,6 +12,16 @@ import { sample } from './samples';
 import { Sheet } from './sheet';
 
 import styles from './worksheet.module.css';
+
+const currentMonthIndex = () => {
+  const today = new Date();
+  const year = today.getFullYear();
+  const month = today.getMonth() + 1;
+  const index = calendarMonths.findIndex(
+    (date) => date.year > year || (date.year === year && date.month >= month),
+  );
+  return index < 0 ? calendarMonths.length - 1 : index;
+};
 
 // SVG text does not wrap automatically. Measure once when the result arrives.
 const wrapPrompt = (prompt: string) => {
@@ -63,24 +73,37 @@ const GenerationStatus = ({ subject }: { subject: string }) => {
   );
 };
 
-export const WorksheetMaker = () => {
+export const WorksheetMaker = ({ demo = false }: { demo?: boolean }) => {
   const aiNotice = useTranslations('common')('aiNotice');
   const translate = useTranslations('worksheets');
   const locale = useLocale();
   const [format, setFormat] = useState<Format>('sketches');
-  const [month, setMonth] = useState(() => new Date().getMonth() + 1);
-  const [year] = useState(() => new Date().getFullYear());
-  const date = { month, year };
+  const [monthIndex, setMonthIndex] = useState(currentMonthIndex);
+  const date = calendarMonths[monthIndex];
   const calendar = format === 'calendar';
   const resultKey = calendar ? monthTitle(date, locale) : format;
+  const printTitle = translate('printTitle', {
+    subject: calendar ? monthTitle(date, locale, 'short') : translate(format),
+  });
+
+  // Browsers suggest the document title as the filename for Save as PDF.
+  useEffect(() => {
+    const previous = document.title;
+    document.title = printTitle;
+    return () => {
+      if (document.title === printTitle) document.title = previous;
+    };
+  }, [printTitle]);
+
   const [topic, setTopic] = useState('');
   const linework = format === 'linework';
   const subject = linework ? '' : topic.trim();
+  const [showExamples, setShowExamples] = useState(true);
   const [color, setColor] = useState(false);
   const [boxes, setBoxes] = useState(true);
   const [results, setResults] = useState<Record<string, Worksheet>>({});
   const [busy, setBusy] = useState(false);
-  const canGenerate = !busy && (calendar || linework || !!subject);
+  const canGenerate = !demo && !busy && (calendar || linework || !!subject);
   const [error, setError] = useState('');
   const paper = useRef<HTMLDivElement>(null);
   const ideas = [
@@ -169,7 +192,10 @@ export const WorksheetMaker = () => {
     const url = URL.createObjectURL(new Blob([content], { type: 'image/svg+xml' }));
     link.href = url;
     link.download =
-      'art-loupe-' + format + (calendar ? '-' + date.year + '-' + month : '') + '.svg';
+      'art-loupe-' +
+      format +
+      (calendar ? '-' + date.year + '-' + date.month + (showExamples ? '' : '-prompts') : '') +
+      '.svg';
     link.click();
     window.setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
@@ -198,47 +224,57 @@ export const WorksheetMaker = () => {
             <label>
               {translate('month')}
               <select
-                value={month}
+                value={monthIndex}
                 onChange={(change) => {
-                  setMonth(Number(change.target.value));
+                  setMonthIndex(Number(change.target.value));
                   setError('');
                 }}
               >
-                {Array.from({ length: 12 }, (_, index) => (
-                  <option key={index} value={index + 1}>
-                    {monthTitle({ ...date, month: index + 1 }, locale)}
+                {calendarMonths.map((option, index) => (
+                  <option key={index} value={index}>
+                    {monthTitle(option, locale)}
                   </option>
                 ))}
               </select>
             </label>
           )}
-          {linework ? (
-            <small>{translate('randomLinework')}</small>
-          ) : (
+          {calendar && (
+            <label>
+              <input
+                type="checkbox"
+                checked={showExamples}
+                onChange={(event) => setShowExamples(event.target.checked)}
+              />
+              {translate('showExamples')}
+            </label>
+          )}
+          {!demo && (
             <>
-              {' '}
-              <label>
-                {translate(calendar ? 'theme' : 'topic')}
-                <textarea
-                  maxLength={240}
-                  rows={3}
-                  required={!calendar}
-                  value={topic}
-                  placeholder={calendar ? translate('mixed') : ideas[formats.indexOf(format)]}
-                  onChange={(change) => setTopic(change.target.value)}
-                />
-              </label>
-              <button type="button" onClick={randomize}>
-                <Shuffle size={16} />
-                {translate('random')}
-              </button>
+              {linework ? (
+                <small>{translate('randomLinework')}</small>
+              ) : (
+                <>
+                  {' '}
+                  <label>
+                    {translate(calendar ? 'theme' : 'topic')}
+                    <textarea
+                      maxLength={240}
+                      rows={3}
+                      required={!calendar}
+                      value={topic}
+                      placeholder={calendar ? translate('mixed') : ideas[formats.indexOf(format)]}
+                      onChange={(change) => setTopic(change.target.value)}
+                    />
+                  </label>
+                  <button type="button" onClick={randomize}>
+                    <Shuffle size={16} />
+                    {translate('random')}
+                  </button>
+                </>
+              )}
+              <small>{translate('generationTime')}</small>
             </>
           )}
-          <small>
-            <strong>{translate('imageStyle')}</strong>
-            <br />
-            {translate('imageCost', { count: calendar ? 2 : 1 })}
-          </small>
           {linework && (
             <label>
               <input
@@ -259,15 +295,17 @@ export const WorksheetMaker = () => {
               {translate('color')}
             </label>
           )}
-          <button type="submit" disabled={!canGenerate}>
-            {translate(busy ? 'busy' : 'submit')}
-          </button>
+          {!demo && (
+            <button type="submit" disabled={!canGenerate}>
+              {translate(busy ? 'busy' : 'submit')}
+            </button>
+          )}
         </fieldset>
         {busy && (
           <GenerationStatus subject={calendar ? monthTitle(date, locale) : translate(format)} />
         )}
-        {!linework && <p>{translate(calendar ? 'calendarPrivacy' : 'privacy')}</p>}
-        <p>{aiNotice}</p>
+        {!demo && !linework && <p>{translate(calendar ? 'calendarPrivacy' : 'privacy')}</p>}
+        {!demo && <p>{aiNotice}</p>}
         {error && <p role="alert">{error}</p>}
       </form>
       <section>
@@ -286,6 +324,7 @@ export const WorksheetMaker = () => {
           {calendar ? (
             <Calendar
               date={date}
+              showExamples={showExamples}
               sheet={result ?? calendarSample(date, locale === 'es')}
               example={!result}
             />

@@ -9,7 +9,7 @@ import { unauthenticated } from '@/lib/api/responses';
 const intlMiddleware = createMiddleware(routing);
 
 /** Path segments (after the locale) reachable without a session. '' is the landing. */
-const PUBLIC_PATHS = new Set(['']);
+const PUBLIC_PATHS = new Set(['', 'demo']);
 
 /**
  * Roles allowed into this app. The studio is artist-facing;
@@ -82,7 +82,7 @@ export const proxy = async (request: NextRequest) => {
     return NextResponse.redirect(new URL(`/${locale}`, request.url));
   }
 
-  if (isPublic && authorized) {
+  if (subPath === '' && authorized) {
     return NextResponse.redirect(new URL(`/${locale}/home`, request.url));
   }
 

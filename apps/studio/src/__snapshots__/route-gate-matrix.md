@@ -6,6 +6,7 @@ A new row means a new route joined the app: check its columns before accepting t
 | Route | anonymous | artist | operator | superuser |
 | --- | --- | --- | --- | --- |
 | `/en` | render | redirect → /en/home | render | redirect → /en/home |
+| `/en/demo` | render | render | render | render |
 | `/en/drawing-dice` | redirect → /en (login) | render | redirect → /en (login) | render |
 | `/en/get-inspired` | redirect → /en (login) | render | redirect → /en (login) | render |
 | `/en/home` | redirect → /en (login) | render | redirect → /en (login) | render |

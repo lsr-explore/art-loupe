@@ -1,0 +1,222 @@
+[
+  {
+    "id": "canal",
+    "source": "pexels-dalia-nava-167975-7954434.jpg",
+    "credit": "dalia nava · Pexels",
+    "tool": "perspective",
+    "levels": 5,
+    "shadows": 45,
+    "en": {
+      "title": "Murano canal",
+      "prompt": "Follow the rooflines toward the horizon. Switch to the value map and block in the sky, buildings and water.",
+      "plan": {
+        "medium": "Watercolor",
+        "goal": "Lead the eye from the foreground boats to the bridge with warm buildings and a cool, open stretch of water.",
+        "assessment": "The two banks narrow toward the bridge at different angles. Check each against the photograph. The rooflines change direction, so one vanishing point won’t fit every building.",
+        "materials": [
+          "Cold-pressed watercolor paper, 300 gsm, taped to a board",
+          "HB pencil, large wash brush and small round brush",
+          "Ultramarine, turquoise, yellow ochre and burnt sienna"
+        ],
+        "stages": [
+          {
+            "minutes": 10,
+            "title": "Map the light",
+            "action": "Set Value map to three bands. Make two thumbnail sketches, trying a higher and a lower bridge.",
+            "done": "You can pick the sketch with the clearest path across the water."
+          },
+          {
+            "minutes": 15,
+            "title": "Place the bridge",
+            "action": "Lower Perspective opacity and mark the arch, the ends of both banks and three boats. Compare each bank’s slope with your pencil.",
+            "done": "The canal narrows toward the arch and the nearest boats feel larger."
+          },
+          {
+            "minutes": 20,
+            "title": "Lay the first washes",
+            "action": "Reserve white paper for boats and sunlit walls. Wash the sky with dilute blue, then float turquoise into the foreground water. Let the surface dry.",
+            "done": "The paper has lost its sheen and the whites are clean."
+          },
+          {
+            "minutes": 25,
+            "title": "Connect the buildings",
+            "action": "Mix ochre and sienna for the walls. Add ultramarine to darken the arch and the undersides of the boats. Break warm reflections into horizontal strokes.",
+            "done": "The arch reads at arm’s length and the reflections stay softer than the walls."
+          },
+          {
+            "minutes": 20,
+            "title": "Choose the sharp edges",
+            "action": "Use Outline to choose a few posts and boat rims. Add the darkest accents under the nearer boats, then check the painting in grayscale.",
+            "done": "The eye travels to the bridge without needing every window or post."
+          }
+        ],
+        "checks": [
+          "Do the boats get smaller toward the bridge?",
+          "Does the water still read as one shape through the reflections?",
+          "Which hard edge could you soften to bring the arch forward?"
+        ]
+      }
+    },
+    "es": {
+      "title": "Canal de Murano",
+      "prompt": "Sigue las líneas de los tejados hacia el horizonte. Cambia al mapa de valores y traza las masas del cielo, los edificios y el agua.",
+      "plan": {
+        "medium": "Acuarela",
+        "goal": "Guía la mirada desde las barcas del primer plano hasta el puente con edificios cálidos y una franja abierta de agua fría.",
+        "assessment": "Las dos orillas convergen hacia el puente con ángulos distintos. Comprueba cada una en la foto. Los tejados cambian de dirección y un solo punto de fuga no sirve para todos.",
+        "materials": [
+          "Papel de acuarela de grano fino de 300 g/m² fijado a una tabla",
+          "Lápiz HB, pincel grande para aguadas y pincel redondo fino",
+          "Azul ultramar, turquesa, ocre amarillo y siena tostada"
+        ],
+        "stages": [
+          {
+            "minutes": 10,
+            "title": "Distribuye la luz",
+            "action": "Usa tres bandas en el mapa de valores. Haz dos bocetos pequeños y cambia la altura del puente.",
+            "done": "Puedes elegir el boceto que mejor guía la mirada por el agua."
+          },
+          {
+            "minutes": 15,
+            "title": "Sitúa el puente",
+            "action": "Baja la opacidad de la perspectiva y marca el arco, los extremos de las orillas y tres barcas. Mide las inclinaciones con el lápiz.",
+            "done": "El canal se estrecha hacia el arco y las barcas cercanas son más grandes."
+          },
+          {
+            "minutes": 20,
+            "title": "Aplica las primeras aguadas",
+            "action": "Reserva el blanco del papel para las barcas y fachadas iluminadas. Pinta el cielo con azul diluido y deja fluir turquesa sobre el agua. Deja secar.",
+            "done": "El papel ha perdido el brillo y los blancos están limpios."
+          },
+          {
+            "minutes": 25,
+            "title": "Une los edificios",
+            "action": "Mezcla ocre y siena para las paredes. Añade ultramar bajo el arco y las barcas. Divide los reflejos cálidos en pinceladas horizontales.",
+            "done": "Se distingue el arco a un brazo de distancia y los reflejos son más suaves que las paredes."
+          },
+          {
+            "minutes": 20,
+            "title": "Elige los bordes nítidos",
+            "action": "Usa el contorno para elegir algunos postes y bordes de barcas. Acentúa las sombras cercanas y comprueba los valores en gris.",
+            "done": "La mirada llega al puente sin dibujar cada ventana o poste."
+          }
+        ],
+        "checks": [
+          "¿Disminuye el tamaño de las barcas hacia el puente?",
+          "¿Se lee el agua como una sola masa entre los reflejos?",
+          "¿Qué borde podrías suavizar para destacar el arco?"
+        ]
+      }
+    }
+  },
+  {
+    "id": "portrait",
+    "source": "pexels-tim-diercks-719708976-31589335.jpg",
+    "credit": "Tim Diercks · Pexels",
+    "tool": "head_construction",
+    "levels": 4,
+    "shadows": 45,
+    "en": {
+      "title": "Studio portrait",
+      "prompt": "Check the tilt of the head and the eye line. Use grayscale to compare the shadows on either side of the face.",
+      "plan": {
+        "medium": "Graphite",
+        "goal": "Capture the turn of the head and the light across the face while keeping the striped sweater secondary.",
+        "assessment": "The cheek on the viewer’s right catches more light. Hair and collar blend into the background in places. Use the head guides to check alignment, then compare the visible widths of the cheeks directly.",
+        "materials": [
+          "A3 drawing paper with a fine tooth and a scrap for testing values",
+          "2H, HB, 2B and 4B graphite pencils",
+          "Kneaded eraser and a clean sheet to rest your hand on"
+        ],
+        "stages": [
+          {
+            "minutes": 20,
+            "title": "Find the silhouette",
+            "action": "Use Grayscale and squint. With 2H, place the top of the hair, chin, shoulder slopes and the open triangle of background beside the neck.",
+            "done": "The head fits above the shoulders with the same space above the hair as in the photo."
+          },
+          {
+            "minutes": 30,
+            "title": "Check the turn",
+            "action": "Reduce Head construction opacity. Draw the center line through the brow, nose and chin. Compare the eye line and ear height with the photo.",
+            "done": "The unequal cheek widths and eye spacing suggest the turn before you shade."
+          },
+          {
+            "minutes": 40,
+            "title": "Separate light from shadow",
+            "action": "Set Value map to four bands. Use HB for a single shadow family across the eye socket, cheek and neck. Keep the lit cheek clean.",
+            "done": "The face reads as a solid form from across the room."
+          },
+          {
+            "minutes": 55,
+            "title": "Model the features",
+            "action": "Build half-tones with HB and 2B following the cheek and brow planes. Deepen the upper lids, nostrils and lip seam selectively. Lift the ridge of the nose with the eraser.",
+            "done": "The features sit in the face and the lightest accents stay on the lit side."
+          },
+          {
+            "minutes": 35,
+            "title": "Balance the darks",
+            "action": "Join hair, background and collar selectively with 4B. Curve a few stripes around the sleeve and mute them with a light graphite pass.",
+            "done": "The eyes hold attention when you step back and the sleeve still looks round."
+          }
+        ],
+        "checks": [
+          "Does the center line follow the head’s turn?",
+          "Can you find a soft edge and a sharp edge around each eye?",
+          "Do the stripes support the gesture without overpowering the face?"
+        ]
+      }
+    },
+    "es": {
+      "title": "Retrato de estudio",
+      "prompt": "Observa la inclinación de la cabeza y la línea de los ojos. Usa la escala de grises para comparar las sombras a ambos lados del rostro.",
+      "plan": {
+        "medium": "Grafito",
+        "goal": "Capta el giro de la cabeza y la luz sobre el rostro dejando el jersey de rayas en segundo plano.",
+        "assessment": "La mejilla a la derecha del espectador recibe más luz. El pelo y el cuello de la prenda se funden con el fondo en algunas zonas. Comprueba los ejes con las guías y compara el ancho visible de las mejillas en la foto.",
+        "materials": [
+          "Papel de dibujo A3 de grano fino y un recorte para probar valores",
+          "Lápices de grafito 2H, HB, 2B y 4B",
+          "Goma moldeable y una hoja limpia para apoyar la mano"
+        ],
+        "stages": [
+          {
+            "minutes": 20,
+            "title": "Busca la silueta",
+            "action": "Entrecierra los ojos en la vista en gris. Con 2H sitúa el pelo, la barbilla, la inclinación de los hombros y el triángulo de fondo junto al cuello.",
+            "done": "El espacio sobre el pelo coincide con la foto y la cabeza encaja sobre los hombros."
+          },
+          {
+            "minutes": 30,
+            "title": "Comprueba el giro",
+            "action": "Baja la opacidad de la construcción de la cabeza. Traza el eje por el entrecejo, la nariz y la barbilla. Compara la línea de los ojos y la altura de la oreja con la foto.",
+            "done": "La diferencia entre las mejillas y la posición de los ojos sugieren el giro antes de sombrear."
+          },
+          {
+            "minutes": 40,
+            "title": "Separa luz y sombra",
+            "action": "Usa cuatro bandas en el mapa de valores. Une con HB las sombras de la órbita, la mejilla y el cuello. Mantén limpia la mejilla iluminada.",
+            "done": "El rostro tiene volumen visto desde el otro lado de la habitación."
+          },
+          {
+            "minutes": 55,
+            "title": "Modela los rasgos",
+            "action": "Aplica medios tonos con HB y 2B siguiendo los planos del pómulo y la frente. Oscurece zonas de los párpados, las fosas nasales y la unión de los labios. Saca luz en la nariz con la goma.",
+            "done": "Los rasgos se integran en el rostro y los brillos se concentran en el lado iluminado."
+          },
+          {
+            "minutes": 35,
+            "title": "Equilibra los oscuros",
+            "action": "Une zonas del pelo, el fondo y el cuello con 4B. Curva algunas rayas en la manga y atenúalas con grafito.",
+            "done": "Los ojos atraen la mirada desde lejos y la manga conserva su volumen."
+          }
+        ],
+        "checks": [
+          "¿Sigue el eje central el giro de la cabeza?",
+          "¿Hay un borde suave y otro nítido alrededor de cada ojo?",
+          "¿Acompañan las rayas el gesto sin quitar protagonismo al rostro?"
+        ]
+      }
+    }
+  }
+]
