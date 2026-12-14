@@ -5,12 +5,35 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 
 import { Calendar } from './calendar';
 import { calendarSample } from './calendar-sample';
+import { serializeSheet } from './export';
 import { locateDrawings } from './grid';
 import { formats, monthTitle, type Format, type Worksheet } from './model';
 import { sample } from './samples';
 import { Sheet } from './sheet';
 
 import styles from './worksheet.module.css';
+
+// SVG text does not wrap automatically. Measure once when the result arrives.
+const wrapPrompt = (prompt: string) => {
+  const context =
+    window.CanvasRenderingContext2D && document.createElement('canvas').getContext('2d');
+  if (context) context.font = '14px Arial, sans-serif';
+  const lines: string[] = [];
+  let line = '';
+  for (const char of prompt.replace(/\s+/gu, ' ')) {
+    const next = line + char;
+    if ((context?.measureText(next).width ?? next.length * 8) > 640) {
+      const space = next.lastIndexOf(' ');
+      const cut = space > 0 ? space : line.length;
+      lines.push(line.slice(0, cut));
+      line = next.slice(cut).trimStart();
+    } else {
+      line = next;
+    }
+  }
+  if (line) lines.push(line);
+  return lines;
+};
 
 const GenerationStatus = ({ subject }: { subject: string }) => {
   const translate = useTranslations('worksheets');
@@ -50,11 +73,13 @@ export const WorksheetMaker = () => {
   const calendar = format === 'calendar';
   const resultKey = calendar ? monthTitle(date, locale) : format;
   const [topic, setTopic] = useState('');
-  const [images, setImages] = useState(true);
+  const linework = format === 'linework';
+  const subject = linework ? '' : topic.trim();
   const [color, setColor] = useState(false);
   const [boxes, setBoxes] = useState(true);
   const [results, setResults] = useState<Record<string, Worksheet>>({});
   const [busy, setBusy] = useState(false);
+  const canGenerate = !busy && (calendar || linework || !!subject);
   const [error, setError] = useState('');
   const paper = useRef<HTMLDivElement>(null);
   const ideas = [
@@ -72,13 +97,17 @@ export const WorksheetMaker = () => {
     translate('ideas.cabins'),
   ];
   const result = results[resultKey];
+  const remaining = useRef<string[]>([]);
   const randomize = () => {
-    const choices = ideas.filter((item) => item !== topic);
-    setTopic(choices[Math.floor(Math.random() * choices.length)]);
+    if (!remaining.current.length) remaining.current = [...ideas];
+    const choices = remaining.current.filter((item) => item !== topic);
+    const next = choices[Math.floor(Math.random() * choices.length)] ?? remaining.current[0];
+    remaining.current = remaining.current.filter((item) => item !== next);
+    setTopic(next);
   };
   const generate = async (event: FormEvent) => {
     event.preventDefault();
-    if ((!calendar && !topic.trim()) || busy) return;
+    if (!canGenerate) return;
     setError('');
     setBusy(true);
     try {
@@ -87,8 +116,8 @@ export const WorksheetMaker = () => {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           format,
-          topic: topic.trim(),
-          images,
+          ...(linework ? {} : { topic: subject }),
+          images: true,
           locale,
           ...(calendar ? { date } : {}),
         }),
@@ -102,27 +131,41 @@ export const WorksheetMaker = () => {
                 ? 'wait'
                 : response.status === 401
                   ? 'expired'
-                  : 'failed',
+                  : linework
+                    ? 'lineworkFailed'
+                    : 'failed',
           ),
         );
         return;
       }
       const sheet = (await response.json()) as Worksheet;
       if (sheet.artwork) sheet.artwork.edges = await locateDrawings(sheet.artwork);
+      sheet.generation = {
+        prompt: subject ? wrapPrompt(translate('prompt') + ' · ' + subject) : [],
+        timestamp: new Intl.DateTimeFormat(locale, {
+          dateStyle: 'medium',
+          timeStyle: 'short',
+        }).format(new Date()),
+      };
       setResults((prev) => ({ ...prev, [resultKey]: sheet }));
     } catch {
-      setError(translate('failed'));
+      setError(translate(linework ? 'lineworkFailed' : 'failed'));
     } finally {
       setBusy(false);
     }
   };
-  const download = () => {
+  const download = async () => {
     const svg = paper.current?.querySelector('svg');
     if (!svg) return;
+    let content;
+    try {
+      content = await serializeSheet(svg);
+    } catch {
+      setError(translate('downloadFailed'));
+      return;
+    }
     const link = document.createElement('a');
-    const url = URL.createObjectURL(
-      new Blob([new XMLSerializer().serializeToString(svg)], { type: 'image/svg+xml' }),
-    );
+    const url = URL.createObjectURL(new Blob([content], { type: 'image/svg+xml' }));
     link.href = url;
     link.download =
       'art-loupe-' + format + (calendar ? '-' + date.year + '-' + month : '') + '.svg';
@@ -168,33 +211,34 @@ export const WorksheetMaker = () => {
               </select>
             </label>
           )}
-          <label>
-            {translate(calendar ? 'theme' : 'topic')}
-            <textarea
-              maxLength={240}
-              rows={3}
-              required={!calendar}
-              value={topic}
-              placeholder={calendar ? translate('mixed') : ideas[formats.indexOf(format)]}
-              onChange={(change) => setTopic(change.target.value)}
-            />
-          </label>
-          <button type="button" onClick={randomize}>
-            <Shuffle size={16} />
-            {translate('random')}
-          </button>
-          <label>
-            {translate('style')}
-            <select
-              value={images ? 'image' : 'vector'}
-              onChange={(event) => setImages(event.target.value === 'image')}
-            >
-              <option value="image">{translate('imageStyle')}</option>
-              <option value="vector">{translate('vectorStyle')}</option>
-            </select>
-          </label>
-          {images && <small>{translate('imageCost', { count: calendar ? 2 : 1 })}</small>}
-          {format === 'linework' && (
+          {linework ? (
+            <small>{translate('randomLinework')}</small>
+          ) : (
+            <>
+              {' '}
+              <label>
+                {translate(calendar ? 'theme' : 'topic')}
+                <textarea
+                  maxLength={240}
+                  rows={3}
+                  required={!calendar}
+                  value={topic}
+                  placeholder={calendar ? translate('mixed') : ideas[formats.indexOf(format)]}
+                  onChange={(change) => setTopic(change.target.value)}
+                />
+              </label>
+              <button type="button" onClick={randomize}>
+                <Shuffle size={16} />
+                {translate('random')}
+              </button>
+            </>
+          )}
+          <small>
+            <strong>{translate('imageStyle')}</strong>
+            <br />
+            {translate('imageCost', { count: calendar ? 2 : 1 })}
+          </small>
+          {linework && (
             <label>
               <input
                 type="checkbox"
@@ -214,14 +258,14 @@ export const WorksheetMaker = () => {
               {translate('color')}
             </label>
           )}
-          <button type="submit" disabled={(!calendar && !topic.trim()) || busy}>
+          <button type="submit" disabled={!canGenerate}>
             {translate(busy ? 'busy' : 'submit')}
           </button>
         </fieldset>
         {busy && (
           <GenerationStatus subject={calendar ? monthTitle(date, locale) : translate(format)} />
         )}
-        <p>{translate(calendar ? 'calendarPrivacy' : 'privacy')}</p>
+        {!linework && <p>{translate(calendar ? 'calendarPrivacy' : 'privacy')}</p>}
         {error && <p role="alert">{error}</p>}
       </form>
       <section>

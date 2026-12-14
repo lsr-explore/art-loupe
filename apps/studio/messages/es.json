@@ -60,9 +60,11 @@
   },
   "worksheets": {
     "title": "Hojas de dibujo",
-    "style": "Estilo de ilustración",
+    "randomLinework": "Obtén seis ejercicios aleatorios de trazos, tramado o sombreado.",
+    "lineworkFailed": "No se pudo crear esta hoja de práctica. Inténtalo de nuevo.",
+    "downloadFailed": "No se pudo descargar la hoja. Inténtalo de nuevo.",
     "imageStyle": "Ilustraciones con IA · GPT Image 2.5 Flare",
-    "vectorStyle": "Dibujo vectorial",
+    "prompt": "Consigna",
     "imageCost": "Usa {count, plural, one {una solicitud de imagen de pago} other {# solicitudes de imagen de pago}} por hoja, además de la planificación. Puede tardar unos minutos.",
     "format": "Tipo de hoja",
     "calendar": "Calendario de dibujo",
@@ -465,6 +467,105 @@
     "link": "Pregunta al asistente de aprendizaje",
     "tokenLimit": "Esta pregunta y su contexto superan el límite de aprendizaje. Borra la conversación o haz una pregunta más breve."
   },
+  "resources": {
+    "print": "Imprimir / Guardar como PDF",
+    "intro": "Los enlaces se abren en una pestaña nueva.",
+    "groups": {
+      "practice": "Práctica de dibujo y pintura",
+      "color": "Estudios de color y referencias",
+      "guidance": "Lecciones y comentarios",
+      "studio": "Alojamiento de portafolios y gestión del estudio",
+      "history": "Historia del arte y museos"
+    },
+    "items": {
+      "sketchKit": {
+        "title": "SketchKit",
+        "description": "Añade una cuadrícula a una foto de referencia o usa el temporizador para hacer bocetos rápidos."
+      },
+      "lineOfAction": {
+        "title": "Line of Action",
+        "description": "Elige la duración de cada pose y practica el dibujo gestual con fotos de personas, animales, manos o pies.",
+        "credit": "Genly Inc."
+      },
+      "kreska": {
+        "title": "KRESKA.art",
+        "description": "Empieza con un lienzo en blanco o una imagen de muestra y prueba pinceles en el navegador."
+      },
+      "teacherTools": {
+        "title": "Art Teacher Tools",
+        "description": "Prueba ejercicios interactivos de clase sobre iluminación, teoría del color y dibujo con cuadrícula."
+      },
+      "paintingTools": {
+        "title": "Painting Tools",
+        "description": "Reduce una foto a formas grandes y masas de color para planificar las primeras pinceladas.",
+        "credit": "Rodney Maiato"
+      },
+      "piqe": {
+        "title": "PIQE Color Lab",
+        "description": "Extrae colores de una imagen, crea una paleta y comprueba el contraste entre muestras."
+      },
+      "colorStudy": {
+        "title": "Color Study",
+        "description": "Compara una referencia con una versión simplificada y toma muestras de color para ver su valor y saturación.",
+        "credit": "BrushLabs LLC"
+      },
+      "academy": {
+        "title": "Draw Paint Academy",
+        "description": "Sigue demostraciones de pintura y estudia cómo los artistas usan los bordes, el color y la composición.",
+        "credit": "Dan Scott"
+      },
+      "critique": {
+        "title": "Crítica de arte con IA",
+        "description": "Sube tu obra y explica tus objetivos para recibir comentarios de la IA sobre la pieza.",
+        "credit": "Foundmyself"
+      },
+      "gesso": {
+        "title": "Gesso",
+        "description": "Compara planes para alojar tu portafolio web y gestionar obras, exposiciones y ventas.",
+        "credit": "Liv Cappello"
+      },
+      "archive": {
+        "title": "Artwork Archive",
+        "description": "Cataloga tus obras, registra dónde está cada pieza y publica una selección en un perfil público.",
+        "credit": "John Feustel y Justin Anthony"
+      },
+      "guides": {
+        "title": "Guías y plantillas",
+        "description": "Consulta guías y plantillas prácticas para empezar a vender tu arte.",
+        "credit": "Alex Goddard"
+      },
+      "helper": {
+        "title": "ArtHelper",
+        "description": "Visualiza tus obras en distintos espacios, crea una galería virtual y prepara publicaciones para redes sociales.",
+        "credit": "Art Storefronts"
+      },
+      "story": {
+        "title": "The Art Story",
+        "description": "Explora las relaciones entre artistas y movimientos a través de perfiles y análisis de obras clave.",
+        "credit": "Michael Zurakhinsky"
+      },
+      "smarthistory": {
+        "title": "Smarthistory",
+        "description": "Escucha a historiadores del arte comentar obras en su entorno y lee ensayos sobre su contexto cultural.",
+        "credit": "Beth Harris y Steven Zucker"
+      },
+      "timeline": {
+        "title": "Cronología Heilbrunn de la historia del arte",
+        "description": "Explora una región o época mediante ensayos, cronologías y objetos de la colección del Met.",
+        "credit": "The Metropolitan Museum of Art"
+      },
+      "moma": {
+        "title": "Colección del MoMA",
+        "description": "Busca obras modernas y contemporáneas por artista, fecha o técnica para estudiarlas en detalle.",
+        "credit": "The Museum of Modern Art"
+      },
+      "museums": {
+        "title": "10 museos que puedes visitar desde casa",
+        "description": "Recorre las salas de diez museos desde casa con visitas virtuales.",
+        "credit": "Google Arts & Culture"
+      }
+    }
+  },
   "studio": {
     "projects": "Proyectos",
     "tools": "Herramientas",
@@ -472,6 +573,7 @@
     "drawingDice": "Dados de dibujo",
     "worksheets": "Hojas de dibujo",
     "learn": "Asistente de aprendizaje",
+    "resources": "Recursos",
     "browse": "Elige una herramienta y abre un proyecto para probarla con tu referencia.",
     "tones": "Ver luces y sombras",
     "shapes": "Simplificar formas",

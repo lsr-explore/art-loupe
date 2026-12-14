@@ -1,9 +1,18 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { calendarSample } from '@/components/worksheets/calendar-sample';
-import { sample } from '@/components/worksheets/samples';
+import type { Worksheet } from '@/components/worksheets/model';
+import { sample as illustratedSample } from '@/components/worksheets/samples';
 
 import { POST } from './route';
+
+const vectorFixture = ({ title, tip, studies }: Worksheet, count = 1) => ({
+  title,
+  tip,
+  studies: studies.map(({ label }) => ({ label, layers: Array(count).fill('M10 10L90 90') })),
+});
+const sample = (format: 'steps' | 'linework' | 'sketches', es: boolean) =>
+  vectorFixture(illustratedSample(format, es), format === 'steps' ? 3 : 1);
 
 const session = vi.hoisted(() => vi.fn());
 const readFile = vi.hoisted(() => vi.fn());
@@ -118,7 +127,7 @@ describe('worksheet generation', () => {
         }),
       });
     session.mockResolvedValue({ role: 'artist', username: 'daily' });
-    const sheet = calendarSample(date, false);
+    const sheet = vectorFixture(calendarSample(date, false));
     const labels = sheet.studies.map((study) => study.label);
     const plan = { title: sheet.title, tip: sheet.tip, labels };
     const provider = vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(answer(plan));
@@ -195,7 +204,7 @@ const imageRequest = (format: string) =>
     headers: { origin: 'https://studio.test' },
     body: JSON.stringify({
       format,
-      topic: 'birds',
+      ...(format === 'linework' ? {} : { topic: 'birds' }),
       locale: 'en',
       images: true,
       ...(format === 'calendar' ? { date: { month: 12, year: new Date().getFullYear() } } : {}),
@@ -234,6 +243,12 @@ it.each([
       },
     });
     expect(provider).toHaveBeenCalledTimes(1 + pages);
+    if (format === 'linework') {
+      const plan = JSON.parse(String(provider.mock.calls[0][1]?.body)) as {
+        messages: { content: string }[];
+      };
+      expect(plan.messages[1].content).toMatch(/line control|hatching|shading/);
+    }
     for (const [index, call] of provider.mock.calls.slice(1).entries()) {
       expect(call[0]).toBe('https://api.openai.com/v1/images/generations');
       expect(JSON.parse(String(call[1]?.body))).toMatchObject({

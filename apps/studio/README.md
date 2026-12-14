@@ -6,13 +6,23 @@ studies, and session planning. Every art-historical claim carries a citation.
 
 ## Drawing worksheets
 
-The signed-in worksheet page is the only surface that can generate practice imagery.
+Artists can generate practice imagery on the signed-in worksheet page.
 It sends text to OpenAI and keeps illustrations out of project analysis and critique.
 Set `OPENAI_API_KEY_FILE` to a readable key file or set `OPENAI_API_KEY` directly.
 
-AI illustrations use one planning request and one GPT Image 2.5 Flare request
-(two image requests for calendars). Vector line art uses text models only.
+The worksheet maker uses one planning request and one GPT Image 2.5 Flare request
+(two image requests for calendars).
 These direct Studio requests are outside the Operations agent ledger.
+
+The default worksheets use saved illustrations from `public/worksheets`. Previewing,
+printing and downloading samples do not call OpenAI. To regenerate the samples from
+`apps/studio`, run the following command. It makes five paid image requests and
+overwrites the sample images. Append `sketches`, `steps`, `linework` or `calendar` to
+refresh a single format.
+
+```sh
+node --env-file=.env.local --experimental-transform-types scripts/generate-worksheet-samples.mjs
+```
 
 ## Run
 

@@ -7,11 +7,12 @@ export interface Artwork {
   images: string[];
 }
 export interface Worksheet {
+  generation?: { prompt: string[]; timestamp: string };
   artwork?: Artwork;
   curated?: boolean;
   title: string;
   tip: string;
-  studies: { label: string; layers: string[] }[];
+  studies: { label: string; cell?: number; layers: string[] }[];
 }
 
 // Month numbers match the picker and API (January = 1).

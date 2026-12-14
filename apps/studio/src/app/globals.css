@@ -151,6 +151,17 @@
 }
 
 @media print {
+  body :has([data-print-resources]),
+  [data-print-resources] {
+    display: block;
+    max-width: none;
+    padding: 0;
+  }
+
+  main:has([data-print-resources]) > nav {
+    display: none;
+  }
+
   /* Keep the plan, the reference and the saved studies in the page flow. */
   body:has([data-print-plan])
     :not(
@@ -173,7 +184,7 @@
     padding: 0;
   }
 
-  :is([data-print-plan], [data-print-part]) {
+  :is([data-print-plan], [data-print-part], [data-print-resources]) {
     --primary: #000;
     --muted-foreground: #333;
     --card: #fff;
