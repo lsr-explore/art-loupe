@@ -38,6 +38,10 @@ describe('About section', () => {
         .getAllByRole('link')
         .map((link) => link.getAttribute('href')),
     ).toEqual(['/about', '/about/accessibility', '/about/privacy', '/about/terms']);
+    if (page === PrivacyPage) {
+      expect(screen.getByText(messages.about.privacy.diceStorage)).toBeInTheDocument();
+      expect(screen.getByText(messages.about.privacy.diceAI)).toBeInTheDocument();
+    }
     if (page === TermsPage) {
       expect(screen.getByText(/18 years of age or older/)).toBeInTheDocument();
       expect(screen.getByRole('link', { name: 'privacy notice' })).toHaveAttribute(
