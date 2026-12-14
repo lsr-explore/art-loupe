@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { NextIntlClientProvider } from 'next-intl';
 import { afterEach, expect, it, vi } from 'vitest';
 
@@ -8,6 +8,7 @@ import { WorksheetMaker } from './worksheet-maker';
 
 afterEach(() => {
   cleanup();
+  vi.useRealTimers();
   vi.restoreAllMocks();
 });
 it('allows an editable random topic, keeps the last result on failure and adjusts practice space locally', async () => {
@@ -61,4 +62,32 @@ it('shows the selected month of this year and allows a blank theme', async () =>
     date: { year, month: 8 },
     topic: '',
   });
+});
+
+it.each([200, 502])('rotates warm-ups until the request resolves with %i', async (status) => {
+  vi.useFakeTimers();
+  let finish!: (response: Response) => void;
+  vi.spyOn(globalThis, 'fetch').mockImplementation(
+    () =>
+      new Promise((resolve) => {
+        finish = resolve;
+      }),
+  );
+  render(
+    <NextIntlClientProvider locale="en" messages={messages}>
+      <WorksheetMaker />
+    </NextIntlClientProvider>,
+  );
+  fireEvent.change(screen.getByRole('textbox'), { target: { value: 'flowers' } });
+  fireEvent.click(screen.getByText('Create worksheet'));
+  expect(screen.getByText(messages.worksheets.warmupLines)).toBeVisible();
+  expect(screen.getByText('Download SVG')).toBeDisabled();
+  act(() => vi.advanceTimersByTime(7000));
+  expect(screen.getByRole('timer')).toHaveTextContent('7s elapsed');
+  expect(screen.getByText(messages.worksheets.warmupCircles)).toBeVisible();
+  await act(async () => {
+    finish(Response.json(sample('sketches', false), { status }));
+  });
+  expect(screen.queryByRole('timer')).toBeNull();
+  expect(screen.getByText('Download SVG')).toBeEnabled();
 });

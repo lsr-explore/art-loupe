@@ -1,7 +1,7 @@
 'use client';
 import { Download, Printer, Shuffle } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
-import { useRef, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 
 import { Calendar } from './calendar';
 import { calendarSample } from './calendar-sample';
@@ -10,6 +10,34 @@ import { sample } from './samples';
 import { Sheet } from './sheet';
 
 import styles from './worksheet.module.css';
+
+const GenerationStatus = ({ subject }: { subject: string }) => {
+  const translate = useTranslations('worksheets');
+  const [seconds, setSeconds] = useState(0);
+  useEffect(() => {
+    const started = Date.now();
+    const timer = window.setInterval(
+      () => setSeconds(Math.floor((Date.now() - started) / 1000)),
+      1000,
+    );
+    return () => window.clearInterval(timer);
+  }, []);
+  const tips = [
+    translate('warmupLines'),
+    translate('warmupCircles'),
+    translate('warmupShadow'),
+    translate('warmupContour'),
+    translate('warmupShapes'),
+    translate('warmupHand'),
+  ];
+  return (
+    <div className={styles.progress}>
+      <strong>{translate('preparing', { subject })}</strong>
+      <span role="timer">{translate('elapsed', { seconds })}</span>
+      <p aria-live="polite">{tips[Math.floor(seconds / 7) % tips.length]}</p>
+    </div>
+  );
+};
 
 export const WorksheetMaker = () => {
   const translate = useTranslations('worksheets');
@@ -173,17 +201,20 @@ export const WorksheetMaker = () => {
             {translate(busy ? 'busy' : 'submit')}
           </button>
         </fieldset>
+        {busy && (
+          <GenerationStatus subject={calendar ? monthTitle(date, locale) : translate(format)} />
+        )}
         <p>{translate(calendar ? 'calendarPrivacy' : 'privacy')}</p>
         {error && <p role="alert">{error}</p>}
       </form>
       <section>
         <div className={styles.actions}>
           <output>{busy ? translate('busy') : result ? result.title : translate('sample')}</output>
-          <button onClick={download}>
+          <button disabled={busy} onClick={download}>
             <Download size={16} />
             {translate('download')}
           </button>
-          <button onClick={() => window.print()}>
+          <button disabled={busy} onClick={() => window.print()}>
             <Printer size={16} />
             {translate('print')}
           </button>

@@ -1,6 +1,7 @@
 export const formats = ['sketches', 'linework', 'steps', 'calendar'] as const;
 export type Format = (typeof formats)[number];
 export interface Worksheet {
+  curated?: boolean;
   title: string;
   tip: string;
   studies: { label: string; layers: string[] }[];

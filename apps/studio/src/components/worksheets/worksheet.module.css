@@ -81,6 +81,24 @@
   color: var(--destructive);
 }
 
+.progress {
+  margin-top: 1rem;
+  padding: 1rem;
+  background: var(--muted);
+  border-radius: 0.6rem;
+  font-size: 0.875rem;
+}
+
+.progress span {
+  display: block;
+  font-variant-numeric: tabular-nums;
+}
+
+.progress p {
+  min-height: 4.5em;
+  color: var(--foreground);
+}
+
 .actions {
   display: flex;
   align-items: center;

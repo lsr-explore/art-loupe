@@ -129,7 +129,7 @@ export const Calendar = ({
         {sheet.tip}
       </text>
       <text x="696" y="889" textAnchor="end" fontSize="11">
-        {translate(example ? 'sample' : 'generated')}
+        {translate(example ? 'sample' : sheet.curated ? 'curated' : 'generated')}
       </text>
     </svg>
   );

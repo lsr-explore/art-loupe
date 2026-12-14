@@ -91,13 +91,28 @@ describe('worksheet generation', () => {
       });
     session.mockResolvedValue({ role: 'artist', username: 'daily' });
     const sheet = calendarSample(date, false);
-    const provider = vi
-      .spyOn(globalThis, 'fetch')
-      .mockResolvedValueOnce(answer(sheet))
-      .mockResolvedValueOnce(answer({ ...sheet, studies: sheet.studies.slice(1) }));
+    const labels = sheet.studies.map((study) => study.label);
+    const plan = { title: sheet.title, tip: sheet.tip, labels };
+    const provider = vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(answer(plan));
+    for (let start = 0; start < labels.length; start += 8) {
+      provider.mockResolvedValueOnce(
+        answer({ paths: sheet.studies.slice(start, start + 8).map((study) => study.layers[0]) }),
+      );
+    }
+    provider.mockResolvedValueOnce(answer({ ...plan, labels: labels.slice(1) }));
     expect((await POST(calendarRequest(13))).status).toBe(400);
     expect((await POST(request('calendar'))).status).toBe(400);
-    expect((await POST(calendarRequest(2))).status).toBe(200);
+    const result = await POST(calendarRequest(2));
+    expect(result.status).toBe(200);
+    expect(await result.json()).toEqual(sheet);
+    expect(provider).toHaveBeenCalledTimes(5);
+    for (const [index, call] of provider.mock.calls.slice(1).entries()) {
+      const body = JSON.parse(String(call[1]?.body)) as { messages: { content: string }[] };
+      expect(JSON.parse(body.messages[1].content)).toEqual({
+        theme: '',
+        labels: labels.slice(index * 8, index * 8 + 8),
+      });
+    }
     expect(provider.mock.calls[0][1]?.body).toContain('February ' + date.year);
     session.mockResolvedValue({ role: 'artist', username: 'incomplete' });
     expect((await POST(calendarRequest(2))).status).toBe(502);
@@ -110,3 +125,36 @@ describe('worksheet generation', () => {
     expect((await POST(request('steps'))).status).toBe(502);
   });
 });
+
+it.each([
+  ['birds', 'en', 'Robin'],
+  ['aves', 'es', 'Petirrojo'],
+])(
+  'pairs all 31 %s with distinct local drawings even when the plan repeats',
+  async (topic, locale, first) => {
+    session.mockResolvedValue({ role: 'artist', username: topic });
+    const provider = vi
+      .spyOn(globalThis, 'fetch')
+      .mockResolvedValueOnce(
+        answer({ title: 'Birds', tip: 'Try contour lines.', labels: Array(31).fill(first) }),
+      );
+    const result = await POST(
+      new Request('https://studio.test/api/worksheets', {
+        method: 'POST',
+        headers: { origin: 'https://studio.test' },
+        body: JSON.stringify({
+          format: 'calendar',
+          topic,
+          locale,
+          date: { month: 12, year: new Date().getFullYear() },
+        }),
+      }),
+    );
+    expect(result.status).toBe(200);
+    const { studies } = (await result.json()) as { studies: { label: string; layers: string[] }[] };
+    expect(studies[0].label).toBe(first);
+    expect(new Set(studies.map((item) => item.label)).size).toBe(31);
+    expect(new Set(studies.map((item) => item.layers[0])).size).toBe(31);
+    expect(provider).toHaveBeenCalledTimes(1);
+  },
+);
