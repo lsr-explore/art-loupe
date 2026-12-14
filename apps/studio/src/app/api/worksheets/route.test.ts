@@ -55,6 +55,7 @@ describe('worksheet generation', () => {
     const response = await POST(request('dice', 'el mar'));
     expect(await response.json()).toEqual(dice);
     expect(provider.mock.calls[0][1]?.body).toContain('Spanish');
+    expect(provider.mock.calls[0][1]?.body).toContain('sexually explicit or suggestive');
     expect(provider.mock.calls[0][1]?.body).toContain('el mar');
     session.mockResolvedValue({ role: 'artist', username: 'incomplete-dice' });
     expect((await POST(request('dice'))).status).toBe(502);
@@ -205,7 +206,7 @@ const imageRequest = (format: string) =>
     headers: { origin: 'https://studio.test' },
     body: JSON.stringify({
       format,
-      ...(format === 'linework' ? {} : { topic: 'birds' }),
+      ...(format === 'linework' ? {} : { topic: 'birds in flight' }),
       locale: 'en',
       images: true,
       ...(format === 'calendar' ? { date: { month: 12, year: new Date().getFullYear() } } : {}),
@@ -244,6 +245,10 @@ it.each([
       },
     });
     expect(provider).toHaveBeenCalledTimes(1 + pages);
+    for (const [, request] of provider.mock.calls) {
+      expect(request?.body).toContain('sexually explicit or suggestive');
+      expect(request?.body).toContain('substitute a neutral subject');
+    }
     if (format === 'linework') {
       const plan = JSON.parse(String(provider.mock.calls[0][1]?.body)) as {
         messages: { content: string }[];

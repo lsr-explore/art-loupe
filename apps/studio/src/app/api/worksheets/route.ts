@@ -8,6 +8,7 @@ import { daysInMonth, monthTitle, formats, type Format } from '@/components/work
 import { env } from '@/env';
 
 import { birds } from './birds';
+import { practiceGuidance } from './content-guidance';
 import { illustrateWorksheet, ProviderError } from './illustrations';
 import { finishBatch, PracticeMeter } from './metering';
 
@@ -119,7 +120,7 @@ const generate = async <Schema extends z.ZodType>(
           store: false,
           max_completion_tokens: illustrate ? 6000 : 5000,
           messages: [
-            { role: 'system', content: instructions },
+            { role: 'system', content: `${practiceGuidance}\n${instructions}` },
             { role: 'user', content: subject },
           ],
           response_format: {
@@ -230,10 +231,7 @@ Include articles for concrete subjects, prepositions for settings and lighting, 
         theme,
       );
       const studies = plan.labels.map((label) => ({ label, layers: [] }));
-      const title =
-        format === 'calendar' && topic && topic.length <= 32
-          ? topic[0].toLocaleUpperCase(locale) + topic.slice(1)
-          : plan.title.trim();
+      const title = plan.title.trim();
       return Response.json(
         { title, tip: plan.tip, studies, artwork },
         { headers: { 'Cache-Control': 'private, no-store' } },

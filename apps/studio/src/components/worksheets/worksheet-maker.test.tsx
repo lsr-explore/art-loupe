@@ -25,6 +25,7 @@ it('keeps linework prompt-free, retains results on failure and adjusts practice 
       <WorksheetMaker />
     </NextIntlClientProvider>,
   );
+  expect(screen.getByText(messages.common.aiNotice)).toBeInTheDocument();
   fireEvent.change(screen.getByRole('textbox'), { target: { value: 'Secret topic' } });
   fireEvent.change(screen.getByRole('combobox'), { target: { value: 'linework' } });
   expect(screen.queryByRole('textbox')).toBeNull();

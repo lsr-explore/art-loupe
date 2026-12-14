@@ -26,6 +26,7 @@ const labels: AppShellLabels = {
     about: 'About',
     accessibility: 'Accessibility',
     privacy: 'Privacy Policy',
+    terms: 'Terms of Use',
     reportIssue: 'Report an Issue',
     opensInNewTab: '(opens in a new tab)',
     copyright: '© 2026 Laurie Reynolds. All rights reserved.',
@@ -164,11 +165,13 @@ describe('AppShell', () => {
       'About',
       'Accessibility',
       'Privacy Policy',
+      'Terms of Use',
     ]);
     expect(items.map((item) => item.getAttribute('href'))).toEqual([
       'https://artloupestudio.com/es/about',
       'https://artloupestudio.com/es/about/accessibility',
       'https://artloupestudio.com/es/about/privacy',
+      'https://artloupestudio.com/es/about/terms',
     ]);
     fireEvent.keyDown(menu, { key: 'Escape' });
     await waitFor(() => expect(trigger).toHaveAttribute('aria-expanded', 'false'));
@@ -187,6 +190,10 @@ describe('AppShell', () => {
     expect(screen.getByRole('link', { name: 'Privacy Policy' })).toHaveAttribute(
       'href',
       'https://artloupestudio.com/about/privacy',
+    );
+    expect(screen.getByRole('link', { name: 'Terms of Use' })).toHaveAttribute(
+      'href',
+      'https://artloupestudio.com/about/terms',
     );
 
     const issue = screen.getByRole('link', { name: /Report an Issue/ });

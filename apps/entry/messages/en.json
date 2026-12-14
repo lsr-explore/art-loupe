@@ -56,6 +56,27 @@
       "cookies": "Cookies keep you signed in. Your browser also remembers your language and theme preferences.",
       "tracingTitle": "Performance monitoring",
       "tracing": "When enabled, LangSmith receives step names, timing, model names, token counts, estimated costs, retry counts and error categories for projects and learning requests. These traces exclude artwork, prompts, answers and account identifiers."
+    },
+    "terms": {
+      "title": "Terms of Use",
+      "effective": "Effective December 14, 2026",
+      "intro": "Art Loupe is an experimental portfolio project for studying art and practising drawing. These terms apply when you use the studio.",
+      "accessTitle": "Age and access",
+      "access": "You must be 18 years of age or older to use Art Loupe. By signing in, you confirm that you meet this requirement and agree to these terms. Use only the access granted to you and keep your login details private.",
+      "conductTitle": "Responsible use",
+      "conduct": "Respect other people’s rights and privacy. Do not use the studio to harass others, create unlawful or exploitative material, bypass access controls or disrupt the service.",
+      "aiTitle": "AI and artistic content",
+      "ai": "AI suggestions can be inaccurate. Generated images and prompts may include unexpected or suggestive content. Art references may also include nudity or other mature themes. Review results before relying on them or sharing them with others.",
+      "rightsTitle": "Artwork and permissions",
+      "rights": "You keep your rights to your original work. Only submit material you have permission to share and process here. You allow Art Loupe to store, process and display your submissions to provide the features you use. Respect the licences and attribution requirements for third-party works and software.",
+      "privacyTitle": "Privacy and AI providers",
+      "privacy": "External AI providers may process your images, prompts and questions. Avoid sensitive information. See the <link>privacy notice</link> for details about processing and storage.",
+      "availabilityTitle": "Availability and limitations",
+      "availability": "Features and access may change or end. Keep copies of work you want to save. Art Loupe is provided as is, without guarantees of accuracy or availability. To the extent permitted by law, the project owner is not liable for indirect losses arising from use of the studio.",
+      "changesTitle": "Changes to these terms",
+      "changes": "Updates will appear here with a new effective date. Review the terms when you return.",
+      "contactTitle": "Questions and concerns",
+      "contact": "Contact the person who gave you access for private questions. For public feedback, use Report an Issue in the footer. Leave out personal information, credentials and private artwork."
     }
   }
 }

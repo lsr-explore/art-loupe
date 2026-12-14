@@ -6,7 +6,7 @@ import { ChevronDown } from 'lucide-react';
 import type { AppFooterLabels } from './app-footer';
 
 interface AboutMenuProps {
-  labels: Pick<AppFooterLabels, 'about' | 'accessibility' | 'privacy'>;
+  labels: Pick<AppFooterLabels, 'about' | 'accessibility' | 'privacy' | 'terms'>;
   aboutBaseHref?: string;
 }
 
@@ -24,6 +24,7 @@ export const AboutMenu = ({ labels, aboutBaseHref = '' }: AboutMenuProps) => (
               ['about', ''],
               ['accessibility', '/accessibility'],
               ['privacy', '/privacy'],
+              ['terms', '/terms'],
             ] as const
           ).map(([key, path]) => (
             <Menu.LinkItem

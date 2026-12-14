@@ -63,6 +63,7 @@ export const DrawingDice = ({ username }: { username: string }) => {
 const DiceStudio = ({ storageKey }: { storageKey: string }) => {
   const locale = useLocale();
   const translate = useTranslations('dice');
+  const aiNotice = useTranslations('common')('aiNotice');
   const title = useTranslations('studio')('drawingDice');
   const original = {
     subject: translate('subjects').split('|'),
@@ -270,6 +271,7 @@ const DiceStudio = ({ storageKey }: { storageKey: string }) => {
                 {busy ? translate('working') : translate('generate')}
               </button>
               <p className="basis-full text-xs text-muted-foreground">{translate('privacy')}</p>
+              <p className="basis-full text-xs text-muted-foreground">{aiNotice}</p>
             </form>
             <div className="flex flex-wrap items-end gap-2">
               <label className="grid min-w-0 gap-1 text-sm font-medium">

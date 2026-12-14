@@ -1,5 +1,5 @@
 import { withSharedMessages } from '@artloupe/fascia/i18n/messages';
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import { createTranslator } from 'next-intl';
 import { describe, expect, it, vi } from 'vitest';
 import { axe } from 'vitest-axe';
@@ -9,6 +9,7 @@ import AccessibilityPage, { generateMetadata as accessibilityMetadata } from './
 import AboutLayout from './layout';
 import OverviewPage, { generateMetadata as overviewMetadata } from './page';
 import PrivacyPage, { generateMetadata as privacyMetadata } from './privacy/page';
+import TermsPage, { generateMetadata as termsMetadata } from './terms/page';
 
 vi.mock('next-intl/server', () => ({
   getTranslations: async (namespace?: string) =>
@@ -26,16 +27,24 @@ describe('About section', () => {
     ['About Art Loupe', OverviewPage, overviewMetadata],
     ['Accessibility', AccessibilityPage, accessibilityMetadata],
     ['Privacy', PrivacyPage, privacyMetadata],
-  ] as const)('links all three pages from %s', async (title, page, metadata) => {
+    ['Terms of Use', TermsPage, termsMetadata],
+  ] as const)('links all About pages from %s', async (title, page, metadata) => {
     expect(await metadata()).toEqual({ title });
     const { container } = render(await AboutLayout({ children: await page() }));
     expect(screen.getByRole('note')).toHaveTextContent(/About section is under construction/);
     expect(screen.getByRole('heading', { level: 1, name: title })).toBeInTheDocument();
-    expect(screen.getAllByRole('link').map((link) => link.getAttribute('href'))).toEqual([
-      '/about',
-      '/about/accessibility',
-      '/about/privacy',
-    ]);
+    expect(
+      within(screen.getByRole('navigation'))
+        .getAllByRole('link')
+        .map((link) => link.getAttribute('href')),
+    ).toEqual(['/about', '/about/accessibility', '/about/privacy', '/about/terms']);
+    if (page === TermsPage) {
+      expect(screen.getByText(/18 years of age or older/)).toBeInTheDocument();
+      expect(screen.getByRole('link', { name: 'privacy notice' })).toHaveAttribute(
+        'href',
+        '/about/privacy',
+      );
+    }
     expect(await axe(container)).toHaveNoViolations();
   });
 });

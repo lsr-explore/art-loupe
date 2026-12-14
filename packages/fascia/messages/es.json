@@ -32,7 +32,8 @@
     "privacy": "Política de privacidad",
     "reportIssue": "Informar de un problema",
     "opensInNewTab": "(se abre en una pestaña nueva)",
-    "copyright": "© {year} Laurie Reynolds. Todos los derechos reservados."
+    "copyright": "© {year} Laurie Reynolds. Todos los derechos reservados.",
+    "terms": "Términos de uso"
   },
   "errors": {
     "somethingWentWrong": "Algo salió mal",

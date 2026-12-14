@@ -6,6 +6,7 @@ export interface AppFooterLabels {
   about: string;
   accessibility: string;
   privacy: string;
+  terms: string;
   reportIssue: string;
   /** Screen-reader-only suffix on the external link, e.g. "(opens in a new tab)". */
   opensInNewTab: string;
@@ -67,6 +68,11 @@ export const AppFooter = ({
           <li>
             <a href={`${aboutBaseHref}/about/privacy`} className={linkClass}>
               {labels.privacy}
+            </a>
+          </li>
+          <li>
+            <a href={`${aboutBaseHref}/about/terms`} className={linkClass}>
+              {labels.terms}
             </a>
           </li>
           <li>

@@ -28,6 +28,9 @@ export default async function AboutLayout({ children }: { children: React.ReactN
         <Link className={linkClass} href="/about/privacy">
           {translate('footer.privacy')}
         </Link>
+        <Link className={linkClass} href="/about/terms">
+          {translate('footer.terms')}
+        </Link>
       </nav>
       <article className="space-y-5 leading-7">{children}</article>
     </div>

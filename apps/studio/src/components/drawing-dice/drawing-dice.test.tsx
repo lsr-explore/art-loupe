@@ -38,6 +38,7 @@ it('generates a draft, saves edits and rolls locally while retaining held faces'
   );
   const view = mount();
   change(screen.getByLabelText('Theme for AI dice'), 'Sea');
+  expect(screen.getByText(messages.common.aiNotice)).toBeInTheDocument();
   click('Generate with AI');
   expect(await screen.findByLabelText('Set name')).toHaveValue('Sea');
   expect(localStorage.length).toBe(0);
