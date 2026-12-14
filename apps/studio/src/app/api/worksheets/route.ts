@@ -1,3 +1,5 @@
+import { readFile } from 'node:fs/promises';
+
 import { getSession } from '@artloupe/auth/server';
 import { z } from 'zod/v4';
 
@@ -5,6 +7,19 @@ import { daysInMonth, monthTitle, formats, type Format } from '@/components/work
 import { env } from '@/env';
 
 export const maxDuration = 150;
+
+const worksheetKey = async () => {
+  const direct = env.OPENAI_API_KEY?.trim();
+  if (direct) return direct;
+  if (!env.OPENAI_API_KEY_FILE) return null;
+  try {
+    return (await readFile(env.OPENAI_API_KEY_FILE, 'utf8')).trim();
+  } catch {
+    // File errors can contain the local secret path.
+    return null;
+  }
+};
+
 const language = z.enum(['en', 'es']);
 const input = z.union([
   z.strictObject({
@@ -80,7 +95,8 @@ export const POST = async (request: Request) => {
     return error(400);
   }
   if (!parsed.success) return error(400);
-  if (!env.OPENAI_API_KEY) return error(503);
+  const apiKey = await worksheetKey();
+  if (!apiKey) return error(503);
   const now = Date.now();
   for (const [user, until] of cooldown) if (until <= now) cooldown.delete(user);
   if (cooldown.has(session.username)) return error(429);
@@ -102,7 +118,7 @@ export const POST = async (request: Request) => {
       cache: 'no-store',
       redirect: 'error',
       headers: {
-        Authorization: `Bearer ${env.OPENAI_API_KEY}`,
+        Authorization: `Bearer ${apiKey}`,
         'Content-Type': 'application/json',
       },
       signal: AbortSignal.any([request.signal, AbortSignal.timeout(calendar ? 145000 : 90000)]),

@@ -6,8 +6,11 @@ import { sample } from '@/components/worksheets/samples';
 import { POST } from './route';
 
 const session = vi.hoisted(() => vi.fn());
+const readFile = vi.hoisted(() => vi.fn());
+const config = vi.hoisted(() => ({ OPENAI_API_KEY: 'test-key', OPENAI_API_KEY_FILE: '/test/key' }));
+vi.mock('node:fs/promises', () => ({ readFile }));
 vi.mock('@artloupe/auth/server', () => ({ getSession: session }));
-vi.mock('@/env', () => ({ env: { OPENAI_API_KEY: 'test-key' } }));
+vi.mock('@/env', () => ({ env: config }));
 const request = (format: string, topic = 'tulips', origin = 'https://studio.test') =>
   new Request('https://studio.test/api/worksheets', {
     method: 'POST',
@@ -17,9 +20,31 @@ const request = (format: string, topic = 'tulips', origin = 'https://studio.test
 const answer = (sheet: unknown) =>
   Response.json({ choices: [{ message: { content: JSON.stringify(sheet) } }] });
 afterEach(() => {
+  config.OPENAI_API_KEY = 'test-key';
+  readFile.mockReset();
   vi.restoreAllMocks();
 });
 describe('worksheet generation', () => {
+  it('uses the shared key file when no direct key is configured', async () => {
+    session.mockResolvedValue({ role: 'artist', username: 'file-key' });
+    config.OPENAI_API_KEY = '';
+    readFile.mockResolvedValueOnce('  file-key\n');
+    const provider = vi.spyOn(globalThis, 'fetch').mockResolvedValue(answer(sample('steps', true)));
+    expect((await POST(request('steps'))).status).toBe(200);
+    expect(readFile).toHaveBeenCalledWith('/test/key', 'utf8');
+    expect(provider.mock.calls[0][1]?.headers).toMatchObject({ Authorization: 'Bearer file-key' });
+  });
+  it('keeps unreadable and empty files private and skips OpenAI', async () => {
+    session.mockResolvedValue({ role: 'artist', username: 'missing-key' });
+    config.OPENAI_API_KEY = '';
+    readFile.mockRejectedValueOnce(new Error('/test/key')).mockResolvedValueOnce('  \n');
+    const provider = vi.spyOn(globalThis, 'fetch');
+    const result = await POST(request('steps'));
+    expect(result.status).toBe(503);
+    expect(await result.text()).not.toContain('/test/key');
+    expect((await POST(request('steps'))).status).toBe(503);
+    expect(provider).not.toHaveBeenCalled();
+  });
   it('requires a session, same origin and bounded input before calling OpenAI', async () => {
     const provider = vi.spyOn(globalThis, 'fetch');
     session.mockResolvedValue(null);
@@ -39,6 +64,10 @@ describe('worksheet generation', () => {
       const provider = vi.spyOn(globalThis, 'fetch').mockResolvedValue(answer(sheet));
       const result = await POST(request(format));
       expect(result.status).toBe(200);
+      expect(readFile).not.toHaveBeenCalled();
+      expect(provider.mock.calls[0][1]?.headers).toMatchObject({
+        Authorization: 'Bearer test-key',
+      });
       expect(await result.json()).toEqual(sheet);
       expect(result.headers.get('cache-control')).toContain('no-store');
       expect(provider.mock.calls[0][1]?.body).toContain('tulips');
