@@ -60,9 +60,11 @@
   },
   "worksheets": {
     "title": "Hojas de dibujo",
-    "style": "Estilo de ilustración",
+    "randomLinework": "Obtén seis ejercicios aleatorios de trazos, tramado o sombreado.",
+    "lineworkFailed": "No se pudo crear esta hoja de práctica. Inténtalo de nuevo.",
+    "downloadFailed": "No se pudo descargar la hoja. Inténtalo de nuevo.",
     "imageStyle": "Ilustraciones con IA · GPT Image 2.5 Flare",
-    "vectorStyle": "Dibujo vectorial",
+    "prompt": "Consigna",
     "imageCost": "Usa {count, plural, one {una solicitud de imagen de pago} other {# solicitudes de imagen de pago}} por hoja, además de la planificación. Puede tardar unos minutos.",
     "format": "Tipo de hoja",
     "calendar": "Calendario de dibujo",

@@ -27,6 +27,12 @@ const worksheetKey = async () => {
 const language = z.enum(['en', 'es']);
 const input = z.union([
   z.strictObject({
+    format: z.literal('linework'),
+    images: z.literal(true),
+    locale: language,
+    topic: z.string().max(240).optional(),
+  }),
+  z.strictObject({
     format: z.literal('dice'),
     topic: z.string().trim().min(1).max(120),
     locale: language,
@@ -159,7 +165,8 @@ export const POST = async (request: Request) => {
   for (const [user, until] of cooldown) if (until <= now) cooldown.delete(user);
   if (cooldown.has(session.username)) return error(429);
   cooldown.set(session.username, now + 15000);
-  const { format, locale, topic } = parsed.data;
+  const { format, locale } = parsed.data;
+  const topic = parsed.data.topic ?? '';
   const signal = AbortSignal.any([
     request.signal,
     AbortSignal.timeout(parsed.data.images ? 235000 : format === 'calendar' ? 145000 : 90000),
@@ -184,6 +191,14 @@ Include articles for concrete subjects, prepositions for settings and lighting, 
       return Response.json(set, { headers: { 'Cache-Control': 'private, no-store' } });
     }
     if (parsed.data.images) {
+      // Ignore stale topics from older clients when generating linework.
+      const focuses = [
+        'line control using curves, loops and changes in pressure',
+        'parallel, contour and cross hatching with varied spacing',
+        'shading from light to dark with dots, scribbles and pencil strokes',
+      ];
+      const theme =
+        format === 'linework' ? focuses[Math.floor(Math.random() * focuses.length)] : topic;
       const count =
         parsed.data.format === 'calendar'
           ? daysInMonth(parsed.data.date)
@@ -194,15 +209,15 @@ Include articles for concrete subjects, prepositions for settings and lighting, 
         apiKey,
         signal,
         z.object({ ...heading, labels: z.array(label).length(count) }),
-        `${brief} Make a ${context} worksheet. Give exactly ${count} different ${format === 'linework' ? 'specific pen stroke exercises or texture techniques' : 'concrete subjects to draw, each with a visually distinctive silhouette, e.g. a diving kingfisher'}. Give each a short name, no numbers. Avoid abstract topics and section headings. No dates in the title. Finish the tip in under 65 characters.`,
-        topic || 'A varied mix of everyday objects and seasonal subjects',
+        `${brief} Make a ${context} worksheet. Give exactly ${count} ${format === 'linework' ? 'distinct, repeatable stroke exercises for the chosen focus, from easy to challenging. Use abstract swatches only, no objects' : 'different concrete subjects to draw, each with a visually distinctive silhouette, e.g. a diving kingfisher'}. Give each a short name, no numbers. Avoid section headings. No dates in the title. Finish the tip in under 65 characters.`,
+        theme || 'A varied mix of everyday objects and seasonal subjects',
       );
       const artwork = await illustrateWorksheet(
         apiKey,
         signal,
         parsed.data.format,
         plan.labels,
-        topic,
+        theme,
       );
       const studies = plan.labels.map((label) => ({ label, layers: [] }));
       const title =

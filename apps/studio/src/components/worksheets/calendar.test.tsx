@@ -25,7 +25,7 @@ it.each([
     'transform',
     `translate(${24 + offset * 96} 149)`,
   );
-  expect(screen.getByRole('img').querySelectorAll('path')).toHaveLength(count);
+  expect(screen.getByRole('img').querySelectorAll('use')).toHaveLength(count);
 });
 
 // @trace flow=practice.worksheets category=functionality
@@ -36,7 +36,12 @@ it('embeds the two image sheets once and assigns day 17 to the second sheet', ()
     rows: 4,
     images: ['data:image/jpeg;base64,one', 'data:image/jpeg;base64,two'],
   };
-  const sheet = { ...calendarSample(date, false), artwork };
+  const base = calendarSample(date, false);
+  const sheet = {
+    ...base,
+    studies: base.studies.map(({ label, layers }) => ({ label, layers })),
+    artwork,
+  };
   render(
     <NextIntlClientProvider locale="en" messages={messages}>
       <Calendar date={date} sheet={sheet} example={false} />

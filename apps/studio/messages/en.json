@@ -60,9 +60,11 @@
   },
   "worksheets": {
     "title": "Drawing worksheets",
-    "style": "Illustration style",
+    "randomLinework": "Get six random exercises in linework, hatching or shading.",
+    "lineworkFailed": "We couldn’t create this practice sheet. Please try again.",
+    "downloadFailed": "Couldn’t download the worksheet. Please try again.",
     "imageStyle": "AI illustrations · GPT Image 2.5 Flare",
-    "vectorStyle": "Vector line art",
+    "prompt": "Prompt",
     "imageCost": "Uses {count, plural, one {one paid image request} other {# paid image requests}} per worksheet, plus prompt planning. Allow a few minutes.",
     "format": "Worksheet type",
     "calendar": "Monthly sketch calendar",
