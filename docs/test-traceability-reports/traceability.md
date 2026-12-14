@@ -19,9 +19,9 @@ exists, the detail tells you what it covers.
 
 | Flow | Sev | a11y | sec | priv | safety | data | perf | func | Tests |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| [`analysis.deterministic-studies`](flows/analysis.deterministic-studies.md) | P1 | – | – | – | – | – | – | 45 | 45 |
+| [`analysis.deterministic-studies`](flows/analysis.deterministic-studies.md) | P1 | 1 | – | – | – | – | – | 47 | 48 |
 | [`analysis.geometry`](flows/analysis.geometry.md) | P1 | 9 | – | – | – | – | – | 103 | 112 |
-| **analysis** | | 9 | – | – | – | – | – | 148 | **157** |
+| **analysis** | | 10 | – | – | – | – | – | 150 | **160** |
 | `canvas.session-plan` | P2 | – | – | – | – | – | – | – | **none** |
 | **canvas** | | – | – | – | – | – | – | – | **0** |
 | [`critique.no-generation`](flows/critique.no-generation.md) | P0 | – | – | – | 6 | – | – | – | 6 |
@@ -30,25 +30,28 @@ exists, the detail tells you what it covers.
 | **critique** | | – | – | – | 6 | – | – | – | **6** |
 | [`inspiration.search`](flows/inspiration.search.md) | P2 | 3 | 13 | – | – | 6 | 4 | 43 | 69 |
 | **inspiration** | | 3 | 13 | – | – | 6 | 4 | 43 | **69** |
-| [`intake.project-intent`](flows/intake.project-intent.md) | P2 | 10 | 68 | – | 5 | 61 | – | 124 | 268 |
-| **intake** | | 10 | 68 | – | 5 | 61 | – | 124 | **268** |
+| [`intake.project-intent`](flows/intake.project-intent.md) | P2 | 10 | 78 | – | 5 | 61 | – | 145 | 299 |
+| **intake** | | 10 | 78 | – | 5 | 61 | – | 145 | **299** |
 | [`ops.observability`](flows/ops.observability.md) | P2 | 11 | 10 | 1 | – | 16 | – | 85 | 123 |
 | **ops** | | 11 | 10 | 1 | – | 16 | – | 85 | **123** |
 | `palette.extraction` | P2 | – | – | – | – | – | – | – | **none** |
 | **palette** | | – | – | – | – | – | – | – | **0** |
 | [`plan.critique`](flows/plan.critique.md) | P1 | – | – | – | 1 | – | – | 15 | 16 |
-| [`plan.synthesis`](flows/plan.synthesis.md) | P1 | 1 | – | – | 1 | 1 | – | 23 | 26 |
-| **plan** | | 1 | – | – | 2 | 1 | – | 38 | **42** |
-| [`platform.agent-runtime`](flows/platform.agent-runtime.md) | P1 | – | 80 | 1 | – | 3 | 1 | 68 | 153 |
+| [`plan.synthesis`](flows/plan.synthesis.md) | P1 | 1 | – | – | 1 | 1 | – | 27 | 30 |
+| **plan** | | 1 | – | – | 2 | 1 | – | 42 | **46** |
+| [`platform.agent-runtime`](flows/platform.agent-runtime.md) | P1 | – | 83 | 1 | – | 3 | 1 | 87 | 175 |
 | [`platform.auth`](flows/platform.auth.md) | P1 | 5 | 121 | – | – | – | – | 13 | 139 |
 | [`platform.contracts`](flows/platform.contracts.md) | P2 | – | – | – | – | 30 | – | – | 30 |
-| [`platform.shell`](flows/platform.shell.md) | P2 | 34 | – | – | – | – | – | 110 | 144 |
-| **platform** | | 39 | 201 | 1 | – | 33 | 1 | 191 | **466** |
-| [`retrieval.grounding`](flows/retrieval.grounding.md) | P0 | 2 | 8 | – | 38 | 8 | – | 4 | 60 |
-| **retrieval** | | 2 | 8 | – | 38 | 8 | – | 4 | **60** |
+| [`platform.shell`](flows/platform.shell.md) | P2 | 35 | – | – | – | – | – | 110 | 145 |
+| **platform** | | 40 | 204 | 1 | – | 33 | 1 | 210 | **489** |
+| [`practice.drawing-dice`](flows/practice.drawing-dice.md) | P2 | 1 | – | – | – | 3 | – | 1 | 5 |
+| [`practice.worksheets`](flows/practice.worksheets.md) | P2 | 1 | 2 | 2 | – | 3 | 1 | 7 | 16 |
+| **practice** | | 2 | 2 | 2 | – | 6 | 1 | 8 | **21** |
+| [`retrieval.grounding`](flows/retrieval.grounding.md) | P0 | 2 | 8 | – | 39 | 8 | – | 4 | 61 |
+| **retrieval** | | 2 | 8 | – | 39 | 8 | – | 4 | **61** |
 | [`safety.untrusted-input`](flows/safety.untrusted-input.md) | P0 | – | 18 | – | 55 | – | – | – | 73 |
 | **safety** | | – | 18 | – | 55 | – | – | – | **73** |
-| **all flows** | | **75** | **318** | **2** | **106** | **125** | **5** | **633** | **1264** |
+| **all flows** | | **79** | **333** | **4** | **107** | **131** | **6** | **687** | **1347** |
 
 ## Gaps
 
@@ -86,7 +89,7 @@ Three specific limits:
 
 | Runner | Tagged | Untagged | Total |
 | --- | --- | --- | --- |
-| pytest | 542 | 0 | 542 |
-| Vitest | 681 | 0 | 681 |
-| Playwright | 41 | 0 | 41 |
-| **All** | **1264** | **0** | **1264** |
+| pytest | 574 | 0 | 574 |
+| Vitest | 731 | 0 | 731 |
+| Playwright | 42 | 0 | 42 |
+| **All** | **1347** | **0** | **1347** |

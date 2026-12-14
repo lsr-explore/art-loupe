@@ -13,11 +13,11 @@ Upload, intake, and the typed ProjectIntent
 | **Severity** | P2 |
 | **Why** | Medium and time budget drive tool selection, so a mis-parsed intent misroutes the whole run. The artist stated these values and can see them, which keeps it below the analysis flows — but the untrusted surfaces arrive here too: EXIF, filename, and the free-text goal are screened at ingest, never interpreted as instruction (FR-106). |
 | **Surfaces** | `apps/studio` · `packages/schemas` · `python/libs/persistence` · `python/libs/schemas` · `python/services/agent` |
-| **Tests** | 268 (21 parametrized) |
-| **Covered** | a11y 10 · security 68 · safety 5 · data 61 · functionality 124 |
+| **Tests** | 299 (25 parametrized) |
+| **Covered** | a11y 10 · security 78 · safety 5 · data 61 · functionality 145 |
 | **Not covered** | privacy · performance |
 
-## pytest — 61
+## pytest — 69
 
 | Category | Test | Location |
 | --- | --- | --- |
@@ -32,19 +32,19 @@ Upload, intake, and the typed ProjectIntent
 | security | test_an_artist_cannot_hand_their_project_to_someone_else | `python/libs/persistence/tests/test_projects_rls.py:186` |
 | security | test_an_artist_cannot_delete_another_artists_project | `python/libs/persistence/tests/test_projects_rls.py:196` |
 | security | test_only_the_owning_artist_sees_the_uploaded_original | `python/libs/persistence/tests/test_projects_rls.py:211` |
-| security | test_an_artist_cannot_attach_an_upload_to_another_artists_project | `python/libs/persistence/tests/test_projects_rls.py:228` |
-| security | test_an_artist_cannot_delete_an_original_directly | `python/libs/persistence/tests/test_projects_rls.py:243` |
-| security | test_deleting_the_project_still_removes_its_original | `python/libs/persistence/tests/test_projects_rls.py:256` |
-| security | test_an_artist_cannot_replace_an_original_by_deleting_and_reinserting | `python/libs/persistence/tests/test_projects_rls.py:273` |
-| security | test_no_artist_holds_the_update_privilege_on_an_original | `python/libs/persistence/tests/test_projects_rls.py:287` |
-| security | test_there_is_no_update_policy_on_originals | `python/libs/persistence/tests/test_projects_rls.py:304` |
-| security | test_an_artist_sees_only_objects_under_their_own_prefix | `python/libs/persistence/tests/test_projects_rls.py:328` |
-| security | test_an_artist_cannot_write_an_object_into_another_artists_prefix | `python/libs/persistence/tests/test_projects_rls.py:364` |
-| security | test_an_artist_cannot_write_a_second_object_to_a_key_a_row_already_claims | `python/libs/persistence/tests/test_projects_rls.py:388` |
-| security | test_the_guard_does_not_refuse_the_upload_that_creates_the_pair | `python/libs/persistence/tests/test_projects_rls.py:426` |
-| security | test_storage_objects_cannot_be_deleted_from_sql_at_all | `python/libs/persistence/tests/test_projects_rls.py:448` |
-| security | test_the_reference_bucket_is_private | `python/libs/persistence/tests/test_projects_rls.py:471` |
-| security | test_every_storage_policy_is_scoped_to_our_bucket | `python/libs/persistence/tests/test_projects_rls.py:485` |
+| security | test_an_artist_cannot_attach_an_upload_to_another_artists_project | `python/libs/persistence/tests/test_projects_rls.py:234` |
+| security | test_an_artist_cannot_delete_an_original_directly | `python/libs/persistence/tests/test_projects_rls.py:249` |
+| security | test_deleting_the_project_still_removes_its_original | `python/libs/persistence/tests/test_projects_rls.py:262` |
+| security | test_an_artist_cannot_replace_an_original_by_deleting_and_reinserting | `python/libs/persistence/tests/test_projects_rls.py:279` |
+| security | test_no_artist_holds_the_update_privilege_on_an_original | `python/libs/persistence/tests/test_projects_rls.py:293` |
+| security | test_there_is_no_update_policy_on_originals | `python/libs/persistence/tests/test_projects_rls.py:310` |
+| security | test_an_artist_sees_only_objects_under_their_own_prefix | `python/libs/persistence/tests/test_projects_rls.py:334` |
+| security | test_an_artist_cannot_write_an_object_into_another_artists_prefix | `python/libs/persistence/tests/test_projects_rls.py:376` |
+| security | test_an_artist_cannot_write_a_second_object_to_a_key_a_row_already_claims | `python/libs/persistence/tests/test_projects_rls.py:400` |
+| security | test_the_guard_does_not_refuse_the_upload_that_creates_the_pair | `python/libs/persistence/tests/test_projects_rls.py:438` |
+| security | test_storage_objects_cannot_be_deleted_from_sql_at_all | `python/libs/persistence/tests/test_projects_rls.py:460` |
+| security | test_the_reference_bucket_is_private | `python/libs/persistence/tests/test_projects_rls.py:483` |
+| security | test_every_storage_policy_is_scoped_to_our_bucket | `python/libs/persistence/tests/test_projects_rls.py:497` |
 | data | test_a_project_starts_without_an_intent | `python/libs/persistence/tests/test_projects_schema.py:73` |
 | data | test_a_resolved_intent_is_stored_as_given | `python/libs/persistence/tests/test_projects_schema.py:84` |
 | data | test_an_intent_missing_what_routing_needs_is_refused | `python/libs/persistence/tests/test_projects_schema.py:102` |
@@ -69,45 +69,64 @@ Upload, intake, and the typed ProjectIntent
 | functionality | test_a_tool_named_twice_is_refused | `python/libs/schemas/tests/test_manifest_completeness.py:46` |
 | functionality | test_a_tool_that_was_not_offered_is_refused | `python/libs/schemas/tests/test_manifest_completeness.py:53` |
 | functionality | test_every_problem_is_reported_together | `python/libs/schemas/tests/test_manifest_completeness.py:60` |
+| functionality | test_real_png | `python/services/agent/tests/test_artifact_images.py:31` |
+| functionality | test_anonymous_cannot_request_images | `python/services/agent/tests/test_artifact_images.py:48` |
+| functionality | test_foreign_project_is_not_found | `python/services/agent/tests/test_artifact_images.py:53` |
+| functionality | test_unknown_tool_is_refused | `python/services/agent/tests/test_artifact_images.py:63` |
+| functionality | test_off_frame_line_is_clipped_without_clamping_endpoints | `python/services/agent/tests/test_artifact_images.py:68` |
+| functionality | test_recipe_mismatch_is_not_served | `python/services/agent/tests/test_artifact_images.py:76` |
+| functionality | test_old_tool_version_is_not_served | `python/services/agent/tests/test_artifact_images.py:81` |
+| functionality | test_study_settings_change_the_png | `python/services/agent/tests/test_artifact_images.py:86` |
 | functionality | test_the_director_routes_a_portrait_for_real | `python/services/agent/tests/test_director_live.py:29` |
-| functionality | test_no_face_declines_head_construction_with_the_gates_reason | `python/services/agent/tests/test_graph.py:120` |
-| functionality | test_the_model_decides_every_tool_the_gate_left_open | `python/services/agent/tests/test_routing.py:70` |
-| functionality | test_every_tool_is_accounted_for_exactly_once | `python/services/agent/tests/test_routing.py:89` |
-| functionality | test_no_face_pre_declines_head_construction_and_never_offers_it | `python/services/agent/tests/test_routing.py:100` |
-| functionality | test_an_answer_that_does_not_account_for_its_tools_stops_the_run | `python/services/agent/tests/test_routing.py:126` |
-| functionality | test_a_refusal_stops_the_run_before_its_content_is_read | `python/services/agent/tests/test_routing.py:134` |
-| functionality | test_an_answer_that_misses_its_schema_stops_the_run_and_stays_on_the_ledger | `python/services/agent/tests/test_routing.py:160` |
-| functionality | test_a_truncated_answer_stops_the_run | `python/services/agent/tests/test_routing.py:178` |
-| functionality | test_the_ledger_prices_the_model_that_answered | `python/services/agent/tests/test_routing.py:185` |
-| functionality | test_the_request_asks_for_a_structured_decision_with_fallbacks_on | `python/services/agent/tests/test_routing.py:196` |
-| functionality | test_the_model_id_is_configuration | `python/services/agent/tests/test_routing.py:214` |
-| functionality | test_no_pixels_reach_the_model | `python/services/agent/tests/test_routing.py:225` |
+| functionality | test_no_face_declines_head_construction_with_the_gates_reason | `python/services/agent/tests/test_graph.py:123` |
+| functionality | test_the_model_decides_every_tool_the_gate_left_open | `python/services/agent/tests/test_routing.py:73` |
+| functionality | test_every_tool_is_accounted_for_exactly_once | `python/services/agent/tests/test_routing.py:92` |
+| functionality | test_no_face_pre_declines_head_construction_and_never_offers_it | `python/services/agent/tests/test_routing.py:103` |
+| functionality | test_an_answer_that_does_not_account_for_its_tools_stops_the_run | `python/services/agent/tests/test_routing.py:129` |
+| functionality | test_a_refusal_stops_the_run_before_its_content_is_read | `python/services/agent/tests/test_routing.py:137` |
+| functionality | test_an_answer_that_misses_its_schema_stops_the_run_and_stays_on_the_ledger | `python/services/agent/tests/test_routing.py:163` |
+| functionality | test_a_truncated_answer_stops_the_run | `python/services/agent/tests/test_routing.py:181` |
+| functionality | test_the_ledger_prices_the_model_that_answered | `python/services/agent/tests/test_routing.py:188` |
+| functionality | test_the_request_asks_for_a_structured_decision_with_fallbacks_on | `python/services/agent/tests/test_routing.py:199` |
+| functionality | test_the_model_id_is_configuration | `python/services/agent/tests/test_routing.py:217` |
+| functionality | test_no_pixels_reach_the_model | `python/services/agent/tests/test_routing.py:229` |
 
-## Vitest — 195
+## Vitest — 217
 
 | Category | Test | Location |
 | --- | --- | --- |
-| functionality | shows the reference photograph through the image route, with its dimensions | `apps/studio/src/app/[locale]/projects/[id]/page.test.tsx:81` |
-| functionality | says what analysing the reference will produce | `apps/studio/src/app/[locale]/projects/[id]/page.test.tsx:90` |
-| functionality | hands the run panel the project and no run when there is none | `apps/studio/src/app/[locale]/projects/[id]/page.test.tsx:95` |
-| functionality | hands the run panel the latest run, so a reload follows it | `apps/studio/src/app/[locale]/projects/[id]/page.test.tsx:100` |
-| functionality | says so when the project has no photograph yet | `apps/studio/src/app/[locale]/projects/[id]/page.test.tsx:106` |
-| functionality | says the project could not be loaded when the data service fails | `apps/studio/src/app/[locale]/projects/[id]/page.test.tsx:112` |
-| a11y | has no accessibility violations | `apps/studio/src/app/[locale]/projects/[id]/page.test.tsx:120` |
-| security | refuses %j without reading anything | `apps/studio/src/app/[locale]/projects/[id]/page.test.tsx:132` |
-| security | answers 404 when RLS hides the project, absent and foreign alike | `apps/studio/src/app/[locale]/projects/[id]/page.test.tsx:140` |
-| security | answers 404 for a session with no Supabase tokens, which owns nothing | `apps/studio/src/app/[locale]/projects/[id]/page.test.tsx:145` |
-| security | offers sign-in again for an expired token, without reading or writing anything | `apps/studio/src/app/[locale]/projects/[id]/page.test.tsx:151` |
-| security | reads the project with the artist token | `apps/studio/src/app/[locale]/projects/[id]/page.test.tsx:160` |
+| functionality | links a saved reference to its project | `apps/studio/src/app/[locale]/home/page.test.tsx:75` |
+| functionality | offers pagination for older projects | `apps/studio/src/app/[locale]/home/page.test.tsx:99` |
+| functionality | does not query saved projects with an expired token | `apps/studio/src/app/[locale]/home/page.test.tsx:105` |
+| functionality | shows the reference photograph through the image route, with its dimensions | `apps/studio/src/app/[locale]/projects/[id]/page.test.tsx:90` |
+| functionality | says what analysing the reference will produce | `apps/studio/src/app/[locale]/projects/[id]/page.test.tsx:103` |
+| functionality | hands the run panel the project and no run when there is none | `apps/studio/src/app/[locale]/projects/[id]/page.test.tsx:108` |
+| functionality | hands the run panel the latest run, so a reload follows it | `apps/studio/src/app/[locale]/projects/[id]/page.test.tsx:115` |
+| functionality | says so when the project has no photograph yet | `apps/studio/src/app/[locale]/projects/[id]/page.test.tsx:123` |
+| functionality | says the project could not be loaded when the data service fails | `apps/studio/src/app/[locale]/projects/[id]/page.test.tsx:129` |
+| a11y | has no accessibility violations | `apps/studio/src/app/[locale]/projects/[id]/page.test.tsx:137` |
+| security | refuses %j without reading anything | `apps/studio/src/app/[locale]/projects/[id]/page.test.tsx:149` |
+| security | answers 404 when RLS hides the project, absent and foreign alike | `apps/studio/src/app/[locale]/projects/[id]/page.test.tsx:157` |
+| security | answers 404 for a session with no Supabase tokens, which owns nothing | `apps/studio/src/app/[locale]/projects/[id]/page.test.tsx:162` |
+| security | offers sign-in again for an expired token, without reading or writing anything | `apps/studio/src/app/[locale]/projects/[id]/page.test.tsx:168` |
+| security | reads the project with the artist token | `apps/studio/src/app/[locale]/projects/[id]/page.test.tsx:177` |
 | functionality | renders the page heading and the intake form | `apps/studio/src/app/[locale]/projects/new/page.test.tsx:27` |
 | a11y | has no accessibility violations | `apps/studio/src/app/[locale]/projects/new/page.test.tsx:35` |
+| security | forwards the artist and recipe and returns private PNG bytes | `apps/studio/src/app/api/projects/[id]/artifacts/[tool]/route.test.ts:27` |
+| security | serves an attachment only when download is requested | `apps/studio/src/app/api/projects/[id]/artifacts/[tool]/route.test.ts:39` |
+| security | refuses missing sessions without contacting the agent | `apps/studio/src/app/api/projects/[id]/artifacts/[tool]/route.test.ts:47` |
+| security | refuses unknown tools without contacting the agent | `apps/studio/src/app/api/projects/[id]/artifacts/[tool]/route.test.ts:52` |
+| security | preserves upstream refusal %s | `apps/studio/src/app/api/projects/[id]/artifacts/[tool]/route.test.ts:56` |
+| security | does not pass upstream error text or a non-image body to the browser | `apps/studio/src/app/api/projects/[id]/artifacts/[tool]/route.test.ts:60` |
 | functionality | answers 202 with the run id | `apps/studio/src/app/api/projects/[id]/runs/route.test.ts:38` |
-| functionality | asks the agent to run this project, as the artist | `apps/studio/src/app/api/projects/[id]/runs/route.test.ts:44` |
-| functionality | the agent is not configured | `apps/studio/src/app/api/projects/[id]/runs/route.test.ts:56` |
-| security | answers 404 for an id that is not a UUID, without asking the agent | `apps/studio/src/app/api/projects/[id]/runs/route.test.ts:80` |
-| security | answers 404 with no token | `apps/studio/src/app/api/projects/[id]/runs/route.test.ts:86` |
-| security | passes the agent | `apps/studio/src/app/api/projects/[id]/runs/route.test.ts:92` |
-| security | answers 401 when the agent rejects the artist | `apps/studio/src/app/api/projects/[id]/runs/route.test.ts:101` |
+| functionality | starts a first run when Next provides a body stream with no bytes | `apps/studio/src/app/api/projects/[id]/runs/route.test.ts:44` |
+| functionality | rejects invalid preferences (%s) | `apps/studio/src/app/api/projects/[id]/runs/route.test.ts:51` |
+| functionality | asks the agent to run this project, as the artist | `apps/studio/src/app/api/projects/[id]/runs/route.test.ts:56` |
+| functionality | the agent is not configured | `apps/studio/src/app/api/projects/[id]/runs/route.test.ts:68` |
+| security | answers 404 for an id that is not a UUID, without asking the agent | `apps/studio/src/app/api/projects/[id]/runs/route.test.ts:92` |
+| security | answers 404 with no token | `apps/studio/src/app/api/projects/[id]/runs/route.test.ts:98` |
+| security | passes the agent | `apps/studio/src/app/api/projects/[id]/runs/route.test.ts:104` |
+| security | answers 401 when the agent rejects the artist | `apps/studio/src/app/api/projects/[id]/runs/route.test.ts:113` |
 | security | answers 401 with no session | `apps/studio/src/app/api/projects/route.test.ts:57` |
 | security | answers 401 for a demo session, which owns no Supabase project | `apps/studio/src/app/api/projects/route.test.ts:65` |
 | security | takes the owner id from the token and never from the request | `apps/studio/src/app/api/projects/route.test.ts:75` |
@@ -152,32 +171,36 @@ Upload, intake, and the typed ProjectIntent
 | functionality | recovers from a 201 with %s | `apps/studio/src/components/intake/intake-form.test.tsx:349` |
 | functionality | reports a transport failure rather than leaving the button spinning | `apps/studio/src/components/intake/intake-form.test.tsx:367` |
 | functionality | cannot be submitted twice while a project is being created | `apps/studio/src/components/intake/intake-form.test.tsx:385` |
-| functionality | previews a picked photograph and announces which file was chosen | `apps/studio/src/components/intake/intake-form.test.tsx:400` |
-| functionality | keeps the file name but drops the thumbnail when the browser cannot draw the file | `apps/studio/src/components/intake/intake-form.test.tsx:413` |
-| functionality | uploads a dropped photograph exactly as it would a picked one | `apps/studio/src/components/intake/intake-form.test.tsx:423` |
-| functionality | keeps a dropped photograph when the browser refuses to mirror it into the input | `apps/studio/src/components/intake/intake-form.test.tsx:437` |
-| functionality | clears a stale pick from the input when a drop cannot be mirrored into it | `apps/studio/src/components/intake/intake-form.test.tsx:446` |
-| functionality | applies the same size check to a dropped photograph | `apps/studio/src/components/intake/intake-form.test.tsx:461` |
-| functionality | ignores a drag that carries no file | `apps/studio/src/components/intake/intake-form.test.tsx:472` |
-| functionality | keeps the file input as the labelled, keyboard-reachable control | `apps/studio/src/components/intake/intake-form.test.tsx:482` |
-| a11y | has no accessibility violations | `apps/studio/src/components/intake/intake-form.test.tsx:491` |
-| a11y | has no accessibility violations with a photograph previewed | `apps/studio/src/components/intake/intake-form.test.tsx:497` |
-| a11y | has no accessibility violations while showing errors | `apps/studio/src/components/intake/intake-form.test.tsx:506` |
+| functionality | previews a picked photograph and announces which file was chosen | `apps/studio/src/components/intake/intake-form.test.tsx:403` |
+| functionality | keeps the file name but drops the thumbnail when the browser cannot draw the file | `apps/studio/src/components/intake/intake-form.test.tsx:416` |
+| functionality | uploads a dropped photograph exactly as it would a picked one | `apps/studio/src/components/intake/intake-form.test.tsx:426` |
+| functionality | keeps a dropped photograph when the browser refuses to mirror it into the input | `apps/studio/src/components/intake/intake-form.test.tsx:440` |
+| functionality | clears a stale pick from the input when a drop cannot be mirrored into it | `apps/studio/src/components/intake/intake-form.test.tsx:449` |
+| functionality | applies the same size check to a dropped photograph | `apps/studio/src/components/intake/intake-form.test.tsx:464` |
+| functionality | ignores a drag that carries no file | `apps/studio/src/components/intake/intake-form.test.tsx:475` |
+| functionality | keeps the file input as the labelled, keyboard-reachable control | `apps/studio/src/components/intake/intake-form.test.tsx:485` |
+| a11y | has no accessibility violations | `apps/studio/src/components/intake/intake-form.test.tsx:494` |
+| a11y | has no accessibility violations with a photograph previewed | `apps/studio/src/components/intake/intake-form.test.tsx:500` |
+| a11y | has no accessibility violations while showing errors | `apps/studio/src/components/intake/intake-form.test.tsx:509` |
+| functionality | offers a private image, full-size view and PNG download with limitations | `apps/studio/src/components/project/artifact-gallery.test.tsx:30` |
+| functionality | provides a working retry after image failure | `apps/studio/src/components/project/artifact-gallery.test.tsx:47` |
 | functionality | shows the rationale, every selection, and every declination with its reason (FR-307) | `apps/studio/src/components/project/routing-summary.test.tsx:20` |
 | functionality | says so when nothing was declined | `apps/studio/src/components/project/routing-summary.test.tsx:35` |
 | functionality | shows a tool it has no name for as its id, rather than hiding it | `apps/studio/src/components/project/routing-summary.test.tsx:43` |
 | a11y | has no accessibility violations | `apps/studio/src/components/project/routing-summary.test.tsx:52` |
-| functionality | starts nothing until the artist asks | `apps/studio/src/components/project/run-panel.test.tsx:41` |
-| functionality | starts a run on request and follows its stream | `apps/studio/src/components/project/run-panel.test.tsx:47` |
-| functionality | announces the current step, then the routing decision | `apps/studio/src/components/project/run-panel.test.tsx:56` |
-| functionality | shows only the routing for a run recorded before plans existed | `apps/studio/src/components/project/run-panel.test.tsx:80` |
-| functionality | follows an existing run at once, without starting another | `apps/studio/src/components/project/run-panel.test.tsx:87` |
-| functionality | shows a failed run in the artist language, and offers to try again | `apps/studio/src/components/project/run-panel.test.tsx:93` |
-| functionality | treats the studio | `apps/studio/src/components/project/run-panel.test.tsx:104` |
-| functionality | says contact was lost when the stream is refused before the run ends | `apps/studio/src/components/project/run-panel.test.tsx:114` |
-| functionality | says the run could not start when the studio refuses | `apps/studio/src/components/project/run-panel.test.tsx:120` |
-| functionality | closes its stream when it unmounts | `apps/studio/src/components/project/run-panel.test.tsx:129` |
-| a11y | has no accessibility violations once a run has finished | `apps/studio/src/components/project/run-panel.test.tsx:136` |
+| functionality | starts nothing until the artist asks | `apps/studio/src/components/project/run-panel.test.tsx:47` |
+| functionality | starts a run on request and follows its stream | `apps/studio/src/components/project/run-panel.test.tsx:53` |
+| functionality | announces the current step, then the routing decision | `apps/studio/src/components/project/run-panel.test.tsx:62` |
+| functionality | shows only the routing for a run recorded before plans existed | `apps/studio/src/components/project/run-panel.test.tsx:86` |
+| functionality | follows an existing run at once, without starting another | `apps/studio/src/components/project/run-panel.test.tsx:93` |
+| functionality | shows a failed run in the artist language, and offers to try again | `apps/studio/src/components/project/run-panel.test.tsx:99` |
+| functionality | treats the studio | `apps/studio/src/components/project/run-panel.test.tsx:110` |
+| functionality | says contact was lost when the stream is refused before the run ends | `apps/studio/src/components/project/run-panel.test.tsx:120` |
+| functionality | says the run could not start when the studio refuses | `apps/studio/src/components/project/run-panel.test.tsx:126` |
+| functionality | closes its stream when it unmounts | `apps/studio/src/components/project/run-panel.test.tsx:135` |
+| a11y | has no accessibility violations once a run has finished | `apps/studio/src/components/project/run-panel.test.tsx:142` |
+| functionality | renders saved text without an event stream or a new model run | `apps/studio/src/components/project/run-panel.test.tsx:151` |
+| functionality | opens a sidebar study in place and restores the selected tab and focus on close | `apps/studio/src/components/project/run-panel.test.tsx:163` |
 | functionality | tracks each node from running to done | `apps/studio/src/components/project/run-view.test.ts:13` |
 | functionality | keeps the result of a run that succeeded | `apps/studio/src/components/project/run-view.test.ts:27` |
 | functionality | keeps only the reason of a run that failed, never its English detail | `apps/studio/src/components/project/run-view.test.ts:36` |
@@ -215,15 +238,22 @@ Upload, intake, and the typed ProjectIntent
 | functionality | refuses a long edge below ${MIN_LONG_EDGE_PX}px | `apps/studio/src/lib/intake/inspect-image.test.ts:129` |
 | functionality | accepts a long edge exactly at the floor | `apps/studio/src/lib/intake/inspect-image.test.ts:136` |
 | functionality | measures the long edge, not the width | `apps/studio/src/lib/intake/inspect-image.test.ts:143` |
-| functionality | returns the intent, the original and the latest run | `apps/studio/src/lib/projects/read-project.test.ts:39` |
-| functionality | has no original and no run before either exists | `apps/studio/src/lib/projects/read-project.test.ts:57` |
-| functionality | asks only for the newest run | `apps/studio/src/lib/projects/read-project.test.ts:64` |
-| functionality | answers unavailable when the connection is refused | `apps/studio/src/lib/projects/read-project.test.ts:72` |
-| functionality | answers unavailable when a body is not JSON | `apps/studio/src/lib/projects/read-project.test.ts:79` |
-| functionality | answers unavailable when PostgREST fails | `apps/studio/src/lib/projects/read-project.test.ts:86` |
-| security | reads with the artist token and the anon key, never anything else | `apps/studio/src/lib/projects/read-project.test.ts:94` |
-| security | answers not-found when RLS hides the project | `apps/studio/src/lib/projects/read-project.test.ts:102` |
-| security | answers not-found, not unavailable, for a token Supabase refuses | `apps/studio/src/lib/projects/read-project.test.ts:107` |
+| functionality | returns the intent, the original and the latest run | `apps/studio/src/lib/projects/read-project.test.ts:41` |
+| functionality | has no original and no run before either exists | `apps/studio/src/lib/projects/read-project.test.ts:59` |
+| functionality | asks only for the newest run | `apps/studio/src/lib/projects/read-project.test.ts:66` |
+| functionality | answers unavailable when the connection is refused | `apps/studio/src/lib/projects/read-project.test.ts:74` |
+| functionality | answers unavailable when a body is not JSON | `apps/studio/src/lib/projects/read-project.test.ts:81` |
+| functionality | answers unavailable when PostgREST fails | `apps/studio/src/lib/projects/read-project.test.ts:88` |
+| security | reads with the artist token and the anon key, never anything else | `apps/studio/src/lib/projects/read-project.test.ts:96` |
+| security | answers not-found when RLS hides the project | `apps/studio/src/lib/projects/read-project.test.ts:104` |
+| security | answers not-found, not unavailable, for a token Supabase refuses | `apps/studio/src/lib/projects/read-project.test.ts:109` |
+| functionality | returns the validated completed result directly from Postgres | `apps/studio/src/lib/projects/read-project.test.ts:117` |
+| functionality | refuses an invalid saved result or a result from another project | `apps/studio/src/lib/projects/read-project.test.ts:125` |
+| functionality | recovers a previous successful plan after a failed revision | `apps/studio/src/lib/projects/read-project.test.ts:137` |
+| security | reads projects and embedded relations as the artist, newest first | `apps/studio/src/lib/projects/read-projects.test.ts:21` |
+| security | bounds each page and detects another page without loading every project | `apps/studio/src/lib/projects/read-projects.test.ts:36` |
+| security | shows unavailability for HTTP %s | `apps/studio/src/lib/projects/read-projects.test.ts:45` |
+| security | refuses malformed results and network failure | `apps/studio/src/lib/projects/read-projects.test.ts:50` |
 | functionality | relays every valid event with its id, and passes heartbeats on | `apps/studio/src/lib/runs/relay-run-events.test.ts:36` |
 | functionality | starts with its own retry interval | `apps/studio/src/lib/runs/relay-run-events.test.ts:82` |
 | functionality | stops after the terminal event even if more arrives | `apps/studio/src/lib/runs/relay-run-events.test.ts:87` |
@@ -283,7 +313,7 @@ Upload, intake, and the typed ProjectIntent
 | data | reports a server error as not removed | `apps/studio/src/lib/storage/upload-reference-image.test.ts:165` |
 | data | reports a connection failure as not removed rather than throwing | `apps/studio/src/lib/storage/upload-reference-image.test.ts:169` |
 
-## Playwright — 12
+## Playwright — 13
 
 | Category | Test | Location |
 | --- | --- | --- |
@@ -299,6 +329,7 @@ Upload, intake, and the typed ProjectIntent
 | a11y | the intake form has no accessibility violations | `apps/studio/e2e/intake.spec.ts:272` |
 | a11y | the error state has no accessibility violations | `apps/studio/e2e/intake.spec.ts:286` |
 | a11y | the project page has no accessibility violations | `apps/studio/e2e/intake.spec.ts:304` |
+| functionality | catalog and setup fit a  | `apps/studio/e2e/intake.spec.ts:325` |
 
 ---
 

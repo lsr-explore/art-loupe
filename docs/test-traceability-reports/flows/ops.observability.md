@@ -43,10 +43,10 @@ Cost, latency, evaluation health, and corpus ingestion
 | functionality | test_a_stopped_run_records_why_it_stopped | `python/libs/metering/tests/test_recorder.py:132` |
 | functionality | test_unpriced_nodes_are_counted_rather_than_blanking_the_run | `python/libs/metering/tests/test_recorder.py:144` |
 | functionality | test_defaults_to_memory_so_tests_stay_hermetic | `python/libs/metering/tests/test_sinks.py:36` |
-| functionality | test_postgres_mode_is_opt_in | `python/libs/metering/tests/test_sinks.py:41` |
-| functionality | test_flushing_nothing_opens_no_connection | `python/libs/metering/tests/test_sinks.py:46` |
-| security | test_the_ledger_table_is_denied_to_the_api_roles_by_construction | `python/libs/metering/tests/test_sinks.py:52` |
-| functionality | test_the_sink_writes_where_the_migration_creates | `python/libs/metering/tests/test_sinks.py:71` |
+| functionality | test_postgres_mode_is_opt_in | `python/libs/metering/tests/test_sinks.py:49` |
+| functionality | test_flushing_nothing_opens_no_connection | `python/libs/metering/tests/test_sinks.py:54` |
+| security | test_the_ledger_table_is_denied_to_the_api_roles_by_construction | `python/libs/metering/tests/test_sinks.py:60` |
+| functionality | test_the_sink_writes_where_the_migration_creates | `python/libs/metering/tests/test_sinks.py:79` |
 | security | test_only_an_operator_may_read_costs | `python/services/agent/tests/test_ops_cost.py:70` |
 | functionality | test_the_window_defaults_to_seven_days_and_is_a_closed_set | `python/services/agent/tests/test_ops_cost.py:85` |
 | functionality | test_cost_is_sent_as_a_decimal_string_not_a_float | `python/services/agent/tests/test_ops_cost.py:105` |

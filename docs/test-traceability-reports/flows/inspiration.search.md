@@ -82,10 +82,10 @@ Inspiration search, provider eligibility, caching, and result controls
 | functionality | lays out a plain grid with equal rows | `packages/fascia/src/components/blocks/image-gallery.test.tsx:58` |
 | functionality | spans grid rows by measured height in grid masonry | `packages/fascia/src/components/blocks/image-gallery.test.tsx:65` |
 | functionality | wraps flexible rows | `packages/fascia/src/components/blocks/image-gallery.test.tsx:75` |
-| functionality | orders flex masonry items into columns with hidden column breaks | `packages/fascia/src/components/blocks/image-gallery.test.tsx:81` |
-| functionality | falls back to plain rows until every item is measured | `packages/fascia/src/components/blocks/image-gallery.test.tsx:90` |
-| functionality | falls back to plain rows without ResizeObserver, even when measured once | `packages/fascia/src/components/blocks/image-gallery.test.tsx:95` |
-| a11y | has no axe violations in flex masonry, breaks included | `packages/fascia/src/components/blocks/image-gallery.test.tsx:102` |
+| functionality | orders flex masonry items into columns with hidden column breaks | `packages/fascia/src/components/blocks/image-gallery.test.tsx:82` |
+| functionality | falls back to plain rows until every item is measured | `packages/fascia/src/components/blocks/image-gallery.test.tsx:91` |
+| functionality | falls back to plain rows without ResizeObserver, even when measured once | `packages/fascia/src/components/blocks/image-gallery.test.tsx:96` |
+| a11y | has no axe violations in flex masonry, breaks included | `packages/fascia/src/components/blocks/image-gallery.test.tsx:103` |
 | a11y | preserves metadata when the image fails | `packages/fascia/src/components/blocks/image-metadata-card.test.tsx:9` |
 | functionality | keeps natural proportions for masonry and a fixed frame otherwise | `packages/fascia/src/components/blocks/image-metadata-card.test.tsx:24` |
 | a11y | has a semantic caption and no axe violations | `packages/fascia/src/components/blocks/image-metadata-card.test.tsx:43` |

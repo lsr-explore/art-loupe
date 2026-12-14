@@ -12,10 +12,10 @@ Grayscale, value maps, and value-contour outlines from one pipeline
 | --- | --- |
 | **Severity** | P1 |
 | **Why** | Deterministic image processing, not model output: every plate reproduces exactly from its FR-305 recipe or it has broken. Two failures look alike from outside — a value map whose thresholds silently moved with a library version, and an outline that no longer traces the value map it claims to come from. Each is wrong analysis handed to the artist as a measurement. |
-| **Surfaces** | `python/libs/image-tools` · `python/services/agent` |
-| **Tests** | 45 (6 parametrized) |
-| **Covered** | functionality 45 |
-| **Not covered** | a11y · security · privacy · safety · data · performance |
+| **Surfaces** | `apps/studio` · `python/libs/image-tools` · `python/services/agent` |
+| **Tests** | 48 (6 parametrized) |
+| **Covered** | a11y 1 · functionality 47 |
+| **Not covered** | security · privacy · safety · data · performance |
 
 ## pytest — 45
 
@@ -65,7 +65,15 @@ Grayscale, value maps, and value-contour outlines from one pipeline
 | functionality | test_small_images_are_never_upscaled | `python/libs/image-tools/tests/test_plates.py:504` |
 | functionality | test_invalid_parameters_are_refused | `python/libs/image-tools/tests/test_plates.py:526` |
 | functionality | test_unsupported_images_are_refused | `python/libs/image-tools/tests/test_plates.py:535` |
-| functionality | test_every_artifact_cites_the_projects_original | `python/services/agent/tests/test_graph.py:156` |
+| functionality | test_every_artifact_cites_the_projects_original | `python/services/agent/tests/test_graph.py:159` |
+
+## Vitest — 3
+
+| Category | Test | Location |
+| --- | --- | --- |
+| a11y | moves focus to the heading that names the study editor | `apps/studio/src/components/project/study-editor.test.tsx:30` |
+| functionality | closes the inline editor without saving its draft | `apps/studio/src/components/project/study-editor.test.tsx:39` |
+| functionality | saves a loaded study and closes the editor | `apps/studio/src/components/project/study-editor.test.tsx:47` |
 
 ---
 

@@ -116,7 +116,7 @@
       "title": "Grayscale, value maps, and value-contour outlines from one pipeline",
       "severity": "P1",
       "rationale": "Deterministic image processing, not model output: every plate reproduces exactly from its FR-305 recipe or it has broken. Two failures look alike from outside — a value map whose thresholds silently moved with a library version, and an outline that no longer traces the value map it claims to come from. Each is wrong analysis handed to the artist as a measurement.",
-      "surfaces": ["python/libs/image-tools", "python/services/agent"]
+      "surfaces": ["apps/studio", "python/libs/image-tools", "python/services/agent"]
     },
     {
       "id": "critique.formal-analysis",
@@ -195,6 +195,20 @@
         "packages/schemas",
         "python/libs/metering"
       ]
+    },
+    {
+      "id": "practice.worksheets",
+      "title": "Drawing worksheets and monthly sketch calendars",
+      "severity": "P2",
+      "rationale": "Artists need printable exercises with complete illustrations and one prompt for each calendar day.",
+      "surfaces": ["apps/studio"]
+    },
+    {
+      "id": "practice.drawing-dice",
+      "title": "Drawing prompt generation, dice rolls and saved sets",
+      "severity": "P2",
+      "rationale": "Artists need complete sets of prompts, predictable holds and access to their saved choices.",
+      "surfaces": ["apps/studio"]
     },
     {
       "id": "inspiration.search",

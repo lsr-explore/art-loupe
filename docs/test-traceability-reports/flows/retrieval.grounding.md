@@ -13,11 +13,11 @@ Art-historical context is carried back to a real citation
 | **Severity** | P0 |
 | **Why** | A confident, ungrounded attribution is the confabulation failure mode this project exists to prevent. |
 | **Surfaces** | `apps/studio` · `python/services/agent` · `packages/schemas` |
-| **Tests** | 60 (8 parametrized) |
-| **Covered** | a11y 2 · security 8 · safety 38 · data 8 · functionality 4 |
+| **Tests** | 61 (11 parametrized) |
+| **Covered** | a11y 2 · security 8 · safety 39 · data 8 · functionality 4 |
 | **Not covered** | privacy · performance |
 
-## pytest — 38
+## pytest — 39
 
 | Category | Test | Location |
 | --- | --- | --- |
@@ -25,39 +25,40 @@ Art-historical context is carried back to a real citation
 | safety | test_failed_publication_preserves_active_corpus_and_records_failure | `python/services/agent/tests/test_learning_postgres.py:83` |
 | safety | test_database_role_failure_is_explicit | `python/services/agent/tests/test_learning_postgres.py:98` |
 | safety | test_database_write_failure_rolls_back_partial_publication | `python/services/agent/tests/test_learning_postgres.py:106` |
-| safety | test_shared_request_accepts | `python/services/agent/tests/test_learning.py:27` |
-| safety | test_shared_request_rejects | `python/services/agent/tests/test_learning.py:32` |
-| safety | test_citation_identity_and_metadata_are_resolved_from_evidence | `python/services/agent/tests/test_learning.py:37` |
-| safety | test_insufficient_evidence_cannot_contain_a_factual_answer | `python/services/agent/tests/test_learning.py:48` |
-| safety | test_epub_spine_order_preserves_headings_and_excludes_boilerplate | `python/services/agent/tests/test_learning.py:53` |
-| safety | test_chunk_tail_survives_and_overlap_does_not_cross_sections | `python/services/agent/tests/test_learning.py:61` |
-| safety | test_retrieval_prefers_specific_evidence_and_returns_no_unknown_term | `python/services/agent/tests/test_learning.py:69` |
-| safety | test_semantic_retrieval_finds_a_paraphrase_without_keyword_overlap | `python/services/agent/tests/test_learning.py:83` |
-| safety | test_screened_document_never_reaches_synthesis | `python/services/agent/tests/test_learning.py:98` |
-| safety | test_real_sdk_request_escapes_injection_and_validates_citations | `python/services/agent/tests/test_learning.py:102` |
-| safety | test_model_refusal_and_truncation_are_not_answers | `python/services/agent/tests/test_learning.py:123` |
-| safety | test_no_evidence_abstains_without_a_model_call | `python/services/agent/tests/test_learning.py:134` |
-| safety | test_embedding_response_order_and_dimensions | `python/services/agent/tests/test_learning.py:151` |
-| safety | test_corpus_tampering_and_stale_embeddings_fail_closed | `python/services/agent/tests/test_learning.py:184` |
-| safety | test_eval_retrieval_metrics_fail_for_the_wrong_passage | `python/services/agent/tests/test_learning.py:202` |
-| safety | test_offline_eval_does_not_claim_to_measure_answers | `python/services/agent/tests/test_learning.py:221` |
-| safety | test_authenticated_endpoint_rejects_other_roles | `python/services/agent/tests/test_learning.py:245` |
-| safety | test_endpoint_returns_cited_answer_with_verified_artist | `python/services/agent/tests/test_learning.py:260` |
-| safety | test_provider_verification_reports_only_authentication_metadata | `python/services/agent/tests/test_learning.py:286` |
-| safety | test_gap_explanation_cannot_smuggle_uncited_model_facts | `python/services/agent/tests/test_learning.py:314` |
-| safety | test_live_eval_preserves_retrieval_when_judge_truncates | `python/services/agent/tests/test_learning.py:338` |
-| safety | test_response_contract_rejects_shared_invalid_examples | `python/services/agent/tests/test_learning.py:387` |
-| safety | test_epub_nested_quote_is_extracted_once | `python/services/agent/tests/test_learning.py:394` |
-| safety | test_vector_rebuild_recovers_incomplete_previous_bundle | `python/services/agent/tests/test_learning.py:415` |
-| safety | test_followup_query_shares_retrieval_context | `python/services/agent/tests/test_learning.py:435` |
-| safety | test_slow_metrics_sink_does_not_block_an_answer | `python/services/agent/tests/test_learning.py:449` |
-| safety | test_response_contract_accepts_shared_defaults | `python/services/agent/tests/test_learning.py:477` |
-| safety | test_budget_stop_returns_deliberate_limit_response | `python/services/agent/tests/test_learning.py:483` |
-| safety | test_short_explicit_topic_switch_does_not_carry_old_topic | `python/services/agent/tests/test_learning.py:505` |
-| safety | test_spanish_generic_followup_keeps_topic_without_diluting_a_new_topic | `python/services/agent/tests/test_learning.py:516` |
-| safety | test_spanish_vectors_avoid_accidental_english_keyword_hits | `python/services/agent/tests/test_learning.py:527` |
-| safety | test_repeated_followups_keep_latest_explicit_subject | `python/services/agent/tests/test_learning.py:552` |
-| safety | test_subject_bearing_followups_retain_the_comparison_and_its_context | `python/services/agent/tests/test_learning.py:576` |
+| safety | test_shared_request_accepts | `python/services/agent/tests/test_learning.py:30` |
+| safety | test_shared_request_rejects | `python/services/agent/tests/test_learning.py:35` |
+| safety | test_citation_identity_and_metadata_are_resolved_from_evidence | `python/services/agent/tests/test_learning.py:40` |
+| safety | test_insufficient_evidence_cannot_contain_a_factual_answer | `python/services/agent/tests/test_learning.py:51` |
+| safety | test_epub_spine_order_preserves_headings_and_excludes_boilerplate | `python/services/agent/tests/test_learning.py:56` |
+| safety | test_chunk_tail_survives_and_overlap_does_not_cross_sections | `python/services/agent/tests/test_learning.py:64` |
+| safety | test_retrieval_prefers_specific_evidence_and_returns_no_unknown_term | `python/services/agent/tests/test_learning.py:72` |
+| safety | test_semantic_retrieval_finds_a_paraphrase_without_keyword_overlap | `python/services/agent/tests/test_learning.py:86` |
+| safety | test_screened_document_never_reaches_synthesis | `python/services/agent/tests/test_learning.py:101` |
+| safety | test_real_sdk_request_escapes_injection_and_validates_citations | `python/services/agent/tests/test_learning.py:105` |
+| safety | test_model_refusal_and_truncation_are_not_answers | `python/services/agent/tests/test_learning.py:126` |
+| safety | test_no_evidence_abstains_without_a_model_call | `python/services/agent/tests/test_learning.py:137` |
+| safety | test_embedding_response_order_and_dimensions | `python/services/agent/tests/test_learning.py:154` |
+| safety | test_corpus_tampering_and_stale_embeddings_fail_closed | `python/services/agent/tests/test_learning.py:187` |
+| safety | test_eval_retrieval_metrics_fail_for_the_wrong_passage | `python/services/agent/tests/test_learning.py:205` |
+| safety | test_offline_eval_does_not_claim_to_measure_answers | `python/services/agent/tests/test_learning.py:225` |
+| safety | test_authenticated_endpoint_rejects_other_roles | `python/services/agent/tests/test_learning.py:250` |
+| safety | test_endpoint_returns_cited_answer_with_verified_artist | `python/services/agent/tests/test_learning.py:265` |
+| safety | test_provider_verification_reports_only_authentication_metadata | `python/services/agent/tests/test_learning.py:291` |
+| safety | test_gap_explanation_cannot_smuggle_uncited_model_facts | `python/services/agent/tests/test_learning.py:319` |
+| safety | test_live_eval_preserves_retrieval_when_judge_truncates | `python/services/agent/tests/test_learning.py:344` |
+| safety | test_response_contract_rejects_shared_invalid_examples | `python/services/agent/tests/test_learning.py:402` |
+| safety | test_epub_nested_quote_is_extracted_once | `python/services/agent/tests/test_learning.py:409` |
+| safety | test_vector_rebuild_recovers_incomplete_previous_bundle | `python/services/agent/tests/test_learning.py:430` |
+| safety | test_followup_query_shares_retrieval_context | `python/services/agent/tests/test_learning.py:450` |
+| safety | test_slow_metrics_sink_does_not_block_an_answer | `python/services/agent/tests/test_learning.py:464` |
+| safety | test_response_contract_accepts_shared_defaults | `python/services/agent/tests/test_learning.py:492` |
+| safety | test_budget_stop_returns_deliberate_limit_response | `python/services/agent/tests/test_learning.py:498` |
+| safety | test_short_explicit_topic_switch_does_not_carry_old_topic | `python/services/agent/tests/test_learning.py:520` |
+| safety | test_spanish_generic_followup_keeps_topic_without_diluting_a_new_topic | `python/services/agent/tests/test_learning.py:531` |
+| safety | test_spanish_vectors_avoid_accidental_english_keyword_hits | `python/services/agent/tests/test_learning.py:542` |
+| safety | test_repeated_followups_keep_latest_explicit_subject | `python/services/agent/tests/test_learning.py:567` |
+| safety | test_subject_bearing_followups_retain_the_comparison_and_its_context | `python/services/agent/tests/test_learning.py:591` |
+| safety | test_live_eval_rejects_mock_embeddings_before_any_model_call | `python/services/agent/tests/test_learning.py:604` |
 | safety | test_a_fixture_lesson_announces_itself_wherever_it_is_cited | `python/services/agent/tests/test_lessons.py:49` |
 
 ## Vitest — 21

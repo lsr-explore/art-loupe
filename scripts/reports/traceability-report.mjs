@@ -270,14 +270,21 @@ const parsePython = (file, text, errors) => {
     const trimmed = line.trim()
     if (trimmed === '' || trimmed.startsWith('#')) continue
 
-    if (/^pytestmark\s*=/.test(trimmed) && trimmed.includes('pytest.mark.trace')) {
+    if (/^pytestmark\s*=/.test(trimmed)) {
+      // A module can combine trace with usefixtures and other marks in a list.
+      // Only parse the trace call, keeping the physical lines for diagnostics and --fix.
       const { text: full, end } = logicalLine(lines, index)
-      const inner = full.slice(full.indexOf('pytest.mark.trace(') + 'pytest.mark.trace('.length)
-      moduleTrace = mergeTrace(
-        {},
-        parseTracePairs(inner, { file, line: index + 1 }, errors),
-        index + 1,
-      )
+      const marks = full.replace(/#[^\n]*/g, '')
+      const trace = /pytest\.mark\.trace\s*\(([^)]*)\)/.exec(marks)
+      if (trace) {
+        const args = trace[1]
+        const firstLine = index + marks.slice(0, trace.index).split('\n').length
+        const pairs = parseTracePairs(args, { file, line: firstLine }, errors)
+        moduleTrace = mergeTrace({}, pairs, firstLine)
+        for (const match of args.matchAll(/\b(flow|category)\s*=/g)) {
+          moduleTrace[match[1] + 'Line'] = firstLine + args.slice(0, match.index).split('\n').length - 1
+        }
+      }
       index = end
       continue
     }
@@ -567,7 +574,7 @@ const validateEntries = (entries, catalog, errors) => {
         // suggestion at that depth so it can be pasted into `surfaces` verbatim.
         const depth = file.startsWith('python/') ? 3 : 2
         const directory = file.split('/').slice(0, depth).join('/')
-        const key = `${flow} ${directory}`
+        const key = `${flow}\0${directory}`
         if (!driftSeen.has(key)) {
           driftSeen.add(key)
           errors.push({

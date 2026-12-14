@@ -21,6 +21,7 @@ afterEach(() => {
   localStorage.clear();
 });
 
+// @trace flow=practice.drawing-dice category=functionality
 it('generates a draft, saves edits and rolls locally while retaining held faces', async () => {
   const faces = ['one', 'two', 'three', 'four', 'five', 'six'];
   const provider = vi.spyOn(globalThis, 'fetch').mockResolvedValue(
@@ -53,6 +54,7 @@ it('generates a draft, saves edits and rolls locally while retaining held faces'
   expect(provider).toHaveBeenCalledTimes(1);
 });
 
+// @trace flow=practice.drawing-dice category=data
 it('limits the library to ten sets while allowing updates and deletion', () => {
   mount();
   for (let index = 1; index <= 10; index++) {
@@ -72,6 +74,7 @@ it('limits the library to ten sets while allowing updates and deletion', () => {
   expect(screen.getByRole('combobox')).toHaveAccessibleName('Saved sets (9/10)');
 });
 
+// @trace flow=practice.drawing-dice category=data
 it('keeps the edited set downloadable when storage is full', () => {
   mount();
   vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
@@ -82,4 +85,15 @@ it('keeps the edited set downloadable when storage is full', () => {
   click('Save set');
   expect(screen.getByRole('alert')).toHaveTextContent('Download');
   expect(screen.getByRole('combobox')).toHaveValue('Clouds');
+});
+
+// @trace flow=practice.drawing-dice category=a11y
+it('exposes each hold as a toggle with a stable accessible name', () => {
+  mount();
+  const name = 'Subject: a sleepy fox';
+  const die = screen.getByRole('button', { name, pressed: false });
+  click(name);
+  expect(screen.getByRole('button', { name, pressed: true })).toBe(die);
+  click(name);
+  expect(screen.getByRole('button', { name, pressed: false })).toBe(die);
 });

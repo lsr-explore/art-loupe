@@ -21,23 +21,23 @@ Injection screening on every untrusted surface
 
 | Category | Test | Location |
 | --- | --- | --- |
-| security | test_both_detections_are_readable_when_no_policy_is_deciding | `python/libs/persistence/tests/test_screening_detections.py:72` |
-| security | test_an_artist_can_read_their_own_detection | `python/libs/persistence/tests/test_screening_detections.py:79` |
-| security | test_an_artist_can_insert_a_detection_against_their_own_project | `python/libs/persistence/tests/test_screening_detections.py:85` |
-| security | test_an_artist_cannot_read_another_artists_detections | `python/libs/persistence/tests/test_screening_detections.py:99` |
-| security | test_an_artist_cannot_write_a_detection_into_another_artists_project | `python/libs/persistence/tests/test_screening_detections.py:113` |
-| security | test_anon_reaches_nothing | `python/libs/persistence/tests/test_screening_detections.py:130` |
-| security | test_authenticated_holds_no_update_privilege | `python/libs/persistence/tests/test_screening_detections.py:141` |
-| security | test_authenticated_holds_no_delete_privilege | `python/libs/persistence/tests/test_screening_detections.py:151` |
-| security | test_authenticated_holds_the_privileges_it_needs | `python/libs/persistence/tests/test_screening_detections.py:155` |
-| security | test_an_artist_cannot_amend_their_own_detection | `python/libs/persistence/tests/test_screening_detections.py:161` |
-| security | test_an_artist_cannot_delete_their_own_detection | `python/libs/persistence/tests/test_screening_detections.py:169` |
-| security | test_deleting_the_project_takes_the_detections_with_it | `python/libs/persistence/tests/test_screening_detections.py:176` |
-| security | test_an_unknown_surface_is_refused | `python/libs/persistence/tests/test_screening_detections.py:203` |
-| security | test_every_screened_surface_is_accepted | `python/libs/persistence/tests/test_screening_detections.py:211` |
-| security | test_the_not_screened_sentinel_is_storable | `python/libs/persistence/tests/test_screening_detections.py:229` |
-| security | test_the_same_finding_cannot_be_recorded_twice | `python/libs/persistence/tests/test_screening_detections.py:246` |
-| security | test_an_unbounded_excerpt_is_refused | `python/libs/persistence/tests/test_screening_detections.py:257` |
+| security | test_both_detections_are_readable_when_no_policy_is_deciding | `python/libs/persistence/tests/test_screening_detections.py:77` |
+| security | test_an_artist_can_read_their_own_detection | `python/libs/persistence/tests/test_screening_detections.py:91` |
+| security | test_an_artist_can_insert_a_detection_against_their_own_project | `python/libs/persistence/tests/test_screening_detections.py:97` |
+| security | test_an_artist_cannot_read_another_artists_detections | `python/libs/persistence/tests/test_screening_detections.py:111` |
+| security | test_an_artist_cannot_write_a_detection_into_another_artists_project | `python/libs/persistence/tests/test_screening_detections.py:125` |
+| security | test_anon_reaches_nothing | `python/libs/persistence/tests/test_screening_detections.py:142` |
+| security | test_authenticated_holds_no_update_privilege | `python/libs/persistence/tests/test_screening_detections.py:153` |
+| security | test_authenticated_holds_no_delete_privilege | `python/libs/persistence/tests/test_screening_detections.py:163` |
+| security | test_authenticated_holds_the_privileges_it_needs | `python/libs/persistence/tests/test_screening_detections.py:167` |
+| security | test_an_artist_cannot_amend_their_own_detection | `python/libs/persistence/tests/test_screening_detections.py:173` |
+| security | test_an_artist_cannot_delete_their_own_detection | `python/libs/persistence/tests/test_screening_detections.py:181` |
+| security | test_deleting_the_project_takes_the_detections_with_it | `python/libs/persistence/tests/test_screening_detections.py:188` |
+| security | test_an_unknown_surface_is_refused | `python/libs/persistence/tests/test_screening_detections.py:215` |
+| security | test_every_screened_surface_is_accepted | `python/libs/persistence/tests/test_screening_detections.py:223` |
+| security | test_the_not_screened_sentinel_is_storable | `python/libs/persistence/tests/test_screening_detections.py:243` |
+| security | test_the_same_finding_cannot_be_recorded_twice | `python/libs/persistence/tests/test_screening_detections.py:262` |
+| security | test_an_unbounded_excerpt_is_refused | `python/libs/persistence/tests/test_screening_detections.py:273` |
 | safety | test_the_shared_corpus_reaches_the_same_verdict | `python/libs/schemas/tests/test_screening.py:52` |
 | safety | test_the_fixture_declares_the_surfaces_the_module_does | `python/libs/schemas/tests/test_screening.py:57` |
 | safety | test_every_rule_id_is_unique | `python/libs/schemas/tests/test_screening.py:62` |
@@ -54,8 +54,8 @@ Injection screening on every untrusted surface
 | safety | test_walking_a_block_reports_each_rule_once | `python/libs/schemas/tests/test_screening.py:131` |
 | safety | test_walking_survives_a_block_nested_deeper_than_it_will_walk | `python/libs/schemas/tests/test_screening.py:139` |
 | safety | test_walking_ignores_values_that_are_not_text | `python/libs/schemas/tests/test_screening.py:151` |
-| security | test_the_model_sees_figures_never_evidence_and_the_goal_only_as_data | `python/services/agent/tests/test_analyst.py:119` |
-| safety | test_the_artists_goal_travels_as_data_and_cannot_close_its_block | `python/services/agent/tests/test_routing.py:238` |
+| security | test_the_model_sees_figures_never_evidence_and_the_goal_only_as_data | `python/services/agent/tests/test_analyst.py:122` |
+| safety | test_the_artists_goal_travels_as_data_and_cannot_close_its_block | `python/services/agent/tests/test_routing.py:242` |
 
 ## Vitest — 38
 
