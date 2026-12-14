@@ -1,1 +1,5 @@
-export { WorksheetMaker as default } from '@/components/worksheets/worksheet-maker';
+import { WorksheetMaker } from '@/components/worksheets/worksheet-maker';
+
+const WorksheetsPage = () => <WorksheetMaker />;
+
+export default WorksheetsPage;

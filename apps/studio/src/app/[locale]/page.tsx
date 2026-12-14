@@ -20,6 +20,12 @@ const LandingPage = async () => {
       backdrop={<LoginBackdrop />}
     >
       <LoginSection locale={locale} />
+      <a
+        href={`/${locale}/demo`}
+        className="block rounded-lg border py-3 text-center text-sm font-medium hover:bg-muted"
+      >
+        {tl('demo')}
+      </a>
       <p className="text-center text-sm text-muted-foreground">
         {tl.rich('agreement', {
           terms: (text) => (

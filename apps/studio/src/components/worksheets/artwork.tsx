@@ -45,9 +45,9 @@ export const Illustration = ({
       height={height * scale}
       viewBox={`${left} ${top} ${width} ${height}`}
       overflow="hidden"
-      filter={mono ? 'url(#worksheet-mono)' : undefined}
     >
-      <use href={`#worksheet-image-${page}`} />
+      {/* Filter the source inside the crop. Filtering the viewport can bleed adjacent cells. */}
+      <use href={`#worksheet-image-${page}`} filter={mono ? 'url(#worksheet-mono)' : undefined} />
     </svg>
   );
 };

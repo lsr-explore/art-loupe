@@ -6,8 +6,10 @@ import { Link, usePathname } from '@/i18n/navigation';
 export const StudioNav = () => {
   const studio = useTranslations('studio');
   const path = usePathname();
+  const label = useTranslations('nav')('label');
+  if (path === '/demo') return null;
   return (
-    <nav aria-label={useTranslations('nav')('label')} className="border-b bg-card">
+    <nav aria-label={label} className="border-b bg-card">
       <div className="mx-auto flex max-w-7xl flex-wrap gap-x-4 px-4 text-sm font-medium sm:px-6 md:gap-x-8">
         {(
           [

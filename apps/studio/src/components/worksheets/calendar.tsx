@@ -7,10 +7,12 @@ export const Calendar = ({
   date,
   sheet,
   example,
+  showExamples = true,
 }: {
   date: CalendarMonth;
   sheet: Worksheet;
   example: boolean;
+  showExamples?: boolean;
 }) => {
   const locale = useLocale();
   const translate = useTranslations('worksheets');
@@ -37,7 +39,7 @@ export const Calendar = ({
       <desc>
         {sheet.studies.map((study, index) => String(index + 1) + '. ' + study.label).join(', ')}
       </desc>
-      {sheet.artwork && <ArtworkDefs artwork={sheet.artwork} />}
+      {showExamples && sheet.artwork && <ArtworkDefs artwork={sheet.artwork} />}
       <rect width="720" height={920 + extra} fill="white" />
       <text x="24" y="38" fontSize="13" letterSpacing="2">
         ART LOUPE / {translate('calendar').toUpperCase()}
@@ -78,7 +80,6 @@ export const Calendar = ({
         {Array.from({ length: rows * 7 }, (_, cell) => {
           const index = cell - offset;
           const study = sheet.studies[index];
-          const size = Math.min(78, height - 47);
           const label = study?.label ?? '';
           // Break long prompts at the space closest to the center.
           const middle = label.length / 2;
@@ -88,6 +89,9 @@ export const Calendar = ({
           );
           const lines =
             label.length > 12 && split ? [label.slice(0, split), label.slice(split + 1)] : [label];
+          // Leave room for the day number and both lines of a long prompt in six-week months.
+          const labelHeight = lines.length === 2 ? 36 : 23;
+          const size = Math.min(78, height - 18 - labelHeight);
           return (
             <g
               key={cell}
@@ -105,26 +109,32 @@ export const Calendar = ({
                   <text x="7" y="17" fontSize="13" fontWeight="bold" fill="#87502e">
                     {index + 1}
                   </text>
-                  <svg
-                    x={48 - size / 2}
-                    y={(height - size) / 2 - 6}
-                    width={size}
-                    height={size}
-                    viewBox="0 0 100 100"
-                  >
-                    {sheet.artwork ? (
-                      <Illustration artwork={sheet.artwork} index={study.cell ?? index} />
-                    ) : (
-                      <path
-                        d={study.layers[0]}
-                        stroke="#203438"
-                        strokeWidth="2.5"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        fill="none"
-                      />
-                    )}
-                  </svg>
+                  {showExamples && (
+                    <svg
+                      x={48 - size / 2}
+                      y={18 + (height - 18 - labelHeight - size) / 2}
+                      width={size}
+                      height={size}
+                      viewBox="0 0 100 100"
+                    >
+                      {sheet.artwork ? (
+                        <Illustration
+                          artwork={sheet.artwork}
+                          index={study.cell ?? index}
+                          mono={example}
+                        />
+                      ) : (
+                        <path
+                          d={study.layers[0]}
+                          stroke="#203438"
+                          strokeWidth="2.5"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          fill="none"
+                        />
+                      )}
+                    </svg>
+                  )}
                   {lines.map((line, part) => (
                     <text
                       key={part}

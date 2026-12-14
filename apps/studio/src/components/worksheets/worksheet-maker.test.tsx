@@ -49,14 +49,15 @@ it('keeps linework prompt-free, retains results on failure and adjusts practice 
     target: { value: 'steps' },
   });
   expect(screen.getByRole('textbox')).toHaveValue('Secret topic');
-  expect(container.querySelectorAll('svg[filter]')).toHaveLength(3);
-  fireEvent.click(screen.getByRole('checkbox'));
   expect(container.querySelectorAll('svg[filter]')).toHaveLength(0);
+  expect(container.querySelectorAll('svg[overflow="hidden"] > use[filter]')).toHaveLength(3);
+  fireEvent.click(screen.getByRole('checkbox'));
+  expect(container.querySelectorAll('use[filter]')).toHaveLength(0);
 });
 
 // @trace flow=practice.worksheets category=functionality
-it('shows the selected month of this year and allows a blank theme', async () => {
-  const year = new Date().getFullYear();
+it('offers December 2026 through December 2027 and sends the selected year with a blank theme', async () => {
+  vi.setSystemTime(new Date(2026, 11, 14));
   const provider = vi
     .spyOn(globalThis, 'fetch')
     .mockResolvedValue(new Response(null, { status: 503 }));
@@ -69,17 +70,42 @@ it('shows the selected month of this year and allows a blank theme', async () =>
     target: { value: 'calendar' },
   });
   const picker = screen.getByRole('combobox', { name: 'Month' });
-  expect(picker).toHaveValue(String(new Date().getMonth() + 1));
+  expect(picker).toHaveDisplayValue('December 2026');
+  expect(picker.querySelectorAll('option')).toHaveLength(13);
+  fireEvent.change(picker, { target: { value: '12' } });
+  expect(picker).toHaveDisplayValue('December 2027');
+  expect(screen.getByRole('img', { name: /December 2027/ })).toBeVisible();
   fireEvent.change(picker, { target: { value: '8' } });
-  const svg = screen.getByRole('img', { name: new RegExp('August ' + year) });
+  const svg = screen.getByRole('img', { name: /August 2027/ });
   expect(svg.querySelectorAll('use')).toHaveLength(31);
   fireEvent.click(screen.getByText('Create worksheet'));
   await screen.findByRole('alert');
   expect(JSON.parse(String(provider.mock.calls[0][1]?.body))).toMatchObject({
-    date: { year, month: 8 },
+    date: { year: 2027, month: 8 },
     topic: '',
   });
 });
+
+// @trace flow=practice.worksheets category=functionality
+it.each([
+  [2026, 10, 'December 2026'],
+  [2027, 0, 'January 2027'],
+  [2027, 1, 'February 2027'],
+  [2028, 0, 'December 2027'],
+] as const)(
+  'defaults the demo calendar to the nearest available month for %i, index %i',
+  (year, index, title) => {
+    vi.setSystemTime(new Date(year, index, 14));
+    render(
+      <NextIntlClientProvider locale="en" messages={messages}>
+        <WorksheetMaker demo />
+      </NextIntlClientProvider>,
+    );
+    fireEvent.change(screen.getByLabelText('Worksheet type'), { target: { value: 'calendar' } });
+    expect(screen.getByLabelText('Month')).toHaveDisplayValue(title);
+    expect(screen.getByRole('img')).toHaveAccessibleName(expect.stringContaining(title));
+  },
+);
 
 // @trace flow=practice.worksheets category=functionality
 it.each([200, 502])('rotates warm-ups until the request resolves with %i', async (status) => {
@@ -202,4 +228,48 @@ it('embeds the sample JPEG once in a standalone SVG download', async () => {
   expect(content).toContain('data:image/jpeg;base64,anBlZw==');
   expect(content).not.toContain('/worksheets/');
   expect(svg.querySelectorAll('use')).toHaveLength(9);
+});
+
+// @trace flow=practice.worksheets category=functionality
+it('exports prompt-only calendars without any images and restores examples locally', async () => {
+  vi.setSystemTime(new Date(2026, 11, 14));
+  const provider = vi.spyOn(globalThis, 'fetch');
+  render(
+    <NextIntlClientProvider locale="en" messages={messages}>
+      <WorksheetMaker demo />
+    </NextIntlClientProvider>,
+  );
+  fireEvent.change(screen.getByLabelText('Worksheet type'), { target: { value: 'calendar' } });
+  const toggle = screen.getByRole('checkbox', { name: 'Include example drawings' });
+  expect(toggle).toBeChecked();
+  fireEvent.click(toggle);
+  const svg = screen.getByRole('img');
+  if (!(svg instanceof SVGSVGElement)) throw new Error('Missing calendar SVG');
+  const content = await serializeSheet(svg);
+  expect(content).toContain('Snowflake');
+  expect(content).toContain('31. Snowy bridge');
+  expect(content).not.toMatch(/<image|<use|data:image/);
+  fireEvent.change(screen.getByLabelText('Month'), { target: { value: '2' } });
+  expect(toggle).not.toBeChecked();
+  expect(svg.querySelectorAll('image')).toHaveLength(0);
+  fireEvent.click(toggle);
+  expect(svg.querySelectorAll('use')).toHaveLength(28);
+  expect(provider).not.toHaveBeenCalled();
+});
+
+// @trace flow=practice.worksheets category=functionality
+it('suggests the selected month for PDF saves and restores the original tab title', () => {
+  const original = document.title;
+  const { unmount } = render(
+    <NextIntlClientProvider locale="en" messages={messages}>
+      <WorksheetMaker />
+    </NextIntlClientProvider>,
+  );
+  fireEvent.change(screen.getByLabelText('Worksheet type'), { target: { value: 'calendar' } });
+  fireEvent.change(screen.getByRole('combobox', { name: 'Month' }), { target: { value: '1' } });
+  expect(document.title).toBe('Worksheet - Jan 2027 - Art Loupe');
+  fireEvent.change(screen.getByLabelText('Worksheet type'), { target: { value: 'steps' } });
+  expect(document.title).toBe('Worksheet - Step by step - Art Loupe');
+  unmount();
+  expect(document.title).toBe(original);
 });

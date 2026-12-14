@@ -82,7 +82,7 @@ const discoverRoutes = (): string[] => {
     }
   };
 
-  // '' is the landing page (`app/[locale]/page.tsx`) — the one intentionally public path.
+  // '' is the landing page (`app/[locale]/page.tsx`) — public alongside the demo.
   walk(localeDir, '');
   return found.sort();
 };
@@ -241,7 +241,7 @@ describe('Studio middleware gate chain', () => {
   // The invariants. These restate the safety properties directly, so regenerating the
   // snapshot above cannot make a real regression pass.
 
-  it('admits no anonymous visitor to any route but the landing', async () => {
+  it('limits anonymous access to the landing and demo pages', async () => {
     const anonymous = VISITORS[0];
     const reached: string[] = [];
 
@@ -259,11 +259,7 @@ describe('Studio middleware gate chain', () => {
       }
     }
 
-    expect(
-      reached,
-      `${reached.join(', ')} rendered for an anonymous visitor. Every path but the landing ` +
-        'is artist-scoped; a route that renders without a session has left the gate.',
-    ).toEqual([]);
+    expect(reached).toEqual(['demo']);
   });
 
   it('serves the login directly and redirects anonymous page requests there', async () => {

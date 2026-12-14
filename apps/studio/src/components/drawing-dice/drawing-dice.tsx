@@ -49,18 +49,24 @@ const download = (set: NamedSet) => {
 
 const subscribe = () => () => {};
 // Read browser-only data once, after hydration, without rendering a stale starter set.
-export const DrawingDice = ({ username }: { username: string }) => {
+export const DrawingDice = ({
+  username,
+  demo = false,
+}: { username: string; demo?: false } | { demo: true; username?: never }) => {
   const locale = useLocale();
   const mounted = useSyncExternalStore(
     subscribe,
     () => true,
     () => false,
   );
-  const storageKey = 'art-loupe:drawing-dice:v1:' + encodeURIComponent(username) + ':' + locale;
-  return mounted ? <DiceStudio key={storageKey} storageKey={storageKey} /> : null;
+  const storageKey =
+    username === undefined
+      ? 'art-loupe:demo:dice:v1:' + locale
+      : 'art-loupe:drawing-dice:v1:' + encodeURIComponent(username) + ':' + locale;
+  return mounted ? <DiceStudio demo={demo} key={storageKey} storageKey={storageKey} /> : null;
 };
 
-const DiceStudio = ({ storageKey }: { storageKey: string }) => {
+const DiceStudio = ({ storageKey, demo }: { storageKey: string; demo: boolean }) => {
   const locale = useLocale();
   const translate = useTranslations('dice');
   const aiNotice = useTranslations('common')('aiNotice');
@@ -141,6 +147,7 @@ const DiceStudio = ({ storageKey }: { storageKey: string }) => {
   };
 
   const generate = async () => {
+    if (demo) return;
     setError(null);
     setBusy(true);
     try {
@@ -243,36 +250,38 @@ const DiceStudio = ({ storageKey }: { storageKey: string }) => {
       {!draft && (
         <>
           <div className="flex flex-wrap items-start justify-between gap-4">
-            <form
-              className="flex flex-1 basis-96 flex-wrap items-end gap-2"
-              onSubmit={(event) => {
-                event.preventDefault();
-                void generate();
-              }}
-            >
-              <label className="grid flex-1 basis-48 gap-1 text-sm font-medium">
-                {translate('theme')}
-                <input
-                  className="min-h-11 min-w-0 rounded-lg border bg-card px-3"
-                  value={topic}
-                  onChange={(event) => setTopic(event.target.value)}
-                  maxLength={120}
-                  required
-                  pattern=".*\S.*"
-                  placeholder={translate('example')}
-                  disabled={busy}
-                />
-              </label>
-              <button
-                className={primary}
-                disabled={busy || rolling || library.sets.length >= limit}
+            {!demo && (
+              <form
+                className="flex flex-1 basis-96 flex-wrap items-end gap-2"
+                onSubmit={(event) => {
+                  event.preventDefault();
+                  void generate();
+                }}
               >
-                <WandSparkles size={18} />
-                {busy ? translate('working') : translate('generate')}
-              </button>
-              <p className="basis-full text-xs text-muted-foreground">{translate('privacy')}</p>
-              <p className="basis-full text-xs text-muted-foreground">{aiNotice}</p>
-            </form>
+                <label className="grid flex-1 basis-48 gap-1 text-sm font-medium">
+                  {translate('theme')}
+                  <input
+                    className="min-h-11 min-w-0 rounded-lg border bg-card px-3"
+                    value={topic}
+                    onChange={(event) => setTopic(event.target.value)}
+                    maxLength={120}
+                    required
+                    pattern=".*\S.*"
+                    placeholder={translate('example')}
+                    disabled={busy}
+                  />
+                </label>
+                <button
+                  className={primary}
+                  disabled={busy || rolling || library.sets.length >= limit}
+                >
+                  <WandSparkles size={18} />
+                  {busy ? translate('working') : translate('generate')}
+                </button>
+                <p className="basis-full text-xs text-muted-foreground">{translate('privacy')}</p>
+                <p className="basis-full text-xs text-muted-foreground">{aiNotice}</p>
+              </form>
+            )}
             <div className="flex flex-wrap items-end gap-2">
               <label className="grid min-w-0 gap-1 text-sm font-medium">
                 {translate('library', { count: library.sets.length })}

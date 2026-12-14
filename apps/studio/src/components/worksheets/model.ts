@@ -22,7 +22,11 @@ export interface CalendarMonth {
 }
 export const daysInMonth = ({ year, month }: CalendarMonth) =>
   new Date(Date.UTC(year, month, 0)).getUTCDate();
-export const monthTitle = ({ year, month }: CalendarMonth, locale: string) =>
-  new Intl.DateTimeFormat(locale, { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(
+export const monthTitle = (
+  { year, month }: CalendarMonth,
+  locale: string,
+  width: 'long' | 'short' = 'long',
+) =>
+  new Intl.DateTimeFormat(locale, { month: width, year: 'numeric', timeZone: 'UTC' }).format(
     Date.UTC(year, month - 1, 1),
   );
