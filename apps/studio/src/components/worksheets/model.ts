@@ -1,6 +1,13 @@
 export const formats = ['sketches', 'linework', 'steps', 'calendar'] as const;
 export type Format = (typeof formats)[number];
+export interface Artwork {
+  edges?: { vertical: number[]; horizontal: number[] }[];
+  columns: number;
+  rows: number;
+  images: string[];
+}
 export interface Worksheet {
+  artwork?: Artwork;
   curated?: boolean;
   title: string;
   tip: string;

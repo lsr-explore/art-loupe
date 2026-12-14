@@ -14,6 +14,10 @@
   },
   "worksheets": {
     "title": "Hojas de dibujo",
+    "style": "Estilo de ilustración",
+    "imageStyle": "Ilustraciones con IA · GPT Image 2.5 Flare",
+    "vectorStyle": "Dibujo vectorial",
+    "imageCost": "Usa {count, plural, one {una solicitud de imagen de pago} other {# solicitudes de imagen de pago}} por hoja, además de la planificación. Puede tardar unos minutos.",
     "format": "Tipo de hoja",
     "calendar": "Calendario de dibujo",
     "month": "Mes",

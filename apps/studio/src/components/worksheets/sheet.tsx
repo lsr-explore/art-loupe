@@ -1,5 +1,6 @@
 import { useTranslations } from 'next-intl';
 
+import { ArtworkDefs, Illustration } from './artwork';
 import type { Format, Worksheet } from './model';
 
 export const Sheet = ({
@@ -16,6 +17,7 @@ export const Sheet = ({
   example: boolean;
 }) => {
   const translate = useTranslations('worksheets');
+  const { artwork } = sheet;
   const steps = format === 'steps';
   const lines = format === 'linework';
   return (
@@ -30,6 +32,7 @@ export const Sheet = ({
       fill="#222e32"
     >
       <title>{sheet.title}</title>
+      {artwork && <ArtworkDefs artwork={artwork} />}
       <rect width="720" height="920" fill="white" />
       <text x="36" y="46" fontSize="14" letterSpacing="2">
         ART LOUPE / {translate(format).toUpperCase()}
@@ -63,17 +66,23 @@ export const Sheet = ({
               <text y="16" fontSize="16">
                 {label}
               </text>
-              {Array.from({ length: boxes ? 10 : 20 }, (_, part) => (
-                <path
-                  key={part}
-                  transform={`translate(${(part % (boxes ? 5 : 10)) * 64 + 10} ${22 + Math.floor(part / (boxes ? 5 : 10)) * 40}) scale(.42)`}
-                  d={layers[0]}
-                  fill="none"
-                  stroke="#222e32"
-                  strokeWidth="3"
-                  strokeLinecap="round"
-                />
-              ))}
+              {artwork
+                ? Array.from({ length: boxes ? 3 : 6 }, (_, part) => (
+                    <g key={part} transform={`translate(${part * 106 + 8} 18) scale(.92)`}>
+                      <Illustration artwork={artwork} index={index} />
+                    </g>
+                  ))
+                : Array.from({ length: boxes ? 10 : 20 }, (_, part) => (
+                    <path
+                      key={part}
+                      transform={`translate(${(part % (boxes ? 5 : 10)) * 64 + 10} ${22 + Math.floor(part / (boxes ? 5 : 10)) * 40}) scale(.42)`}
+                      d={layers[0]}
+                      fill="none"
+                      stroke="#222e32"
+                      strokeWidth="3"
+                      strokeLinecap="round"
+                    />
+                  ))}
               {boxes && (
                 <rect x="332" y="12" width="316" height="91" fill="none" stroke="#a1a9ad" rx="4" />
               )}
@@ -84,7 +93,7 @@ export const Sheet = ({
             key={index}
             transform={`translate(${36 + (steps ? 0 : index % 3) * 216} ${steps ? 204 + index * 215 : 179 + Math.floor(index / 3) * 224})`}
           >
-            {layers.map((_, stage) => (
+            {Array.from({ length: steps ? 3 : 1 }, (_, stage) => (
               <g
                 key={stage}
                 transform={`translate(${24 + stage * 216} 0) scale(1.68)`}
@@ -94,17 +103,27 @@ export const Sheet = ({
                 strokeWidth="1.45"
                 fill="none"
               >
-                {layers.slice(0, stage + 1).map((path, part) => (
-                  <path
-                    key={part}
-                    d={path}
-                    fill={
-                      color && stage === 2 && part === 0
-                        ? ['#a9cfb3', '#efc18e', '#f19a89'][index]
-                        : 'none'
-                    }
+                {artwork ? (
+                  <Illustration
+                    artwork={artwork}
+                    index={steps ? index * 3 + stage : index}
+                    mono={steps && !color && stage === 2}
                   />
-                ))}
+                ) : (
+                  layers
+                    .slice(0, stage + 1)
+                    .map((path, part) => (
+                      <path
+                        key={part}
+                        d={path}
+                        fill={
+                          color && stage === 2 && part === 0
+                            ? ['#a9cfb3', '#efc18e', '#f19a89'][index]
+                            : 'none'
+                        }
+                      />
+                    ))
+                )}
                 {stage > 0 && <path d="M-20 50H-8L-12 46 M-8 50L-12 54" stroke="#86979c" />}
               </g>
             ))}

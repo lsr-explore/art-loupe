@@ -4,10 +4,15 @@ The artist-facing **critique and studio companion** — structured formal analys
 the artist supplies, alignment critique against their stated goal, palette and value
 studies, and session planning. Every art-historical claim carries a citation.
 
-**The system never generates imagery.** It reasons about work the artist made.
+## Drawing worksheets
 
-> Currently a scaffold: the shell, the acknowledgement gate, sign-in, and a placeholder
-> home. The critique workflows build out from here.
+The signed-in worksheet page is the only surface that can generate practice imagery.
+It sends text to OpenAI and keeps illustrations out of project analysis and critique.
+Set `OPENAI_API_KEY_FILE` to a readable key file or set `OPENAI_API_KEY` directly.
+
+AI illustrations use one planning request and one GPT Image 2.5 Flare request
+(two image requests for calendars). Vector line art uses text models only.
+These direct Studio requests are outside the Operations agent ledger.
 
 ## Run
 

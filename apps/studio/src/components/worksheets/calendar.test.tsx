@@ -26,3 +26,26 @@ it.each([
   );
   expect(screen.getByRole('img').querySelectorAll('path')).toHaveLength(count);
 });
+
+it('embeds the two image sheets once and assigns day 17 to the second sheet', () => {
+  const date = { year: 2026, month: 12 };
+  const artwork = {
+    columns: 4,
+    rows: 4,
+    images: ['data:image/jpeg;base64,one', 'data:image/jpeg;base64,two'],
+  };
+  const sheet = { ...calendarSample(date, false), artwork };
+  render(
+    <NextIntlClientProvider locale="en" messages={messages}>
+      <Calendar date={date} sheet={sheet} example={false} />
+    </NextIntlClientProvider>,
+  );
+  const calendar = screen.getByRole('img');
+  expect(calendar.querySelectorAll('image')).toHaveLength(2);
+  expect(calendar.querySelectorAll('use')).toHaveLength(31);
+  expect(calendar.querySelectorAll('use')[16]).toHaveAttribute('href', '#worksheet-image-1');
+  expect(calendar.querySelectorAll('use')[16].parentElement).toHaveAttribute(
+    'viewBox',
+    '0 0 100 100',
+  );
+});

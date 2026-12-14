@@ -158,3 +158,67 @@ it.each([
     expect(provider).toHaveBeenCalledTimes(1);
   },
 );
+
+const imageRequest = (format: string) =>
+  new Request('https://studio.test/api/worksheets', {
+    method: 'POST',
+    headers: { origin: 'https://studio.test' },
+    body: JSON.stringify({
+      format,
+      topic: 'birds',
+      locale: 'en',
+      images: true,
+      ...(format === 'calendar' ? { date: { month: 12, year: new Date().getFullYear() } } : {}),
+    }),
+  });
+it.each([
+  { format: 'calendar', count: 31, pages: 2, columns: 4 },
+  { format: 'sketches', count: 9, pages: 1, columns: 3 },
+  { format: 'steps', count: 3, pages: 1, columns: 3 },
+  { format: 'linework', count: 6, pages: 1, columns: 2 },
+])(
+  'plans and illustrates $format with bounded image calls',
+  async ({ format, count, pages, columns }) => {
+    session.mockResolvedValue({ role: 'artist', username: 'illustrated-' + format });
+    const labels = Array.from({ length: count }, (_, index) => 'Bird ' + (index + 1));
+    const provider = vi
+      .spyOn(globalThis, 'fetch')
+      .mockResolvedValueOnce(answer({ title: 'Birds', tip: 'Try contour lines.', labels }));
+    for (let page = 0; page < pages; page++) {
+      provider.mockResolvedValueOnce(
+        Response.json({
+          data: [{ b64_json: Buffer.from([255, 216, page, 255, 217]).toString('base64') }],
+        }),
+      );
+    }
+    const result = await POST(imageRequest(format));
+    expect(result.status).toBe(200);
+    expect(result.headers.get('cache-control')).toContain('no-store');
+    expect(await result.json()).toMatchObject({
+      title: 'Birds',
+      studies: labels.map((label) => ({ label, layers: [] })),
+      artwork: {
+        columns,
+        images: Array(pages).fill(expect.stringMatching(/^data:image\/jpeg;base64,/)),
+      },
+    });
+    expect(provider).toHaveBeenCalledTimes(1 + pages);
+    for (const [index, call] of provider.mock.calls.slice(1).entries()) {
+      expect(call[0]).toBe('https://api.openai.com/v1/images/generations');
+      expect(JSON.parse(String(call[1]?.body))).toMatchObject({
+        model: 'gpt-image-2.5-flare',
+        n: 1,
+        prompt: expect.stringContaining(labels[index * 16]),
+      });
+    }
+  },
+);
+it('rejects malformed image responses without leaking provider content', async () => {
+  session.mockResolvedValue({ role: 'artist', username: 'invalid-image' });
+  vi.spyOn(globalThis, 'fetch')
+    .mockResolvedValueOnce(answer({ title: 'Birds', tip: 'Tip', labels: ['Owl', 'Finch', 'Duck'] }))
+    .mockResolvedValueOnce(Response.json({ data: [{ b64_json: 'PHN2Zy8+' }] }));
+  const result = await POST(imageRequest('steps'));
+  expect(result.status).toBe(502);
+  expect(await result.text()).not.toContain('PHN2');
+});

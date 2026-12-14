@@ -1,5 +1,9 @@
 # Where generated imagery is allowed, and where it is not
 
+**Worksheet exception (2026-12-13).** The standalone Studio worksheet generator
+may create labelled practice illustrations from text through OpenAI. The boundaries
+below continue to apply to reference photos, analysis, critique and agent workflows.
+
 **Design note, not a decision record.** The direction is chosen — generated imagery may be a
 labelled alternative, never the measured source — but it is not settled enough to commit to an
 ADR, and nothing here has been applied to `requirements.md`. When it settles, this becomes one.

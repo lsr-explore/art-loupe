@@ -21,7 +21,9 @@ it('allows an editable random topic, keeps the last result on failure and adjust
       <WorksheetMaker />
     </NextIntlClientProvider>,
   );
-  fireEvent.change(screen.getByRole('combobox'), { target: { value: 'linework' } });
+  fireEvent.change(screen.getByRole('combobox', { name: 'Worksheet type' }), {
+    target: { value: 'linework' },
+  });
   fireEvent.click(screen.getByText('Random topic'));
   expect(screen.getByRole('textbox')).not.toHaveValue('');
   fireEvent.change(screen.getByRole('textbox'), { target: { value: 'Reeds' } });
@@ -35,7 +37,9 @@ it('allows an editable random topic, keeps the last result on failure and adjust
   fireEvent.click(screen.getByText('Create worksheet'));
   await screen.findByRole('alert');
   expect(screen.getByRole('img', { name: 'Reeds' })).toBeInTheDocument();
-  fireEvent.change(screen.getByRole('combobox'), { target: { value: 'steps' } });
+  fireEvent.change(screen.getByRole('combobox', { name: 'Worksheet type' }), {
+    target: { value: 'steps' },
+  });
   fireEvent.click(screen.getByRole('checkbox'));
   expect(container.querySelectorAll('path[fill^="#"]')).toHaveLength(3);
 });
@@ -50,7 +54,9 @@ it('shows the selected month of this year and allows a blank theme', async () =>
       <WorksheetMaker />
     </NextIntlClientProvider>,
   );
-  fireEvent.change(screen.getByRole('combobox'), { target: { value: 'calendar' } });
+  fireEvent.change(screen.getByRole('combobox', { name: 'Worksheet type' }), {
+    target: { value: 'calendar' },
+  });
   const picker = screen.getByRole('combobox', { name: 'Month' });
   expect(picker).toHaveValue(String(new Date().getMonth() + 1));
   fireEvent.change(picker, { target: { value: '8' } });

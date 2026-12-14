@@ -1,5 +1,6 @@
 import { useLocale, useTranslations } from 'next-intl';
 
+import { ArtworkDefs, Illustration } from './artwork';
 import { daysInMonth, monthTitle, type CalendarMonth, type Worksheet } from './model';
 
 export const Calendar = ({
@@ -34,6 +35,7 @@ export const Calendar = ({
       <desc>
         {sheet.studies.map((study, index) => String(index + 1) + '. ' + study.label).join(', ')}
       </desc>
+      {sheet.artwork && <ArtworkDefs artwork={sheet.artwork} />}
       <rect width="720" height="920" fill="white" />
       <text x="24" y="38" fontSize="13" letterSpacing="2">
         ART LOUPE / {translate('calendar').toUpperCase()}
@@ -100,14 +102,18 @@ export const Calendar = ({
                   height={size}
                   viewBox="0 0 100 100"
                 >
-                  <path
-                    d={study.layers[0]}
-                    stroke="#203438"
-                    strokeWidth="2.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    fill="none"
-                  />
+                  {sheet.artwork ? (
+                    <Illustration artwork={sheet.artwork} index={index} />
+                  ) : (
+                    <path
+                      d={study.layers[0]}
+                      stroke="#203438"
+                      strokeWidth="2.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      fill="none"
+                    />
+                  )}
                 </svg>
                 {lines.map((line, part) => (
                   <text

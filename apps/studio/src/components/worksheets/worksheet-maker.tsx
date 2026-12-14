@@ -5,6 +5,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 
 import { Calendar } from './calendar';
 import { calendarSample } from './calendar-sample';
+import { locateDrawings } from './grid';
 import { formats, monthTitle, type Format, type Worksheet } from './model';
 import { sample } from './samples';
 import { Sheet } from './sheet';
@@ -49,6 +50,7 @@ export const WorksheetMaker = () => {
   const calendar = format === 'calendar';
   const resultKey = calendar ? monthTitle(date, locale) : format;
   const [topic, setTopic] = useState('');
+  const [images, setImages] = useState(true);
   const [color, setColor] = useState(false);
   const [boxes, setBoxes] = useState(true);
   const [results, setResults] = useState<Record<string, Worksheet>>({});
@@ -86,6 +88,7 @@ export const WorksheetMaker = () => {
         body: JSON.stringify({
           format,
           topic: topic.trim(),
+          images,
           locale,
           ...(calendar ? { date } : {}),
         }),
@@ -105,6 +108,7 @@ export const WorksheetMaker = () => {
         return;
       }
       const sheet = (await response.json()) as Worksheet;
+      if (sheet.artwork) sheet.artwork.edges = await locateDrawings(sheet.artwork);
       setResults((prev) => ({ ...prev, [resultKey]: sheet }));
     } catch {
       setError(translate('failed'));
@@ -116,12 +120,14 @@ export const WorksheetMaker = () => {
     const svg = paper.current?.querySelector('svg');
     if (!svg) return;
     const link = document.createElement('a');
-    link.href =
-      'data:image/svg+xml;charset=utf-8,' +
-      encodeURIComponent(new XMLSerializer().serializeToString(svg));
+    const url = URL.createObjectURL(
+      new Blob([new XMLSerializer().serializeToString(svg)], { type: 'image/svg+xml' }),
+    );
+    link.href = url;
     link.download =
       'art-loupe-' + format + (calendar ? '-' + date.year + '-' + month : '') + '.svg';
     link.click();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
   return (
     <div className={styles.maker}>
@@ -177,6 +183,17 @@ export const WorksheetMaker = () => {
             <Shuffle size={16} />
             {translate('random')}
           </button>
+          <label>
+            {translate('style')}
+            <select
+              value={images ? 'image' : 'vector'}
+              onChange={(event) => setImages(event.target.value === 'image')}
+            >
+              <option value="image">{translate('imageStyle')}</option>
+              <option value="vector">{translate('vectorStyle')}</option>
+            </select>
+          </label>
+          {images && <small>{translate('imageCost', { count: calendar ? 2 : 1 })}</small>}
           {format === 'linework' && (
             <label>
               <input

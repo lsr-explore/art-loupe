@@ -14,6 +14,10 @@
   },
   "worksheets": {
     "title": "Drawing worksheets",
+    "style": "Illustration style",
+    "imageStyle": "AI illustrations · GPT Image 2.5 Flare",
+    "vectorStyle": "Vector line art",
+    "imageCost": "Uses {count, plural, one {one paid image request} other {# paid image requests}} per worksheet, plus prompt planning. Allow a few minutes.",
     "format": "Worksheet type",
     "calendar": "Monthly sketch calendar",
     "month": "Month",
