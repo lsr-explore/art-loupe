@@ -29,7 +29,10 @@ from artloupe.agent.routing import direct
 from artloupe.metering.pricing import price_for
 from artloupe.schemas import TOOLS, RoutingDecision, ToolDeclination
 
-pytestmark = pytest.mark.trace(flow="intake.project-intent", category="functionality")
+pytestmark = [
+    pytest.mark.trace(flow="intake.project-intent", category="functionality"),
+    pytest.mark.usefixtures("recorded_anthropic"),
+]
 
 
 @pytest.fixture
@@ -213,6 +216,7 @@ async def test_the_request_asks_for_a_structured_decision_with_fallbacks_on(
 @pytest.mark.usefixtures("usage")
 async def test_the_model_id_is_configuration(monkeypatch: pytest.MonkeyPatch) -> None:
     """An eval compares models by changing a setting, not the code."""
+    monkeypatch.delenv("AI_MODEL_DIRECTOR")
     monkeypatch.setenv("ARTLOUPE_DIRECTOR_MODEL", "claude-sonnet-5")
     director = RecordedDirector(director_reply(PORTRAIT_DECISION, model="claude-sonnet-5"))
 

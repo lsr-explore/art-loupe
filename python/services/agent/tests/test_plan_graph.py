@@ -30,7 +30,10 @@ from artloupe.agent.resources import RunResources
 from artloupe.agent.runtime import RunOutcome, execute_run
 from artloupe.metering import InMemoryMetricsSink, RunGuards
 
-pytestmark = pytest.mark.trace(flow="plan.critique", category="functionality")
+pytestmark = [
+    pytest.mark.trace(flow="plan.critique", category="functionality"),
+    pytest.mark.usefixtures("recorded_anthropic"),
+]
 
 GENEROUS = RunGuards(
     recursion_limit=25, node_visit_limit=10, wall_clock_seconds=60.0, token_ceiling=1_000_000

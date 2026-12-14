@@ -262,7 +262,7 @@ const STATUS_MESSAGE: Record<number, string> = {
   502: 'unavailable',
 };
 
-export const IntakeForm = () => {
+export const IntakeForm = ({ tool = '' }: { tool?: string }) => {
   const ti = useTranslations('intake');
   const router = useRouter();
   const [errors, setErrors] = useState<IntakeError[]>([]);
@@ -348,7 +348,17 @@ export const IntakeForm = () => {
 
       // `submitting` stays true through the navigation, so the button cannot be pressed twice
       // while the next route loads and a second project cannot be created by an impatient click.
-      router.push(`/projects/${created.projectId}`);
+      // A successful upload starts exactly one run, even if React remounts the project.
+      try {
+        await fetch('/api/projects/' + encodeURIComponent(created.projectId) + '/runs', {
+          method: 'POST',
+        });
+      } catch {
+        // The saved project still opens with a manual start button.
+      }
+      router.push(
+        `/projects/${created.projectId}${tool ? '?tool=' + encodeURIComponent(tool) : ''}`,
+      );
       return;
     }
 
@@ -388,10 +398,11 @@ export const IntakeForm = () => {
   };
 
   return (
-    <form onSubmit={submit} noValidate className="flex max-w-2xl flex-col gap-6">
+    <form onSubmit={submit} noValidate className="grid gap-6 lg:grid-cols-2 lg:items-start">
       {errors.length > 0 ? (
         <div
           ref={summaryRef}
+          style={{ gridColumn: '1 / -1' }}
           role="alert"
           tabIndex={-1}
           aria-labelledby="intake-error-summary-title"
@@ -422,7 +433,7 @@ export const IntakeForm = () => {
         </div>
       ) : null}
 
-      <div className="flex flex-col gap-1.5">
+      <div className="flex min-w-0 flex-col gap-3 lg:sticky lg:top-6">
         <Label id="intake-file-label" htmlFor={FIELD.file}>
           {ti('fileLabel')}
         </Label>
@@ -443,128 +454,130 @@ export const IntakeForm = () => {
         {fieldError(FIELD.file)}
       </div>
 
-      <div className="flex flex-col gap-1.5">
-        <Label htmlFor={FIELD.medium}>{ti('mediumLabel')}</Label>
-        <Select
-          id={FIELD.medium}
-          name="medium"
-          defaultValue=""
-          aria-describedby={describedBy(FIELD.medium)}
-          aria-invalid={errorFor(FIELD.medium) !== undefined}
-        >
-          <option value="" disabled>
-            {ti('mediumPlaceholder')}
-          </option>
-          {MEDIA.map((medium) => (
-            <option key={medium} value={medium}>
-              {ti(`media.${medium}`)}
+      <div className="grid min-w-0 gap-5 rounded-xl border bg-card p-5">
+        <div className="flex flex-col gap-1.5">
+          <Label htmlFor={FIELD.medium}>{ti('mediumLabel')}</Label>
+          <Select
+            id={FIELD.medium}
+            name="medium"
+            defaultValue=""
+            aria-describedby={describedBy(FIELD.medium)}
+            aria-invalid={errorFor(FIELD.medium) !== undefined}
+          >
+            <option value="" disabled>
+              {ti('mediumPlaceholder')}
             </option>
-          ))}
-        </Select>
-        {fieldError(FIELD.medium)}
-      </div>
-
-      <div className="flex flex-col gap-1.5">
-        <Label htmlFor={FIELD.time}>{ti('timeLabel')}</Label>
-        <p id="intake-time-hint" className="text-sm text-muted-foreground">
-          {ti('timeHint')}
-        </p>
-        <Input
-          id={FIELD.time}
-          name="time_budget_minutes"
-          type="number"
-          inputMode="numeric"
-          min={1}
-          step={15}
-          className="max-w-40"
-          aria-describedby={describedBy(FIELD.time, 'intake-time-hint')}
-          aria-invalid={errorFor(FIELD.time) !== undefined}
-        />
-        {fieldError(FIELD.time)}
-      </div>
-
-      <fieldset className="flex flex-col gap-1.5 border-0 p-0">
-        <legend className="text-sm font-medium">{ti('supportLegend')}</legend>
-        <p id="intake-support-hint" className="text-sm text-muted-foreground">
-          {ti('supportHint')}
-        </p>
-        <div className="flex flex-wrap items-end gap-3">
-          <div className="flex flex-col gap-1.5">
-            <Label htmlFor={FIELD.supportWidth}>{ti('supportWidthLabel')}</Label>
-            <Input
-              id={FIELD.supportWidth}
-              name="support_width"
-              type="number"
-              inputMode="decimal"
-              min={0}
-              step="any"
-              className="w-28"
-              aria-describedby={describedBy(FIELD.supportWidth, 'intake-support-hint')}
-              aria-invalid={errorFor(FIELD.supportWidth) !== undefined}
-            />
-          </div>
-          <div className="flex flex-col gap-1.5">
-            <Label htmlFor={FIELD.supportHeight}>{ti('supportHeightLabel')}</Label>
-            <Input
-              id={FIELD.supportHeight}
-              name="support_height"
-              type="number"
-              inputMode="decimal"
-              min={0}
-              step="any"
-              className="w-28"
-              aria-describedby={describedBy(FIELD.supportHeight, 'intake-support-hint')}
-              aria-invalid={errorFor(FIELD.supportHeight) !== undefined}
-            />
-          </div>
-          <div className="flex w-32 flex-col gap-1.5">
-            <Label htmlFor={FIELD.supportUnits}>{ti('supportUnitsLabel')}</Label>
-            <Select id={FIELD.supportUnits} name="support_units" defaultValue="in">
-              <option value="in">{ti('units.in')}</option>
-              <option value="mm">{ti('units.mm')}</option>
-            </Select>
-          </div>
+            {MEDIA.map((medium) => (
+              <option key={medium} value={medium}>
+                {ti(`media.${medium}`)}
+              </option>
+            ))}
+          </Select>
+          {fieldError(FIELD.medium)}
         </div>
-        {fieldError(FIELD.supportWidth)}
-        {fieldError(FIELD.supportHeight)}
-      </fieldset>
 
-      <div className="flex flex-col gap-1.5">
-        <Label htmlFor={FIELD.skill}>{ti('skillLabel')}</Label>
-        <Select
-          id={FIELD.skill}
-          name="skill_level"
-          defaultValue="intermediate"
-          className="max-w-60"
-        >
-          {SKILL_LEVELS.map((level) => (
-            <option key={level} value={level}>
-              {ti(`skills.${level}`)}
-            </option>
-          ))}
-        </Select>
-      </div>
+        <div className="flex flex-col gap-1.5">
+          <Label htmlFor={FIELD.time}>{ti('timeLabel')}</Label>
+          <p id="intake-time-hint" className="text-sm text-muted-foreground">
+            {ti('timeHint')}
+          </p>
+          <Input
+            id={FIELD.time}
+            name="time_budget_minutes"
+            type="number"
+            inputMode="numeric"
+            min={1}
+            step={15}
+            className="max-w-40"
+            aria-describedby={describedBy(FIELD.time, 'intake-time-hint')}
+            aria-invalid={errorFor(FIELD.time) !== undefined}
+          />
+          {fieldError(FIELD.time)}
+        </div>
 
-      <div className="flex flex-col gap-1.5">
-        <Label htmlFor={FIELD.goal}>{ti('goalLabel')}</Label>
-        <p id="intake-goal-hint" className="text-sm text-muted-foreground">
-          {ti('goalHint')}
-        </p>
-        <Textarea
-          id={FIELD.goal}
-          name="goal"
-          rows={3}
-          maxLength={MAX_GOAL_LENGTH}
-          aria-describedby={describedBy(FIELD.goal, 'intake-goal-hint')}
-          aria-invalid={errorFor(FIELD.goal) !== undefined}
-        />
-        {fieldError(FIELD.goal)}
-      </div>
+        <fieldset className="flex flex-col gap-1.5 border-0 p-0">
+          <legend className="text-sm font-medium">{ti('supportLegend')}</legend>
+          <p id="intake-support-hint" className="text-sm text-muted-foreground">
+            {ti('supportHint')}
+          </p>
+          <div className="flex flex-wrap items-end gap-3">
+            <div className="flex flex-col gap-1.5">
+              <Label htmlFor={FIELD.supportWidth}>{ti('supportWidthLabel')}</Label>
+              <Input
+                id={FIELD.supportWidth}
+                name="support_width"
+                type="number"
+                inputMode="decimal"
+                min={0}
+                step="any"
+                className="w-28"
+                aria-describedby={describedBy(FIELD.supportWidth, 'intake-support-hint')}
+                aria-invalid={errorFor(FIELD.supportWidth) !== undefined}
+              />
+            </div>
+            <div className="flex flex-col gap-1.5">
+              <Label htmlFor={FIELD.supportHeight}>{ti('supportHeightLabel')}</Label>
+              <Input
+                id={FIELD.supportHeight}
+                name="support_height"
+                type="number"
+                inputMode="decimal"
+                min={0}
+                step="any"
+                className="w-28"
+                aria-describedby={describedBy(FIELD.supportHeight, 'intake-support-hint')}
+                aria-invalid={errorFor(FIELD.supportHeight) !== undefined}
+              />
+            </div>
+            <div className="flex w-32 flex-col gap-1.5">
+              <Label htmlFor={FIELD.supportUnits}>{ti('supportUnitsLabel')}</Label>
+              <Select id={FIELD.supportUnits} name="support_units" defaultValue="in">
+                <option value="in">{ti('units.in')}</option>
+                <option value="mm">{ti('units.mm')}</option>
+              </Select>
+            </div>
+          </div>
+          {fieldError(FIELD.supportWidth)}
+          {fieldError(FIELD.supportHeight)}
+        </fieldset>
 
-      <div>
-        <Button type="submit" disabled={submitting}>
-          {submitting ? ti('submitting') : ti('submit')}
-        </Button>
+        <div className="flex flex-col gap-1.5">
+          <Label htmlFor={FIELD.skill}>{ti('skillLabel')}</Label>
+          <Select
+            id={FIELD.skill}
+            name="skill_level"
+            defaultValue="intermediate"
+            className="max-w-60"
+          >
+            {SKILL_LEVELS.map((level) => (
+              <option key={level} value={level}>
+                {ti(`skills.${level}`)}
+              </option>
+            ))}
+          </Select>
+        </div>
+
+        <div className="flex flex-col gap-1.5">
+          <Label htmlFor={FIELD.goal}>{ti('goalLabel')}</Label>
+          <p id="intake-goal-hint" className="text-sm text-muted-foreground">
+            {ti('goalHint')}
+          </p>
+          <Textarea
+            id={FIELD.goal}
+            name="goal"
+            rows={3}
+            maxLength={MAX_GOAL_LENGTH}
+            aria-describedby={describedBy(FIELD.goal, 'intake-goal-hint')}
+            aria-invalid={errorFor(FIELD.goal) !== undefined}
+          />
+          {fieldError(FIELD.goal)}
+        </div>
+
+        <div>
+          <Button type="submit" disabled={submitting}>
+            {submitting ? ti('submitting') : ti('submit')}
+          </Button>
+        </div>
       </div>
     </form>
   );

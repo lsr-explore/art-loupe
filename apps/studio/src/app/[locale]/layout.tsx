@@ -10,6 +10,7 @@ import { Geist, Geist_Mono } from 'next/font/google';
 import { notFound } from 'next/navigation';
 
 import { LanguageToggle } from '@/components/layout/language-toggle';
+import { StudioNav } from '@/components/layout/studio-nav';
 import { env } from '@/env';
 import { Link } from '@/i18n/navigation';
 
@@ -83,6 +84,7 @@ const LocaleLayout = async ({ children, params }: LocaleLayoutProps) => {
         >
           <NextIntlClientProvider messages={messages}>
             <AppShell
+              headerRowClassName="max-w-7xl sm:px-6"
               // "Companion sections" beats the shared "Sections" when the surface
               // has a name of its own; the shell takes labels as props precisely so
               // an app can be more specific than the default.
@@ -106,6 +108,7 @@ const LocaleLayout = async ({ children, params }: LocaleLayoutProps) => {
                 ) : null
               }
             >
+              {session ? <StudioNav /> : null}
               {children}
             </AppShell>
           </NextIntlClientProvider>

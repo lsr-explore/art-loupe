@@ -98,3 +98,10 @@ def block_external_model_network(monkeypatch):
     monkeypatch.setattr(socket.socket, "connect", checked_connect)
     monkeypatch.setattr(socket.socket, "connect_ex", checked_connect_ex)
     monkeypatch.setattr(socket, "getaddrinfo", checked_resolve)
+
+
+@pytest.fixture
+def recorded_anthropic(monkeypatch):
+    """Use the original wire format for suites with recorded Claude responses."""
+    for task in ("DIRECTOR", "ANALYST", "PLANNER", "CRITIC", "LEARNING_ANSWER", "LEARNING_JUDGE"):
+        monkeypatch.setenv("AI_MODEL_" + task, "anthropic-current")

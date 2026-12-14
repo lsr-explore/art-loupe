@@ -12,7 +12,10 @@ from agent_support import FINDINGS, LESSONS, RecordedDirector, claim, director_r
 from artloupe.agent.planner import PlanDraft, PlanningFailed, ask_planner, resolve_plan
 from artloupe.schemas import CriticVerdict
 
-pytestmark = pytest.mark.trace(flow="plan.synthesis", category="functionality")
+pytestmark = [
+    pytest.mark.trace(flow="plan.synthesis", category="functionality"),
+    pytest.mark.usefixtures("recorded_anthropic"),
+]
 
 
 def draft(**changes: Any) -> PlanDraft:

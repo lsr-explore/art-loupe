@@ -60,6 +60,17 @@
         "embeddings"
       ],
       "dimensions": 1536
+    },
+    "openai-text": {
+      "provider": "openai",
+      "model": "gpt-5.4",
+      "capabilities": [
+        "structured-text",
+        "streaming"
+      ],
+      "credential": "openai",
+      "endpoint": "https://api.openai.com",
+      "max_output_tokens": 16000
     }
   }
 }

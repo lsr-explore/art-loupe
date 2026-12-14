@@ -29,11 +29,25 @@ from dataclasses import dataclass, field
 import cv2
 import numpy as np
 from numpy.typing import NDArray
+from pydantic import BaseModel, ConfigDict, Field
 
 from artloupe.agent.ai.contracts import TextProvider
 from artloupe.agent.lessons import FixtureLessonSource, LessonSource
-from artloupe.image_tools import PlateSuite
+from artloupe.image_tools import PlateParameters, PlateSuite
 from artloupe.persistence import ArtistApi, RunEventKind
+from artloupe.schemas import ToolName
+
+
+class StudySelection(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+    tools: list[ToolName] = Field(min_length=1, max_length=6)
+    levels: int = Field(default=5, ge=2, le=10)
+    shadows: int = Field(default=45, ge=10, le=100)
+    notes: str = Field(default="", max_length=4000)
+
+    def parameters(self) -> PlateParameters:
+        return PlateParameters(levels=self.levels, shadow_gamma=self.shadows / 100)
+
 
 # Where a run reports its progress: one call per event, appended to the run log.
 ProgressReporter = Callable[[RunEventKind, dict[str, str]], Awaitable[None]]
@@ -68,6 +82,7 @@ class RunResources:
     progress: ProgressReporter | None = None
     image: NDArray[np.uint8] | None = None
     plates: PlateSuite | None = None
+    selection: StudySelection | None = None
 
 
 _RESOURCES: ContextVar[RunResources | None] = ContextVar("artloupe_run_resources", default=None)

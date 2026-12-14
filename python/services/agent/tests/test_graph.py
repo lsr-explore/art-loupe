@@ -35,7 +35,10 @@ from artloupe.image_tools import LIMITATION_NO_FACE
 from artloupe.metering import InMemoryMetricsSink, RunGuards
 from artloupe.schemas import TOOLS
 
-pytestmark = pytest.mark.trace(flow="platform.agent-runtime", category="functionality")
+pytestmark = [
+    pytest.mark.trace(flow="platform.agent-runtime", category="functionality"),
+    pytest.mark.usefixtures("recorded_anthropic"),
+]
 
 IN_ORDER = [
     "load_project",

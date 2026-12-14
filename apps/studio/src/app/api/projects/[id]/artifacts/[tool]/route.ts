@@ -26,7 +26,7 @@ export const GET = async (
   if (!env.ARTLOUPE_AGENT_URL) return agentUnavailable();
   try {
     const recipe = new URLSearchParams();
-    for (const key of ['version', 'checksum']) {
+    for (const key of ['version', 'checksum', 'levels', 'shadows', 'strength']) {
       const value = request.nextUrl.searchParams.get(key);
       if (value !== null) recipe.set(key, value);
     }

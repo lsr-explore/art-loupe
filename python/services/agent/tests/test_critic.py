@@ -27,7 +27,10 @@ MEASUREMENTS = {
     }
 }
 
-pytestmark = pytest.mark.trace(flow="plan.critique", category="functionality")
+pytestmark = [
+    pytest.mark.trace(flow="plan.critique", category="functionality"),
+    pytest.mark.usefixtures("recorded_anthropic"),
+]
 
 
 def plan(minutes: tuple[int, ...] = (60, 30), **changes: Any) -> ProjectPlan:

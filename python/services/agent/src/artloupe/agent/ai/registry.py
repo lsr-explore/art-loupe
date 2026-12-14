@@ -41,7 +41,7 @@ class ModelSpec(Strict):
     def compatible(self):
         supported = {
             "anthropic": {"structured-text", "streaming"},
-            "openai": {"embeddings"},
+            "openai": {"embeddings", "structured-text", "streaming"},
             "mock": {"structured-text", "streaming", "embeddings"},
         }
         if not self.capabilities or not self.capabilities <= supported[self.provider]:

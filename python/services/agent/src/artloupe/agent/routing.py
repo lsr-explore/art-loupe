@@ -28,6 +28,7 @@ from artloupe.schemas import (
     RoutingGate,
     ToolDeclination,
     ToolManifest,
+    ToolSelection,
     check_accounts_for,
 )
 
@@ -40,6 +41,30 @@ async def direct(state: RunState) -> dict[str, Any]:
     pre_declined = (
         [] if face_found else [ToolDeclination(tool="head_construction", reason=gate["reason"])]
     )
+
+    preferred = run_resources().selection
+    if preferred:
+        if not set(preferred.tools) <= set(offered):
+            raise RoutingFailed("This selection needs a reference with a detectable face.")
+        routing = RoutingDecision(
+            manifest=ToolManifest(
+                selected=[
+                    ToolSelection(tool=tool, reason="Included in your selection.")
+                    for tool in dict.fromkeys(preferred.tools)
+                ],
+                declined=[
+                    *pre_declined,
+                    *(
+                        ToolDeclination(tool=tool, reason="Left out of your selection.")
+                        for tool in offered
+                        if tool not in preferred.tools
+                    ),
+                ],
+            ),
+            rationale="This revision follows the studies you selected.",
+            gate=RoutingGate(face_found=face_found, reason=None if face_found else gate["reason"]),
+        )
+        return {"routing": routing.model_dump(mode="json"), "node_trail": ["direct"]}
 
     director = run_resources().director
     decision = await ask_director(

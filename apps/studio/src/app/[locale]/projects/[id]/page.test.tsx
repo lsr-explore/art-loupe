@@ -30,15 +30,24 @@ vi.mock('@/env', () => ({
 
 // The panel is a client component with its own suite. Here it is a marker that records its props.
 vi.mock('@/components/project/run-panel', () => ({
-  RunPanel: (props: { projectId: string; initialRunId: string | null }) => {
+  RunPanel: (props: {
+    projectId: string;
+    initialRunId: string | null;
+    referenceView?: React.ReactNode;
+  }) => {
     runPanel(props);
-    return <section aria-label="run panel" />;
+    return <section aria-label="run panel">{props.referenceView}</section>;
   },
 }));
 
 vi.mock('next-intl/server', () => ({
-  getTranslations: () =>
-    Promise.resolve((key: string) => (messages.project as Record<string, unknown>)[key] ?? key),
+  getTranslations: (namespace: string) =>
+    Promise.resolve(
+      (key: string) =>
+        ((namespace === 'studio' ? messages.studio : messages.project) as Record<string, unknown>)[
+          key
+        ] ?? key,
+    ),
 }));
 
 vi.mock('@/i18n/navigation', () => ({
@@ -85,6 +94,10 @@ describe('Project page', () => {
     expect(photo).toHaveAttribute('src', `/api/images/owner/${PROJECT_ID}/${'a'.repeat(64)}`);
     expect(photo).toHaveAttribute('width', '1600');
     expect(photo).toHaveAttribute('height', '1200');
+    expect(
+      screen.queryByRole('link', { name: /ask the learning assistant/i }),
+    ).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /start another project/i })).not.toBeInTheDocument();
   });
 
   it('says what analysing the reference will produce', async () => {
@@ -94,13 +107,17 @@ describe('Project page', () => {
 
   it('hands the run panel the project and no run when there is none', async () => {
     await renderFor(PROJECT_ID);
-    expect(runPanel).toHaveBeenCalledWith({ projectId: PROJECT_ID, initialRunId: null });
+    expect(runPanel).toHaveBeenCalledWith(
+      expect.objectContaining({ projectId: PROJECT_ID, initialRunId: null }),
+    );
   });
 
   it('hands the run panel the latest run, so a reload follows it', async () => {
     readProject.mockResolvedValue(found({ latestRun: { runId: RUN_ID, status: 'running' } }));
     await renderFor(PROJECT_ID);
-    expect(runPanel).toHaveBeenCalledWith({ projectId: PROJECT_ID, initialRunId: RUN_ID });
+    expect(runPanel).toHaveBeenCalledWith(
+      expect.objectContaining({ projectId: PROJECT_ID, initialRunId: RUN_ID }),
+    );
   });
 
   it('says so when the project has no photograph yet', async () => {

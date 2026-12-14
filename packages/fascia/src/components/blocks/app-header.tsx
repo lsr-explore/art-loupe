@@ -1,3 +1,4 @@
+import { cn } from '../../lib/utils';
 import { BrandLogo } from './brand-logo';
 import type { LinkComponent } from './link-component';
 import { ThemeToggle } from './theme-toggle';
@@ -15,6 +16,7 @@ export interface AppHeaderLabels {
 
 interface AppHeaderProps {
   labels: AppHeaderLabels;
+  rowClassName?: string;
   linkComponent: LinkComponent;
   /** Where the *app name* links — this surface's own home. Defaults to the surface root. */
   homeHref?: string;
@@ -64,6 +66,7 @@ const ORG_LOCKUP_CLASS =
  */
 export const AppHeader = ({
   labels,
+  rowClassName,
   linkComponent: Link,
   homeHref = '/',
   orgHref,
@@ -82,7 +85,12 @@ export const AppHeader = ({
         page keeps the demonstration banner and drops only the controls. A theme
         toggle on paper is noise; a printed critique that reads as a real appraisal
         with no disclaimer on it is a genuine problem. */}
-    <div className="mx-auto flex min-h-14 max-w-6xl flex-wrap items-center justify-between gap-x-3 gap-y-2 px-4 py-2 print:hidden">
+    <div
+      className={cn(
+        'mx-auto flex min-h-14 max-w-6xl flex-wrap items-center justify-between gap-x-3 gap-y-2 px-4 py-2 print:hidden',
+        rowClassName,
+      )}
+    >
       <div className="flex min-w-0 items-center gap-2.5">
         {/*
           A plain `<a>` when `orgHref` is set, because that href is a cross-origin

@@ -102,7 +102,7 @@ test.describe(
       page,
     }) => {
       await signIn(page);
-      await expect(page.getByRole('heading', { level: 1 })).toHaveText('Studio');
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText('Projects');
 
       // A signed-in user visiting the landing is sent on to the home.
       await page.goto('/en');
@@ -194,7 +194,7 @@ test.describe(
 
       const location = new URL(response.headers().location);
       expect(location.origin).toBe('http://localhost:3003');
-      expect(location.searchParams.get('next')).toBe('http://localhost:3001/en/home');
+      expect(location.searchParams.get('next')).toBe(new URL('/en/home', response.url()).href);
     });
 
     // The login screen is gated too — the acknowledgement precedes authentication,

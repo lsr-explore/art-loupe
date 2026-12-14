@@ -35,7 +35,11 @@ async def _plates(project_id: str, checksum: str) -> PlateSuite:
     resources = run_resources()
     if resources.plates is None:
         image = await photograph(project_id, checksum)
-        resources.plates = make_plates(image, source_checksum=checksum)
+        resources.plates = make_plates(
+            image,
+            source_checksum=checksum,
+            parameters=resources.selection.parameters() if resources.selection else None,
+        )
     return resources.plates
 
 

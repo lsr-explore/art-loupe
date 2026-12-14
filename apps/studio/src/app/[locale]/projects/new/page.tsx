@@ -10,16 +10,18 @@ import { IntakeForm } from '@/components/intake/intake-form';
  * artist-only by virtue of living under `[locale]`, and the row it adds to
  * `src/__snapshots__/route-gate-matrix.md` is where that is checked.
  */
-const NewProjectPage = async () => {
+const NewProjectPage = async ({
+  searchParams,
+}: { searchParams?: Promise<{ tool?: string }> } = {}) => {
   const ti = await getTranslations('intake');
 
   return (
-    <div className="flex flex-1 flex-col gap-6 px-4 py-10 sm:px-6">
+    <div className="mx-auto w-full max-w-6xl flex flex-1 flex-col gap-6 px-4 py-10 sm:px-6">
       <div className="flex flex-col gap-1">
         <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">{ti('title')}</h1>
         <p className="text-sm text-muted-foreground">{ti('description')}</p>
       </div>
-      <IntakeForm />
+      <IntakeForm tool={(await searchParams)?.tool ?? ''} />
     </div>
   );
 };

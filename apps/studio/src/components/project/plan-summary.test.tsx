@@ -1,6 +1,6 @@
-import { render, screen, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { NextIntlClientProvider } from 'next-intl';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { axe } from 'vitest-axe';
 
 import type { PlanOutcome } from '@/lib/runs/run-contract';
@@ -9,26 +9,68 @@ import { PLAN_OUTCOME } from '@/lib/runs/run-events.fixtures';
 import messages from '../../../messages/en.json';
 import { PlanSummary } from './plan-summary';
 
-const renderSummary = (outcome: PlanOutcome = PLAN_OUTCOME) =>
-  render(
+const renderSummary = (outcome: PlanOutcome = PLAN_OUTCOME) => {
+  return render(
     <NextIntlClientProvider locale="en" messages={messages}>
       <PlanSummary outcome={outcome} />
     </NextIntlClientProvider>,
   );
+};
+
+const selectTab = (name: string) => fireEvent.click(screen.getByRole('tab', { name }));
 
 const section = (name: RegExp) =>
   screen.getByRole('heading', { name }).closest('section') as HTMLElement;
 
 // @trace flow=plan.synthesis category=functionality
 describe('PlanSummary', () => {
-  it('leads with the materials list, before the assessment and the stages (FR-607)', () => {
+  it('waits for study images before printing and preserves disclosure state', async () => {
+    const print = vi.spyOn(window, 'print').mockImplementation(() => {});
+    try {
+      render(
+        <NextIntlClientProvider locale="en" messages={messages}>
+          <div data-print-part>
+            {/* oxlint-disable-next-line nextjs/no-img-element */}
+            <img alt="Study" loading="lazy" />
+          </div>
+          <PlanSummary outcome={PLAN_OUTCOME} />
+        </NextIntlClientProvider>,
+      );
+      const image = screen.getByRole<HTMLImageElement>('img', { name: 'Study' });
+      const pending = Promise.withResolvers<void>();
+      image.decode = vi.fn(() => pending.promise);
+      selectTab('Review');
+      const review = screen.getByRole('tabpanel', { name: 'Review' });
+
+      fireEvent.click(screen.getByRole('button', { name: 'Print / Save as PDF' }));
+      expect(image.loading).toBe('eager');
+      expect(image.decode).toHaveBeenCalledOnce();
+      expect(print).not.toHaveBeenCalled();
+      await act(async () => pending.resolve());
+
+      expect(print).toHaveBeenCalledOnce();
+      expect(review).toBeVisible();
+      expect(screen.getByRole('tab', { name: 'Review' })).toHaveAttribute('aria-selected', 'true');
+    } finally {
+      print.mockRestore();
+    }
+  });
+
+  it('shows Plan, Stages, Materials and Review in that order and expands material evidence', () => {
     renderSummary();
 
-    const headings = screen.getAllByRole('heading', { level: 3 }).map((node) => node.textContent);
-    expect(headings.indexOf('Materials')).toBeLessThan(
-      headings.findIndex((text) => text?.startsWith('How well the reference')),
-    );
-    expect(within(section(/^Materials$/)).getByText(/a medium hog-bristle filbert/)).toBeVisible();
+    expect(screen.getAllByRole('tab').map((tab) => tab.textContent)).toEqual([
+      'Plan',
+      'Stages',
+      'Materials',
+      'Review',
+    ]);
+    expect(screen.getByRole('tabpanel', { name: 'Plan' })).toBeVisible();
+    selectTab('Materials');
+    const materials = within(section(/^Materials$/));
+    expect(materials.getByText(/a medium hog-bristle filbert/)).toBeVisible();
+    expect(materials.getByText('Cited:')).toBeVisible();
+    expect(screen.queryByRole('tabpanel', { name: 'Plan' })).not.toBeInTheDocument();
   });
 
   it('labels every claim with its evidence class in words, not colour', () => {
@@ -49,19 +91,21 @@ describe('PlanSummary', () => {
   it('shows the stages in order, with their minutes and the materials they use', () => {
     renderSummary();
 
+    selectTab('Stages');
     const stages = section(/^Stages/);
     const titles = within(stages)
       .getAllByRole('heading', { level: 4 })
       .map((node) => node.textContent);
     expect(titles).toEqual(['Block in the darks — 60 minutes', 'Refine the edges — 30 minutes']);
     expect(within(stages).getByText('(90 minutes in all)')).toBeInTheDocument();
-    expect(within(stages).getAllByText('a medium hog-bristle filbert')).toHaveLength(2);
+    expect(within(stages).getAllByText(/a medium hog-bristle filbert/)).toHaveLength(2);
   });
 
   // @trace category=safety
   it('says what the analysis set aside, and why, rather than omitting it (FR-406)', () => {
     renderSummary();
 
+    selectTab('Review');
     const setAside = section(/^What the analysis set aside$/);
     expect(within(setAside).getByText('Perspective:')).toBeInTheDocument();
     expect(within(setAside).getByText(/no horizon is claimed/)).toBeInTheDocument();
@@ -69,12 +113,14 @@ describe('PlanSummary', () => {
 
   it('shows no set-aside section when every measurement was used', () => {
     renderSummary({ ...PLAN_OUTCOME, findings: { ...PLAN_OUTCOME.findings, set_aside: [] } });
+    selectTab('Review');
     expect(screen.queryByText('What the analysis set aside')).not.toBeInTheDocument();
   });
 
   it('says plainly when a stage rests on nothing', () => {
     renderSummary();
-    expect(screen.getByText('Nothing yet. The Plan Critic flags this.')).toBeInTheDocument();
+    selectTab('Stages');
+    expect(screen.getByText('Check this step against your reference.')).toBeInTheDocument();
   });
 
   // @trace flow=plan.critique
@@ -82,14 +128,13 @@ describe('PlanSummary', () => {
     renderSummary();
 
     expect(
-      screen.getByRole('heading', { name: "The Plan Critic's verdict: Ready, with cautions" }),
-    ).toBeInTheDocument();
-    expect(screen.getByText(/rests on no finding, lesson or choice/)).toBeInTheDocument();
+      screen.getByText(/rests on no finding, lesson or choice/).closest('[role=tabpanel]'),
+    ).toBe(screen.getByRole('tabpanel', { name: 'Plan' }));
+    selectTab('Review');
     expect(
-      screen.getByText(
-        "The Studio Planner revised this plan once, after the Plan Critic's first review.",
-      ),
+      screen.getByRole('heading', { name: 'Plan review: Ready, with cautions' }),
     ).toBeInTheDocument();
+    expect(screen.getByText('See what changed after review')).toBeInTheDocument();
     expect(screen.getByText(/add up to 60 minutes/)).toBeInTheDocument();
   });
 
@@ -100,7 +145,8 @@ describe('PlanSummary', () => {
       verdicts: [{ verdict: 'READY', defects: [], summary: 'Fits.', revision: 0 }],
     });
 
-    expect(screen.getByText('The Plan Critic found nothing to change.')).toBeInTheDocument();
+    selectTab('Review');
+    expect(screen.getByText('Ready to begin.')).toBeInTheDocument();
     expect(screen.queryByText(/revised this plan once/)).not.toBeInTheDocument();
   });
 
@@ -128,6 +174,7 @@ describe('saved analysis details', () => {
         },
       ],
     });
+    selectTab('Review');
     expect(screen.getByText(PLAN_OUTCOME.findings.findings[0].text)).toBeInTheDocument();
     expect(screen.getByText('Complete saved lesson text.')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'View source' })).toHaveAttribute('href', citation.url);

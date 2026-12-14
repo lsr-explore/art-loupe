@@ -27,7 +27,10 @@ from artloupe.agent.analyst import (
     measurement_catalog,
 )
 
-pytestmark = pytest.mark.trace(flow="plan.synthesis", category="functionality")
+pytestmark = [
+    pytest.mark.trace(flow="plan.synthesis", category="functionality"),
+    pytest.mark.usefixtures("recorded_anthropic"),
+]
 
 
 def artifact(tool: str, confidence: float | None, limitations: list[str]) -> dict[str, Any]:

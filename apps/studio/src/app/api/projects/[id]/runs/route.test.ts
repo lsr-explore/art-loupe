@@ -16,8 +16,8 @@ vi.mock('@/env', () => ({ env }));
 
 const { POST } = await import('./route');
 
-const start = (id = PROJECT_ID) =>
-  POST(new Request(`http://studio/api/projects/${id}/runs`, { method: 'POST' }) as never, {
+const start = (id = PROJECT_ID, body?: string) =>
+  POST(new Request(`http://studio/api/projects/${id}/runs`, { method: 'POST', body }) as never, {
     params: Promise.resolve({ id }),
   });
 
@@ -39,6 +39,18 @@ describe('starting a run', () => {
     const response = await start();
     expect(response.status).toBe(202);
     expect(await response.json()).toEqual({ runId: RUN_ID });
+  });
+
+  it('starts a first run when Next provides a body stream with no bytes', async () => {
+    expect((await start(PROJECT_ID, '')).status).toBe(202);
+    expect(agentRequest).toHaveBeenCalledWith(
+      expect.objectContaining({ body: { project_id: PROJECT_ID } }),
+    );
+  });
+
+  it.each(['{', 'null', '{}'])('rejects invalid preferences (%s)', async (body) => {
+    expect((await start(PROJECT_ID, body)).status).toBe(400);
+    expect(agentRequest).not.toHaveBeenCalled();
   });
 
   it('asks the agent to run this project, as the artist', async () => {

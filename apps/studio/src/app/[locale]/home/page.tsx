@@ -4,12 +4,19 @@ import { getTranslations } from 'next-intl/server';
 import { env } from '@/env';
 import { Link } from '@/i18n/navigation';
 import { readProjects, type ProjectLibrary } from '@/lib/projects/read-projects';
+import { tools, projectName } from '@/lib/projects/workspace';
 
 const HomePage = async ({
   searchParams,
   params,
-}: { searchParams?: Promise<{ page?: string }>; params?: Promise<{ locale: string }> } = {}) => {
+}: {
+  searchParams?: Promise<{ page?: string; tool?: string }>;
+  params?: Promise<{ locale: string }>;
+} = {}) => {
   const locale = (await params)?.locale ?? 'en';
+  const query = await searchParams;
+  const tool = tools.find((item) => item === query?.tool);
+  const suffix = tool ? '?tool=' + tool : '';
   const requested = (await searchParams)?.page;
   const parsedPage = Number(requested ?? '1');
   const page =
@@ -26,18 +33,21 @@ const HomePage = async ({
       : { ok: false };
   const th = await getTranslations('home');
   const media = await getTranslations('intake.media');
-  const learning = await getTranslations('learning');
+  const studio = await getTranslations('studio');
+  const names = await getTranslations('project.tools');
 
   return (
     <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-8 px-4 py-10 sm:px-6">
       <div className="flex flex-col gap-1">
-        <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">{th('title')}</h1>
+        <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
+          {tool ? studio('choose') + ' · ' + names(tool) : th('title')}
+        </h1>
         <p className="text-sm text-muted-foreground">{th('description')}</p>
       </div>
       <div className="flex flex-wrap gap-4">
         <Link
-          className="inline-flex h-9 items-center rounded-lg bg-primary px-4 font-medium text-primary-foreground text-sm transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-          href="/projects/new"
+          className="inline-flex min-h-11 items-center rounded-lg bg-primary px-4 font-medium text-primary-foreground text-sm transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+          href={'/projects/new' + suffix}
         >
           {th('startProject')}
         </Link>
@@ -46,12 +56,6 @@ const HomePage = async ({
           href="/get-inspired"
         >
           {th('getInspired')}
-        </Link>
-        <Link
-          className="inline-flex min-h-11 items-center rounded-lg border border-foreground px-4 font-medium underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-          href="/learn"
-        >
-          {learning('link')}
         </Link>
       </div>
       <section aria-labelledby="saved-projects-heading" className="flex flex-col gap-4">
@@ -66,14 +70,21 @@ const HomePage = async ({
         ) : library.projects.length === 0 ? (
           <p className="text-muted-foreground">{th(page > 1 ? 'noMoreProjects' : 'noProjects')}</p>
         ) : (
-          <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {library.projects.map((project) => {
-              const title =
-                project.title?.trim() || project.source_images?.original_filename || th('untitled');
+              const title = projectName(
+                project.title,
+                project.source_images?.original_filename,
+                project.intent
+                  ? media(project.intent.medium) +
+                      ' · ' +
+                      new Intl.DateTimeFormat(locale).format(new Date(project.created_at))
+                  : th('untitled'),
+              );
               return (
                 <li key={project.id} className="min-w-0">
                   <Link
-                    href={`/projects/${project.id}`}
+                    href={`/projects/${project.id}${suffix}`}
                     className="flex h-full flex-col overflow-hidden rounded-lg border bg-card transition-colors hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                   >
                     {project.source_images ? (
@@ -83,10 +94,10 @@ const HomePage = async ({
                         src={`/api/images/${project.source_images.storage_key}`}
                         alt=""
                         loading="lazy"
-                        className="aspect-[4/3] w-full bg-muted/30 object-contain"
+                        className="aspect-[16/10] w-full bg-muted/30 object-contain"
                       />
                     ) : (
-                      <div className="aspect-[4/3] bg-muted/30" />
+                      <div className="aspect-[16/10] bg-muted/30" />
                     )}
                     <div className="flex flex-1 flex-col gap-2 p-4">
                       <h3 className="break-words font-semibold">{title}</h3>
@@ -99,13 +110,13 @@ const HomePage = async ({
                         </p>
                       ) : null}
                       <p className="text-sm text-muted-foreground">
-                        <time dateTime={project.created_at}>
-                          {th('created', {
+                        <time dateTime={project.last_opened_at ?? project.created_at}>
+                          {th(project.last_opened_at ? 'opened' : 'created', {
                             date: new Intl.DateTimeFormat(locale, {
                               dateStyle: 'medium',
                               timeStyle: 'short',
                               timeZone: 'UTC',
-                            }).format(new Date(project.created_at)),
+                            }).format(new Date(project.last_opened_at ?? project.created_at)),
                           })}
                         </time>
                       </p>
@@ -124,7 +135,7 @@ const HomePage = async ({
           {page > 1 ? (
             <Link
               className="inline-flex min-h-11 items-center underline"
-              href={`/home?page=${page - 1}`}
+              href={`/home?page=${page - 1}${tool ? '&tool=' + tool : ''}`}
             >
               {th('previous')}
             </Link>
@@ -132,7 +143,7 @@ const HomePage = async ({
           {library.ok && library.hasNext ? (
             <Link
               className="inline-flex min-h-11 items-center underline"
-              href={`/home?page=${page + 1}`}
+              href={`/home?page=${page + 1}${tool ? '&tool=' + tool : ''}`}
             >
               {th('next')}
             </Link>

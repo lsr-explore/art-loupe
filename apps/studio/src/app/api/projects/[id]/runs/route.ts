@@ -12,6 +12,7 @@ import { NextResponse, type NextRequest } from 'next/server';
 import { env } from '@/env';
 import { agentUnavailable, notFound, unauthenticated } from '@/lib/api/responses';
 import { logger } from '@/lib/logger';
+import { selectionSchema } from '@/lib/projects/workspace';
 import { agentRequest } from '@/lib/runs/agent-request';
 import type { StartRunResponse } from '@/lib/runs/run-contract';
 
@@ -33,6 +34,16 @@ export const POST = async (
 
   if (!env.ARTLOUPE_AGENT_URL) return agentUnavailable();
 
+  // Next can supply a stream even for a POST with no bytes.
+  let preferences: unknown;
+  try {
+    const body = await request.text();
+    if (body !== '') preferences = JSON.parse(body);
+  } catch {
+    return new Response(null, { status: 400 });
+  }
+  const selection = preferences === undefined ? null : selectionSchema.safeParse(preferences);
+  if (selection && !selection.success) return new Response(null, { status: 400 });
   let response: Response;
   try {
     response = await agentRequest({
@@ -40,7 +51,7 @@ export const POST = async (
       accessToken,
       path: '/runs',
       method: 'POST',
-      body: { project_id: id },
+      body: { project_id: id, ...(selection?.success ? { selection: selection.data } : {}) },
       signal: AbortSignal.any([request.signal, AbortSignal.timeout(AGENT_TIMEOUT_MS)]),
     });
   } catch (error) {
