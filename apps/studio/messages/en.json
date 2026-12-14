@@ -467,6 +467,105 @@
     "link": "Ask the learning assistant",
     "tokenLimit": "This question and its context exceed the learning limit. Clear the conversation or ask a shorter question."
   },
+  "resources": {
+    "print": "Print / Save as PDF",
+    "intro": "Links open in a new tab.",
+    "groups": {
+      "practice": "Drawing and painting practice",
+      "color": "Color and reference studies",
+      "guidance": "Lessons and feedback",
+      "studio": "Portfolio hosting and studio management",
+      "history": "Art history and museums"
+    },
+    "items": {
+      "sketchKit": {
+        "title": "SketchKit",
+        "description": "Add a grid to a reference photo or set a timer for a series of quick sketches."
+      },
+      "lineOfAction": {
+        "title": "Line of Action",
+        "description": "Choose a pose length and practice gesture drawing with photos of people, animals, hands or feet.",
+        "credit": "Genly Inc."
+      },
+      "kreska": {
+        "title": "KRESKA.art",
+        "description": "Start with a blank canvas or a sample image and experiment with brushes in your browser."
+      },
+      "teacherTools": {
+        "title": "Art Teacher Tools",
+        "description": "Try interactive classroom exercises on light, color theory and drawing with a grid."
+      },
+      "paintingTools": {
+        "title": "Painting Tools",
+        "description": "Simplify a photo into large shapes and color masses to plan the first strokes of a painting.",
+        "credit": "Rodney Maiato"
+      },
+      "piqe": {
+        "title": "PIQE Color Lab",
+        "description": "Pick colors from an image, build a palette and check the contrast between swatches."
+      },
+      "colorStudy": {
+        "title": "Color Study",
+        "description": "Compare a reference with a simplified version and sample colors to see their value and saturation.",
+        "credit": "BrushLabs LLC"
+      },
+      "academy": {
+        "title": "Draw Paint Academy",
+        "description": "Follow painting demonstrations and study how artists use edges, color and composition.",
+        "credit": "Dan Scott"
+      },
+      "critique": {
+        "title": "AI Art Critique",
+        "description": "Upload your work and describe your goals to get AI feedback on the piece.",
+        "credit": "Foundmyself"
+      },
+      "gesso": {
+        "title": "Gesso",
+        "description": "Compare plans for hosting a portfolio website and managing artwork, exhibitions and sales.",
+        "credit": "Liv Cappello"
+      },
+      "archive": {
+        "title": "Artwork Archive",
+        "description": "Catalog your work, track where each piece is and publish a selection on a public profile.",
+        "credit": "John Feustel and Justin Anthony"
+      },
+      "guides": {
+        "title": "Guides and Templates",
+        "description": "Explore practical guides and templates for getting started with selling your art.",
+        "credit": "Alex Goddard"
+      },
+      "helper": {
+        "title": "ArtHelper",
+        "description": "Preview your art in room mockups, build a virtual gallery and prepare social posts.",
+        "credit": "Art Storefronts"
+      },
+      "story": {
+        "title": "The Art Story",
+        "description": "Trace connections between artists and movements through profiles and close readings of key works.",
+        "credit": "Michael Zurakhinsky"
+      },
+      "smarthistory": {
+        "title": "Smarthistory",
+        "description": "Watch art historians discuss works of art on location and read essays about their cultural context.",
+        "credit": "Beth Harris and Steven Zucker"
+      },
+      "timeline": {
+        "title": "Heilbrunn Timeline of Art History",
+        "description": "Explore a region or period through essays, timelines and objects from The Met’s collection.",
+        "credit": "The Metropolitan Museum of Art"
+      },
+      "moma": {
+        "title": "MoMA Collection",
+        "description": "Search modern and contemporary works by artist, date or medium to find pieces for closer study.",
+        "credit": "The Museum of Modern Art"
+      },
+      "museums": {
+        "title": "10 Museums You Can Visit From Home",
+        "description": "Take virtual tours of ten museums and explore their galleries from home.",
+        "credit": "Google Arts & Culture"
+      }
+    }
+  },
   "studio": {
     "projects": "Projects",
     "tools": "Tools",
@@ -474,6 +573,7 @@
     "drawingDice": "Drawing dice",
     "worksheets": "Worksheets",
     "learn": "Learning assistant",
+    "resources": "Resources",
     "browse": "Choose a tool, then open a project to try it on your reference.",
     "tones": "See light and shadow",
     "shapes": "Simplify shapes",

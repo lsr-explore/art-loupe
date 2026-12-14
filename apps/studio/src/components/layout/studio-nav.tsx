@@ -17,6 +17,7 @@ export const StudioNav = () => {
             ['worksheets', '/worksheets'],
             ['drawingDice', '/drawing-dice'],
             ['learn', '/learn'],
+            ['resources', '/resources'],
           ] as const
         ).map(([key, href]) => (
           <Link

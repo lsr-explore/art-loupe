@@ -13,6 +13,7 @@ A new row means a new route joined the app: check its columns before accepting t
 | `/en/projects/[id]` | redirect → /en (login) | render | redirect → /en (login) | render | redirect → entry (acknowledgement gate) | redirect → entry (acknowledgement gate) |
 | `/en/projects/[id]/studies/[tool]` | redirect → /en (login) | render | redirect → /en (login) | render | redirect → entry (acknowledgement gate) | redirect → entry (acknowledgement gate) |
 | `/en/projects/new` | redirect → /en (login) | render | redirect → /en (login) | render | redirect → entry (acknowledgement gate) | redirect → entry (acknowledgement gate) |
+| `/en/resources` | redirect → /en (login) | render | redirect → /en (login) | render | redirect → entry (acknowledgement gate) | redirect → entry (acknowledgement gate) |
 | `/en/tools` | redirect → /en (login) | render | redirect → /en (login) | render | redirect → entry (acknowledgement gate) | redirect → entry (acknowledgement gate) |
 | `/en/worksheets` | redirect → /en (login) | render | redirect → /en (login) | render | redirect → entry (acknowledgement gate) | redirect → entry (acknowledgement gate) |
 | `/api/images/[...key]` | 401 unauthenticated | pass → handler | 401 unauthenticated | pass → handler | pass → handler | 401 unauthenticated |
