@@ -42,16 +42,16 @@ exists, the detail tells you what it covers.
 | [`platform.agent-runtime`](flows/platform.agent-runtime.md) | P1 | – | 83 | 1 | – | 3 | 1 | 87 | 175 |
 | [`platform.auth`](flows/platform.auth.md) | P1 | 5 | 114 | – | – | – | – | 13 | 132 |
 | [`platform.contracts`](flows/platform.contracts.md) | P2 | – | – | – | – | 30 | – | – | 30 |
-| [`platform.shell`](flows/platform.shell.md) | P2 | 38 | – | – | – | – | – | 98 | 136 |
-| **platform** | | 43 | 197 | 1 | – | 33 | 1 | 198 | **473** |
-| [`practice.drawing-dice`](flows/practice.drawing-dice.md) | P2 | 1 | – | 1 | – | 4 | – | 3 | 9 |
+| [`platform.shell`](flows/platform.shell.md) | P2 | 38 | – | – | – | – | – | 99 | 137 |
+| **platform** | | 43 | 197 | 1 | – | 33 | 1 | 199 | **474** |
+| [`practice.drawing-dice`](flows/practice.drawing-dice.md) | P2 | 1 | – | 1 | – | 4 | – | 4 | 10 |
 | [`practice.worksheets`](flows/practice.worksheets.md) | P2 | 1 | 2 | 2 | – | 3 | 1 | 10 | 19 |
-| **practice** | | 2 | 2 | 3 | – | 7 | 1 | 13 | **28** |
+| **practice** | | 2 | 2 | 3 | – | 7 | 1 | 14 | **29** |
 | [`retrieval.grounding`](flows/retrieval.grounding.md) | P0 | 2 | 8 | – | 39 | 8 | – | 5 | 62 |
 | **retrieval** | | 2 | 8 | – | 39 | 8 | – | 5 | **62** |
 | [`safety.untrusted-input`](flows/safety.untrusted-input.md) | P0 | – | 18 | – | 55 | – | – | – | 73 |
 | **safety** | | – | 18 | – | 55 | – | – | – | **73** |
-| **all flows** | | **82** | **326** | **7** | **107** | **133** | **6** | **693** | **1354** |
+| **all flows** | | **82** | **326** | **7** | **107** | **133** | **6** | **695** | **1356** |
 
 ## Gaps
 
@@ -90,6 +90,6 @@ Three specific limits:
 | Runner | Tagged | Untagged | Total |
 | --- | --- | --- | --- |
 | pytest | 580 | 0 | 580 |
-| Vitest | 733 | 0 | 733 |
+| Vitest | 735 | 0 | 735 |
 | Playwright | 41 | 0 | 41 |
-| **All** | **1354** | **0** | **1354** |
+| **All** | **1356** | **0** | **1356** |

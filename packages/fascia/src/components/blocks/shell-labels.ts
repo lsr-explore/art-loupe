@@ -40,6 +40,7 @@ export const shellLabels = (
     about: translate('footer.about'),
     accessibility: translate('footer.accessibility'),
     privacy: translate('footer.privacy'),
+    terms: translate('footer.terms'),
     reportIssue: translate('footer.reportIssue'),
     opensInNewTab: translate('footer.opensInNewTab'),
     // Dynamic, not the literal "2026" the notes asked for.

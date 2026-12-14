@@ -16,6 +16,11 @@ export default async function PrivacyPage() {
         <p>{translate('projects')}</p>
       </section>
       <section className="space-y-2">
+        <h2 className="text-xl font-semibold">{translate('diceTitle')}</h2>
+        <p>{translate('diceStorage')}</p>
+        <p>{translate('diceAI')}</p>
+      </section>
+      <section className="space-y-2">
         <h2 className="text-xl font-semibold">{translate('providersTitle')}</h2>
         <p>{translate('providers')}</p>
       </section>

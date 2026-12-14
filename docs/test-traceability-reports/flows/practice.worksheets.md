@@ -21,25 +21,25 @@ Drawing worksheets and monthly sketch calendars
 
 | Category | Test | Location |
 | --- | --- | --- |
-| functionality | uses the shared key file when no direct key is configured | `apps/studio/src/app/api/worksheets/route.test.ts:63` |
-| privacy | keeps unreadable and empty files private and skips OpenAI | `apps/studio/src/app/api/worksheets/route.test.ts:73` |
-| security | requires a session, same origin and bounded input before calling OpenAI | `apps/studio/src/app/api/worksheets/route.test.ts:85` |
-| functionality | returns validated private %s sheets and throttles repeats | `apps/studio/src/app/api/worksheets/route.test.ts:96` |
-| data | requests exactly one example per day and rejects missing days | `apps/studio/src/app/api/worksheets/route.test.ts:117` |
-| security | rejects markup in a drawing | `apps/studio/src/app/api/worksheets/route.test.ts:159` |
-| data | pairs all 31 %s with distinct local drawings even when the plan repeats | `apps/studio/src/app/api/worksheets/route.test.ts:169` |
-| performance | plans and illustrates $format with bounded image calls | `apps/studio/src/app/api/worksheets/route.test.ts:215` |
-| privacy | rejects malformed image responses without leaking provider content | `apps/studio/src/app/api/worksheets/route.test.ts:264` |
+| functionality | uses the shared key file when no direct key is configured | `apps/studio/src/app/api/worksheets/route.test.ts:64` |
+| privacy | keeps unreadable and empty files private and skips OpenAI | `apps/studio/src/app/api/worksheets/route.test.ts:74` |
+| security | requires a session, same origin and bounded input before calling OpenAI | `apps/studio/src/app/api/worksheets/route.test.ts:86` |
+| functionality | returns validated private %s sheets and throttles repeats | `apps/studio/src/app/api/worksheets/route.test.ts:97` |
+| data | requests exactly one example per day and rejects missing days | `apps/studio/src/app/api/worksheets/route.test.ts:118` |
+| security | rejects markup in a drawing | `apps/studio/src/app/api/worksheets/route.test.ts:160` |
+| data | pairs all 31 %s with distinct local drawings even when the plan repeats | `apps/studio/src/app/api/worksheets/route.test.ts:170` |
+| performance | plans and illustrates $format with bounded image calls | `apps/studio/src/app/api/worksheets/route.test.ts:216` |
+| privacy | rejects malformed image responses without leaking provider content | `apps/studio/src/app/api/worksheets/route.test.ts:269` |
 | data | lays out %i month %i | `apps/studio/src/components/worksheets/calendar.test.tsx:10` |
 | functionality | embeds the two image sheets once and assigns day 17 to the second sheet | `apps/studio/src/components/worksheets/calendar.test.tsx:32` |
 | functionality | moves cuts out of strokes while preserving clean grid edges | `apps/studio/src/components/worksheets/grid.test.ts:6` |
 | functionality | keeps linework prompt-free, retains results on failure and adjusts practice space locally | `apps/studio/src/components/worksheets/worksheet-maker.test.tsx:18` |
-| functionality | shows the selected month of this year and allows a blank theme | `apps/studio/src/components/worksheets/worksheet-maker.test.tsx:57` |
-| functionality | rotates warm-ups until the request resolves with %i | `apps/studio/src/components/worksheets/worksheet-maker.test.tsx:84` |
-| a11y | updates the topic label and required state when switching to a calendar | `apps/studio/src/components/worksheets/worksheet-maker.test.tsx:113` |
-| functionality | keeps the full prompt and creation time in the %s SVG | `apps/studio/src/components/worksheets/worksheet-maker.test.tsx:127` |
-| functionality | cycles through all editable random topics before repeating | `apps/studio/src/components/worksheets/worksheet-maker.test.tsx:167` |
-| functionality | embeds the sample JPEG once in a standalone SVG download | `apps/studio/src/components/worksheets/worksheet-maker.test.tsx:188` |
+| functionality | shows the selected month of this year and allows a blank theme | `apps/studio/src/components/worksheets/worksheet-maker.test.tsx:58` |
+| functionality | rotates warm-ups until the request resolves with %i | `apps/studio/src/components/worksheets/worksheet-maker.test.tsx:85` |
+| a11y | updates the topic label and required state when switching to a calendar | `apps/studio/src/components/worksheets/worksheet-maker.test.tsx:114` |
+| functionality | keeps the full prompt and creation time in the %s SVG | `apps/studio/src/components/worksheets/worksheet-maker.test.tsx:128` |
+| functionality | cycles through all editable random topics before repeating | `apps/studio/src/components/worksheets/worksheet-maker.test.tsx:168` |
+| functionality | embeds the sample JPEG once in a standalone SVG download | `apps/studio/src/components/worksheets/worksheet-maker.test.tsx:189` |
 
 ---
 

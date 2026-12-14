@@ -1,19 +1,23 @@
+import { withSharedMessages } from '@artloupe/fascia/i18n/messages';
 import { render, screen } from '@testing-library/react';
+import { createTranslator } from 'next-intl';
 import { describe, expect, it, vi } from 'vitest';
 import { axe } from 'vitest-axe';
 
+import messages from '../../../messages/en.json';
+
+const entryOrigin = vi.hoisted(() => vi.fn<() => string | undefined>(() => 'https://entry.test'));
+vi.mock('@/env', () => ({
+  env: {
+    get NEXT_PUBLIC_ENTRY_URL() {
+      return entryOrigin();
+    },
+  },
+}));
 vi.mock('next-intl/server', () => ({
-  getTranslations: () =>
-    Promise.resolve((key: string) => {
-      const translations: Record<string, string> = {
-        orgName: 'Art Loupe',
-        appName: 'Artist Studio',
-        logIn: 'Log In',
-        description: 'Sign in to check symptoms and review your recovery plan.',
-      };
-      return translations[key] ?? key;
-    }),
-  getLocale: () => Promise.resolve('en'),
+  getTranslations: async (namespace?: string) =>
+    createTranslator({ locale: 'en', messages: withSharedMessages('en', messages), namespace }),
+  getLocale: async () => 'en',
 }));
 
 // LoginSection pulls in the server-side auth action chain; stub it for the
@@ -31,6 +35,11 @@ describe('Companion landing page', () => {
     render(page);
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Artist Studio - Log In');
     expect(screen.getByTestId('login-section')).toBeInTheDocument();
+    expect(screen.getByText(/18 or older/)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Terms of Use' })).toHaveAttribute(
+      'href',
+      'https://entry.test/en/about/terms',
+    );
   });
 
   it('renders the backdrop as a decorative image, not an announced one', async () => {
@@ -61,5 +70,14 @@ describe('Companion landing page', () => {
     const { container } = render(page);
     const results = await axe(container);
     expect(results).toHaveNoViolations();
+  });
+
+  it('links to the local Entry terms when no origin is configured', async () => {
+    entryOrigin.mockReturnValueOnce(undefined);
+    render(await LandingPage());
+    expect(screen.getByRole('link', { name: 'Terms of Use' })).toHaveAttribute(
+      'href',
+      'http://localhost:3003/en/about/terms',
+    );
   });
 });

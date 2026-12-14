@@ -3,9 +3,9 @@
   "totals": {
     "tagged": {
       "pytest": 580,
-      "vitest": 733,
+      "vitest": 735,
       "playwright": 41,
-      "all": 1354
+      "all": 1356
     },
     "untagged": {
       "pytest": 0,
@@ -15,9 +15,9 @@
     },
     "all": {
       "pytest": 580,
-      "vitest": 733,
+      "vitest": 735,
       "playwright": 41,
-      "all": 1354
+      "all": 1356
     }
   },
   "by_flow": {
@@ -371,14 +371,14 @@
         "safety": 0,
         "data": 0,
         "performance": 0,
-        "functionality": 98
+        "functionality": 99
       },
       "runners": {
         "pytest": 0,
-        "vitest": 127,
+        "vitest": 128,
         "playwright": 9
       },
-      "total": 136,
+      "total": 137,
       "parametrized": 11
     },
     "practice.drawing-dice": {
@@ -391,14 +391,14 @@
         "safety": 0,
         "data": 4,
         "performance": 0,
-        "functionality": 3
+        "functionality": 4
       },
       "runners": {
         "pytest": 0,
-        "vitest": 9,
+        "vitest": 10,
         "playwright": 0
       },
-      "total": 9,
+      "total": 10,
       "parametrized": 2
     },
     "practice.worksheets": {
@@ -459,15 +459,15 @@
       "category": "functionality"
     },
     {
-      "id": "apps/entry/src/app/[locale]/about/page.test.tsx:21",
+      "id": "apps/entry/src/app/[locale]/about/page.test.tsx:22",
       "name": "explains how to interpret AI suggestions",
       "runner": "vitest",
       "flow": "platform.shell",
       "category": "a11y"
     },
     {
-      "id": "apps/entry/src/app/[locale]/about/page.test.tsx:25",
-      "name": "links all three pages from %s",
+      "id": "apps/entry/src/app/[locale]/about/page.test.tsx:26",
+      "name": "links all About pages from %s",
       "runner": "vitest",
       "flow": "platform.shell",
       "category": "a11y"
@@ -1328,7 +1328,7 @@
     },
     {
       "id": "apps/studio/e2e/auth.spec.ts:55",
-      "name": "labels the identifier for an artist and carries no secondary links",
+      "name": "labels artist credentials and links only to the Terms of Use",
       "runner": "playwright",
       "flow": "platform.auth",
       "category": "security"
@@ -1551,32 +1551,39 @@
       "category": "functionality"
     },
     {
-      "id": "apps/studio/src/app/[locale]/page.test.tsx:29",
+      "id": "apps/studio/src/app/[locale]/page.test.tsx:33",
       "name": "renders the heading and the login section",
       "runner": "vitest",
       "flow": "platform.shell",
       "category": "functionality"
     },
     {
-      "id": "apps/studio/src/app/[locale]/page.test.tsx:36",
+      "id": "apps/studio/src/app/[locale]/page.test.tsx:45",
       "name": "renders the backdrop as a decorative image, not an announced one",
       "runner": "vitest",
       "flow": "platform.shell",
       "category": "functionality"
     },
     {
-      "id": "apps/studio/src/app/[locale]/page.test.tsx:49",
+      "id": "apps/studio/src/app/[locale]/page.test.tsx:58",
       "name": "applies the 0.75 to the image itself rather than as a scrim over it",
       "runner": "vitest",
       "flow": "platform.shell",
       "category": "functionality"
     },
     {
-      "id": "apps/studio/src/app/[locale]/page.test.tsx:59",
+      "id": "apps/studio/src/app/[locale]/page.test.tsx:68",
       "name": "has no accessibility violations",
       "runner": "vitest",
       "flow": "platform.shell",
       "category": "a11y"
+    },
+    {
+      "id": "apps/studio/src/app/[locale]/page.test.tsx:75",
+      "name": "links to the local Entry terms when no origin is configured",
+      "runner": "vitest",
+      "flow": "platform.shell",
+      "category": "functionality"
     },
     {
       "id": "apps/studio/src/app/[locale]/projects/[id]/page.test.tsx:103",
@@ -2244,39 +2251,46 @@
       "category": "functionality"
     },
     {
-      "id": "apps/studio/src/app/api/worksheets/route.test.ts:117",
+      "id": "apps/studio/src/app/api/worksheets/route.test.ts:118",
       "name": "requests exactly one example per day and rejects missing days",
       "runner": "vitest",
       "flow": "practice.worksheets",
       "category": "data"
     },
     {
-      "id": "apps/studio/src/app/api/worksheets/route.test.ts:159",
+      "id": "apps/studio/src/app/api/worksheets/route.test.ts:160",
       "name": "rejects markup in a drawing",
       "runner": "vitest",
       "flow": "practice.worksheets",
       "category": "security"
     },
     {
-      "id": "apps/studio/src/app/api/worksheets/route.test.ts:169",
+      "id": "apps/studio/src/app/api/worksheets/route.test.ts:170",
       "name": "pairs all 31 %s with distinct local drawings even when the plan repeats",
       "runner": "vitest",
       "flow": "practice.worksheets",
       "category": "data"
     },
     {
-      "id": "apps/studio/src/app/api/worksheets/route.test.ts:215",
+      "id": "apps/studio/src/app/api/worksheets/route.test.ts:216",
       "name": "plans and illustrates $format with bounded image calls",
       "runner": "vitest",
       "flow": "practice.worksheets",
       "category": "performance"
     },
     {
-      "id": "apps/studio/src/app/api/worksheets/route.test.ts:264",
+      "id": "apps/studio/src/app/api/worksheets/route.test.ts:269",
       "name": "rejects malformed image responses without leaking provider content",
       "runner": "vitest",
       "flow": "practice.worksheets",
       "category": "privacy"
+    },
+    {
+      "id": "apps/studio/src/app/api/worksheets/route.test.ts:280",
+      "name": "returns a retryable 429 without exposing provider details for English dice",
+      "runner": "vitest",
+      "flow": "practice.drawing-dice",
+      "category": "functionality"
     },
     {
       "id": "apps/studio/src/app/api/worksheets/route.test.ts:40",
@@ -2286,56 +2300,56 @@
       "category": "data"
     },
     {
-      "id": "apps/studio/src/app/api/worksheets/route.test.ts:63",
+      "id": "apps/studio/src/app/api/worksheets/route.test.ts:64",
       "name": "uses the shared key file when no direct key is configured",
       "runner": "vitest",
       "flow": "practice.worksheets",
       "category": "functionality"
     },
     {
-      "id": "apps/studio/src/app/api/worksheets/route.test.ts:73",
+      "id": "apps/studio/src/app/api/worksheets/route.test.ts:74",
       "name": "keeps unreadable and empty files private and skips OpenAI",
       "runner": "vitest",
       "flow": "practice.worksheets",
       "category": "privacy"
     },
     {
-      "id": "apps/studio/src/app/api/worksheets/route.test.ts:85",
+      "id": "apps/studio/src/app/api/worksheets/route.test.ts:86",
       "name": "requires a session, same origin and bounded input before calling OpenAI",
       "runner": "vitest",
       "flow": "practice.worksheets",
       "category": "security"
     },
     {
-      "id": "apps/studio/src/app/api/worksheets/route.test.ts:96",
+      "id": "apps/studio/src/app/api/worksheets/route.test.ts:97",
       "name": "returns validated private %s sheets and throttles repeats",
       "runner": "vitest",
       "flow": "practice.worksheets",
       "category": "functionality"
     },
     {
-      "id": "apps/studio/src/components/drawing-dice/drawing-dice.test.tsx:126",
+      "id": "apps/studio/src/components/drawing-dice/drawing-dice.test.tsx:127",
       "name": "exposes each hold as a toggle with a stable accessible name",
       "runner": "vitest",
       "flow": "practice.drawing-dice",
       "category": "a11y"
     },
     {
-      "id": "apps/studio/src/components/drawing-dice/drawing-dice.test.tsx:137",
+      "id": "apps/studio/src/components/drawing-dice/drawing-dice.test.tsx:138",
       "name": "rejects invalid imports without losing the current set #%#",
       "runner": "vitest",
       "flow": "practice.drawing-dice",
       "category": "data"
     },
     {
-      "id": "apps/studio/src/components/drawing-dice/drawing-dice.test.tsx:150",
+      "id": "apps/studio/src/components/drawing-dice/drawing-dice.test.tsx:151",
       "name": "keeps manual editing available after a failed or invalid AI response (%i)",
       "runner": "vitest",
       "flow": "practice.drawing-dice",
       "category": "functionality"
     },
     {
-      "id": "apps/studio/src/components/drawing-dice/drawing-dice.test.tsx:170",
+      "id": "apps/studio/src/components/drawing-dice/drawing-dice.test.tsx:171",
       "name": "prints the selected set and marks the rolled choice for each die",
       "runner": "vitest",
       "flow": "practice.drawing-dice",
@@ -2349,14 +2363,14 @@
       "category": "functionality"
     },
     {
-      "id": "apps/studio/src/components/drawing-dice/drawing-dice.test.tsx:60",
+      "id": "apps/studio/src/components/drawing-dice/drawing-dice.test.tsx:61",
       "name": "limits the library to ten sets while allowing updates and deletion",
       "runner": "vitest",
       "flow": "practice.drawing-dice",
       "category": "data"
     },
     {
-      "id": "apps/studio/src/components/drawing-dice/drawing-dice.test.tsx:80",
+      "id": "apps/studio/src/components/drawing-dice/drawing-dice.test.tsx:81",
       "name": "round-trips a set through JSON when storage is full and prevents duplicate names",
       "runner": "vitest",
       "flow": "practice.drawing-dice",
@@ -3014,21 +3028,21 @@
       "category": "functionality"
     },
     {
-      "id": "apps/studio/src/components/worksheets/worksheet-maker.test.tsx:113",
+      "id": "apps/studio/src/components/worksheets/worksheet-maker.test.tsx:114",
       "name": "updates the topic label and required state when switching to a calendar",
       "runner": "vitest",
       "flow": "practice.worksheets",
       "category": "a11y"
     },
     {
-      "id": "apps/studio/src/components/worksheets/worksheet-maker.test.tsx:127",
+      "id": "apps/studio/src/components/worksheets/worksheet-maker.test.tsx:128",
       "name": "keeps the full prompt and creation time in the %s SVG",
       "runner": "vitest",
       "flow": "practice.worksheets",
       "category": "functionality"
     },
     {
-      "id": "apps/studio/src/components/worksheets/worksheet-maker.test.tsx:167",
+      "id": "apps/studio/src/components/worksheets/worksheet-maker.test.tsx:168",
       "name": "cycles through all editable random topics before repeating",
       "runner": "vitest",
       "flow": "practice.worksheets",
@@ -3042,21 +3056,21 @@
       "category": "functionality"
     },
     {
-      "id": "apps/studio/src/components/worksheets/worksheet-maker.test.tsx:188",
+      "id": "apps/studio/src/components/worksheets/worksheet-maker.test.tsx:189",
       "name": "embeds the sample JPEG once in a standalone SVG download",
       "runner": "vitest",
       "flow": "practice.worksheets",
       "category": "functionality"
     },
     {
-      "id": "apps/studio/src/components/worksheets/worksheet-maker.test.tsx:57",
+      "id": "apps/studio/src/components/worksheets/worksheet-maker.test.tsx:58",
       "name": "shows the selected month of this year and allows a blank theme",
       "runner": "vitest",
       "flow": "practice.worksheets",
       "category": "functionality"
     },
     {
-      "id": "apps/studio/src/components/worksheets/worksheet-maker.test.tsx:84",
+      "id": "apps/studio/src/components/worksheets/worksheet-maker.test.tsx:85",
       "name": "rotates warm-ups until the request resolves with %i",
       "runner": "vitest",
       "flow": "practice.worksheets",
@@ -4414,112 +4428,112 @@
       "category": "security"
     },
     {
-      "id": "packages/fascia/src/components/blocks/app-shell.test.tsx:102",
+      "id": "packages/fascia/src/components/blocks/app-shell.test.tsx:103",
       "name": "renders children inside the main landmark",
       "runner": "vitest",
       "flow": "platform.shell",
       "category": "functionality"
     },
     {
-      "id": "packages/fascia/src/components/blocks/app-shell.test.tsx:108",
+      "id": "packages/fascia/src/components/blocks/app-shell.test.tsx:109",
       "name": "orders the header controls: leading, theme, language, user",
       "runner": "vitest",
       "flow": "platform.shell",
       "category": "functionality"
     },
     {
-      "id": "packages/fascia/src/components/blocks/app-shell.test.tsx:135",
+      "id": "packages/fascia/src/components/blocks/app-shell.test.tsx:136",
       "name": "omits the user chip when signed out",
       "runner": "vitest",
       "flow": "platform.shell",
       "category": "functionality"
     },
     {
-      "id": "packages/fascia/src/components/blocks/app-shell.test.tsx:142",
+      "id": "packages/fascia/src/components/blocks/app-shell.test.tsx:143",
       "name": "renders no sidebar when the slot is omitted",
       "runner": "vitest",
       "flow": "platform.shell",
       "category": "functionality"
     },
     {
-      "id": "packages/fascia/src/components/blocks/app-shell.test.tsx:149",
+      "id": "packages/fascia/src/components/blocks/app-shell.test.tsx:150",
       "name": "renders the sidebar and its mobile trigger when the slot is filled",
       "runner": "vitest",
       "flow": "platform.shell",
       "category": "functionality"
     },
     {
-      "id": "packages/fascia/src/components/blocks/app-shell.test.tsx:157",
+      "id": "packages/fascia/src/components/blocks/app-shell.test.tsx:158",
       "name": "opens the localized About menu and dismisses it with Escape",
       "runner": "vitest",
       "flow": "platform.shell",
       "category": "functionality"
     },
     {
-      "id": "packages/fascia/src/components/blocks/app-shell.test.tsx:177",
+      "id": "packages/fascia/src/components/blocks/app-shell.test.tsx:180",
       "name": "points the footer links at the About site and the repo issues",
       "runner": "vitest",
       "flow": "platform.shell",
       "category": "functionality"
     },
     {
-      "id": "packages/fascia/src/components/blocks/app-shell.test.tsx:199",
+      "id": "packages/fascia/src/components/blocks/app-shell.test.tsx:206",
       "name": "links the About site same-origin when no base href is supplied",
       "runner": "vitest",
       "flow": "platform.shell",
       "category": "functionality"
     },
     {
-      "id": "packages/fascia/src/components/blocks/app-shell.test.tsx:208",
+      "id": "packages/fascia/src/components/blocks/app-shell.test.tsx:215",
       "name": "renders the copyright the app formatted",
       "runner": "vitest",
       "flow": "platform.shell",
       "category": "functionality"
     },
     {
-      "id": "packages/fascia/src/components/blocks/app-shell.test.tsx:215",
+      "id": "packages/fascia/src/components/blocks/app-shell.test.tsx:222",
       "name": "has no accessibility violations when signed in with a sidebar",
       "runner": "vitest",
       "flow": "platform.shell",
       "category": "a11y"
     },
     {
-      "id": "packages/fascia/src/components/blocks/app-shell.test.tsx:49",
+      "id": "packages/fascia/src/components/blocks/app-shell.test.tsx:50",
       "name": "renders the org name and the app name after a separator",
       "runner": "vitest",
       "flow": "platform.shell",
       "category": "functionality"
     },
     {
-      "id": "packages/fascia/src/components/blocks/app-shell.test.tsx:56",
+      "id": "packages/fascia/src/components/blocks/app-shell.test.tsx:57",
       "name": "omits the app name when the surface has none",
       "runner": "vitest",
       "flow": "platform.shell",
       "category": "functionality"
     },
     {
-      "id": "packages/fascia/src/components/blocks/app-shell.test.tsx:65",
+      "id": "packages/fascia/src/components/blocks/app-shell.test.tsx:66",
       "name": "sends the org lockup to the entry point and the app name to this surface",
       "runner": "vitest",
       "flow": "platform.shell",
       "category": "functionality"
     },
     {
-      "id": "packages/fascia/src/components/blocks/app-shell.test.tsx:76",
+      "id": "packages/fascia/src/components/blocks/app-shell.test.tsx:77",
       "name": "falls the org lockup back to homeHref when no entry origin is supplied",
       "runner": "vitest",
       "flow": "platform.shell",
       "category": "functionality"
     },
     {
-      "id": "packages/fascia/src/components/blocks/app-shell.test.tsx:82",
+      "id": "packages/fascia/src/components/blocks/app-shell.test.tsx:83",
       "name": "keeps the header free of permanent notices",
       "runner": "vitest",
       "flow": "platform.shell",
       "category": "functionality"
     },
     {
-      "id": "packages/fascia/src/components/blocks/app-shell.test.tsx:87",
+      "id": "packages/fascia/src/components/blocks/app-shell.test.tsx:88",
       "name": "puts the skip link ahead of the banner and points it at main",
       "runner": "vitest",
       "flow": "platform.shell",

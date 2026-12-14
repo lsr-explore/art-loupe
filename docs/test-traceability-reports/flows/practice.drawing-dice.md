@@ -13,23 +13,24 @@ Drawing prompt generation, dice rolls and saved sets
 | **Severity** | P2 |
 | **Why** | Artists need complete sets of prompts, predictable holds and access to their saved choices. |
 | **Surfaces** | `apps/studio` |
-| **Tests** | 9 (2 parametrized) |
-| **Covered** | a11y 1 · privacy 1 · data 4 · functionality 3 |
+| **Tests** | 10 (2 parametrized) |
+| **Covered** | a11y 1 · privacy 1 · data 4 · functionality 4 |
 | **Not covered** | security · safety · performance |
 
-## Vitest — 9
+## Vitest — 10
 
 | Category | Test | Location |
 | --- | --- | --- |
 | privacy | keeps saved dice separate for artists sharing a browser | `apps/studio/src/app/[locale]/drawing-dice/page.test.tsx:17` |
 | data | generates localized dice and rejects incomplete sets | `apps/studio/src/app/api/worksheets/route.test.ts:40` |
+| functionality | returns a retryable 429 without exposing provider details for English dice | `apps/studio/src/app/api/worksheets/route.test.ts:280` |
 | functionality | generates a draft, saves edits and rolls locally while retaining held faces | `apps/studio/src/components/drawing-dice/drawing-dice.test.tsx:27` |
-| data | limits the library to ten sets while allowing updates and deletion | `apps/studio/src/components/drawing-dice/drawing-dice.test.tsx:60` |
-| data | round-trips a set through JSON when storage is full and prevents duplicate names | `apps/studio/src/components/drawing-dice/drawing-dice.test.tsx:80` |
-| a11y | exposes each hold as a toggle with a stable accessible name | `apps/studio/src/components/drawing-dice/drawing-dice.test.tsx:126` |
-| data | rejects invalid imports without losing the current set #%# | `apps/studio/src/components/drawing-dice/drawing-dice.test.tsx:137` |
-| functionality | keeps manual editing available after a failed or invalid AI response (%i) | `apps/studio/src/components/drawing-dice/drawing-dice.test.tsx:150` |
-| functionality | prints the selected set and marks the rolled choice for each die | `apps/studio/src/components/drawing-dice/drawing-dice.test.tsx:170` |
+| data | limits the library to ten sets while allowing updates and deletion | `apps/studio/src/components/drawing-dice/drawing-dice.test.tsx:61` |
+| data | round-trips a set through JSON when storage is full and prevents duplicate names | `apps/studio/src/components/drawing-dice/drawing-dice.test.tsx:81` |
+| a11y | exposes each hold as a toggle with a stable accessible name | `apps/studio/src/components/drawing-dice/drawing-dice.test.tsx:127` |
+| data | rejects invalid imports without losing the current set #%# | `apps/studio/src/components/drawing-dice/drawing-dice.test.tsx:138` |
+| functionality | keeps manual editing available after a failed or invalid AI response (%i) | `apps/studio/src/components/drawing-dice/drawing-dice.test.tsx:151` |
+| functionality | prints the selected set and marks the rolled choice for each die | `apps/studio/src/components/drawing-dice/drawing-dice.test.tsx:171` |
 
 ---
 

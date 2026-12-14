@@ -1,7 +1,8 @@
 {
   "common": {
     "orgName": "Art Loupe",
-    "appName": "Artist Studio"
+    "appName": "Artist Studio",
+    "aiNotice": "AI may generate unexpected content, including mature themes. Review it before sharing."
   },
   "landing": {
     "description": "Sign in to get structured critique of your work, palette and value studies, and a plan for your next session.",
@@ -10,7 +11,8 @@
     "showPassword": "Show password",
     "hidePassword": "Hide password",
     "signIn": "Sign in",
-    "errorInvalid": "Those credentials weren't recognized. Please try again."
+    "errorInvalid": "Those credentials weren't recognized. Please try again.",
+    "agreement": "You must be 18 or older to use Art Loupe. By signing in, you agree to the <terms>Terms of Use</terms>."
   },
   "dice": {
     "hint": "Roll a sketch idea. Tap a die to hold it for the next roll.",

@@ -64,6 +64,7 @@ const GenerationStatus = ({ subject }: { subject: string }) => {
 };
 
 export const WorksheetMaker = () => {
+  const aiNotice = useTranslations('common')('aiNotice');
   const translate = useTranslations('worksheets');
   const locale = useLocale();
   const [format, setFormat] = useState<Format>('sketches');
@@ -266,6 +267,7 @@ export const WorksheetMaker = () => {
           <GenerationStatus subject={calendar ? monthTitle(date, locale) : translate(format)} />
         )}
         {!linework && <p>{translate(calendar ? 'calendarPrivacy' : 'privacy')}</p>}
+        <p>{aiNotice}</p>
         {error && <p role="alert">{error}</p>}
       </form>
       <section>

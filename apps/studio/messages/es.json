@@ -1,7 +1,8 @@
 {
   "common": {
     "orgName": "Art Loupe",
-    "appName": "Estudio del artista"
+    "appName": "Estudio del artista",
+    "aiNotice": "La IA puede generar contenido inesperado, incluso temas para adultos. Revísalo antes de compartirlo."
   },
   "landing": {
     "description": "Inicia sesión para recibir una crítica estructurada de tu obra, estudios de paleta y valor, y un plan para tu próxima sesión.",
@@ -10,7 +11,8 @@
     "showPassword": "Mostrar contraseña",
     "hidePassword": "Ocultar contraseña",
     "signIn": "Iniciar sesión",
-    "errorInvalid": "No se reconocieron esas credenciales. Inténtalo de nuevo."
+    "errorInvalid": "No se reconocieron esas credenciales. Inténtalo de nuevo.",
+    "agreement": "Debes tener al menos 18 años para usar Art Loupe. Al iniciar sesión, aceptas los <terms>Términos de uso</terms>."
   },
   "dice": {
     "hint": "Lanza los dados para inspirarte. Toca un dado para conservarlo en la próxima tirada.",

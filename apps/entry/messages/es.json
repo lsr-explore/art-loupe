@@ -26,7 +26,7 @@
     "description": "Un estudio para artistas y una vista de operaciones de los agentes que lo sostienen."
   },
   "about": {
-    "constructionNotice": "La sección «Acerca de» está en construcción. Aún estamos añadiendo información.",
+    "constructionNotice": "Art Loupe sigue en desarrollo. Algunas funciones pueden estar incompletas o cambiar a medida que avanza el proyecto.",
     "overview": {
       "title": "Acerca de Art Loupe",
       "intro": "Art Loupe ayuda a los artistas a estudiar una foto de referencia y decidir qué dibujar o pintar.",
@@ -50,12 +50,36 @@
       "intro": "Usa fotos que tengas permiso para compartir. Evita incluir información sensible en imágenes, objetivos y preguntas.",
       "projectsTitle": "Proyectos guardados",
       "projects": "Art Loupe guarda la foto, los ajustes y el análisis en Supabase para que puedas volver a abrir el proyecto. Elige Eliminar proyecto en la biblioteca para borrar el proyecto y sus archivos.",
+      "diceTitle": "Dados de dibujo",
+      "diceStorage": "El navegador guarda los nombres de los juegos y las caras de los dados en el almacenamiento local, por separado para cada cuenta e idioma. Los juegos permanecen en este navegador y dispositivo y no se sincronizan con Supabase. Si borras los datos del sitio, perderás los juegos guardados. Descarga un juego en formato JSON para conservar una copia o llevarlo a otro navegador.",
+      "diceAI": "Las tiradas se realizan en tu navegador. Cuando generas un juego con IA, Art Loupe envía el tema y el idioma a OpenAI.",
       "providersTitle": "Funciones de IA",
       "providers": "El análisis puede enviar contenido del proyecto a proveedores de IA. Las propuestas de dibujo y las hojas generadas utilizan OpenAI. El asistente de aprendizaje envía las preguntas y los mensajes recientes al proveedor de respuestas y puede enviar preguntas a un proveedor de vectores.",
       "cookiesTitle": "Cookies y preferencias",
       "cookies": "Las cookies mantienen tu sesión. El navegador también recuerda tus preferencias de idioma y tema.",
       "tracingTitle": "Supervisión del rendimiento",
       "tracing": "Si está activado, LangSmith recibe nombres de pasos y modelos, tiempos, uso de tokens, costes estimados, reintentos y categorías de error de proyectos y consultas de aprendizaje. Las trazas excluyen las obras, las instrucciones, las respuestas y los identificadores de cuenta."
+    },
+    "terms": {
+      "title": "Términos de uso",
+      "effective": "En vigor desde el 14 de diciembre de 2026",
+      "intro": "Art Loupe es un proyecto experimental de portafolio para estudiar arte y practicar el dibujo. Estos términos se aplican al uso del estudio.",
+      "accessTitle": "Edad y acceso",
+      "access": "Debes tener al menos 18 años para usar Art Loupe. Al iniciar sesión, confirmas que cumples este requisito y aceptas estos términos. Usa solo el acceso que se te ha concedido y mantén tus credenciales en privado.",
+      "conductTitle": "Uso responsable",
+      "conduct": "Respeta los derechos y la privacidad de los demás. No uses el estudio para acosar a otras personas, crear contenido ilegal o que implique explotación, eludir los controles de acceso o interrumpir el servicio.",
+      "aiTitle": "IA y contenido artístico",
+      "ai": "Las sugerencias de la IA pueden contener errores. Las imágenes y propuestas generadas pueden incluir contenido inesperado o sugerente. Las referencias artísticas también pueden incluir desnudos u otros temas para adultos. Revisa los resultados antes de usarlos o compartirlos.",
+      "rightsTitle": "Obras y permisos",
+      "rights": "Conservas tus derechos sobre tu obra original. Envía solo material que tengas permiso para compartir y procesar aquí. Autorizas a Art Loupe a almacenar, procesar y mostrar tus aportaciones para ofrecerte las funciones que utilices. Respeta las licencias y los requisitos de atribución de las obras y el software de terceros.",
+      "privacyTitle": "Privacidad y proveedores de IA",
+      "privacy": "Los proveedores externos de IA pueden procesar tus imágenes, indicaciones y preguntas. Evita incluir información sensible. Consulta el <link>aviso de privacidad</link> para conocer los detalles del tratamiento y almacenamiento de datos.",
+      "availabilityTitle": "Disponibilidad y limitaciones",
+      "availability": "Las funciones y el acceso pueden cambiar o dejar de estar disponibles. Guarda copias de los trabajos que quieras conservar. Art Loupe se ofrece tal cual, sin garantías de precisión ni disponibilidad. En la medida en que lo permita la ley, el titular del proyecto no se responsabiliza de los daños indirectos derivados del uso del estudio.",
+      "changesTitle": "Cambios en estos términos",
+      "changes": "Las actualizaciones se publicarán aquí con una nueva fecha de entrada en vigor. Revisa los términos cuando vuelvas.",
+      "contactTitle": "Preguntas e inquietudes",
+      "contact": "Para consultas privadas, contacta con la persona que te dio acceso. Para comentarios públicos, usa el enlace del pie de página para informar de un problema. Omite datos personales, credenciales y obras privadas."
     }
   }
 }

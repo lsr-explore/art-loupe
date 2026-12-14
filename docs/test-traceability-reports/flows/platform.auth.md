@@ -157,7 +157,7 @@ Acknowledgement gate, sign-in, and the route guard
 | a11y | renders the public landing with no accessibility violations | `apps/studio/e2e/auth.spec.ts:28` |
 | security | redirects the gated home to the landing when unauthenticated | `apps/studio/e2e/auth.spec.ts:41` |
 | security | carries no acknowledgement checkbox and enables sign-in immediately | `apps/studio/e2e/auth.spec.ts:46` |
-| security | labels the identifier for an artist and carries no secondary links | `apps/studio/e2e/auth.spec.ts:55` |
+| security | labels artist credentials and links only to the Terms of Use | `apps/studio/e2e/auth.spec.ts:55` |
 | security | serves the backdrop through the optimizer in a modern format | `apps/studio/e2e/auth.spec.ts:67` |
 | security | signs in, reaches the gated home, and bounces an authed user off the landing | `apps/studio/e2e/auth.spec.ts:91` |
 | security | shows the signed-in identity in the header on every gated page | `apps/studio/e2e/auth.spec.ts:107` |

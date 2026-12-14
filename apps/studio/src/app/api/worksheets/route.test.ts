@@ -55,6 +55,7 @@ describe('worksheet generation', () => {
     const response = await POST(request('dice', 'el mar'));
     expect(await response.json()).toEqual(dice);
     expect(provider.mock.calls[0][1]?.body).toContain('Spanish');
+    expect(provider.mock.calls[0][1]?.body).toContain('sexually explicit or suggestive');
     expect(provider.mock.calls[0][1]?.body).toContain('el mar');
     session.mockResolvedValue({ role: 'artist', username: 'incomplete-dice' });
     expect((await POST(request('dice'))).status).toBe(502);
@@ -205,7 +206,7 @@ const imageRequest = (format: string) =>
     headers: { origin: 'https://studio.test' },
     body: JSON.stringify({
       format,
-      ...(format === 'linework' ? {} : { topic: 'birds' }),
+      ...(format === 'linework' ? {} : { topic: 'birds in flight' }),
       locale: 'en',
       images: true,
       ...(format === 'calendar' ? { date: { month: 12, year: new Date().getFullYear() } } : {}),
@@ -244,6 +245,10 @@ it.each([
       },
     });
     expect(provider).toHaveBeenCalledTimes(1 + pages);
+    for (const [, request] of provider.mock.calls) {
+      expect(request?.body).toContain('sexually explicit or suggestive');
+      expect(request?.body).toContain('substitute a neutral subject');
+    }
     if (format === 'linework') {
       const plan = JSON.parse(String(provider.mock.calls[0][1]?.body)) as {
         messages: { content: string }[];
@@ -269,4 +274,23 @@ it('rejects malformed image responses without leaking provider content', async (
   const result = await POST(imageRequest('steps'));
   expect(result.status).toBe(502);
   expect(await result.text()).not.toContain('PHN2');
+});
+
+// @trace flow=practice.drawing-dice category=functionality
+it('returns a retryable 429 without exposing provider details for English dice', async () => {
+  session.mockResolvedValue({ role: 'artist', username: 'limited-dice' });
+  const provider = vi
+    .spyOn(globalThis, 'fetch')
+    .mockResolvedValueOnce(Response.json({ error: 'private provider details' }, { status: 429 }));
+  const response = await POST(
+    new Request('https://studio.test/api/worksheets', {
+      method: 'POST',
+      headers: { origin: 'https://studio.test' },
+      body: JSON.stringify({ format: 'dice', topic: 'the sea', locale: 'en' }),
+    }),
+  );
+  expect(provider.mock.calls[0][1]?.body).toContain('Create six drawing dice in English');
+  expect(provider.mock.calls[0][1]?.body).toContain('Draw {subject}');
+  expect(response.status).toBe(429);
+  expect(await response.json()).toEqual({ error: 'worksheet_unavailable' });
 });

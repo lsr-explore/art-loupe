@@ -13,16 +13,16 @@ App shell, navigation, theming, and localization
 | **Severity** | P2 |
 | **Why** | The chrome every surface renders identically. Regressions here are wide but shallow, and a11y lives here. |
 | **Surfaces** | `apps/entry` · `apps/studio` · `apps/operations` · `packages/fascia` |
-| **Tests** | 136 (11 parametrized) |
-| **Covered** | a11y 38 · functionality 98 |
+| **Tests** | 137 (11 parametrized) |
+| **Covered** | a11y 38 · functionality 99 |
 | **Not covered** | security · privacy · safety · data · performance |
 
-## Vitest — 127
+## Vitest — 128
 
 | Category | Test | Location |
 | --- | --- | --- |
-| a11y | explains how to interpret AI suggestions | `apps/entry/src/app/[locale]/about/page.test.tsx:21` |
-| a11y | links all three pages from %s | `apps/entry/src/app/[locale]/about/page.test.tsx:25` |
+| a11y | explains how to interpret AI suggestions | `apps/entry/src/app/[locale]/about/page.test.tsx:22` |
+| a11y | links all About pages from %s | `apps/entry/src/app/[locale]/about/page.test.tsx:26` |
 | functionality | renders the headline and supporting copy | `apps/entry/src/app/[locale]/page.test.tsx:27` |
 | functionality | renders the logo decoratively | `apps/entry/src/app/[locale]/page.test.tsx:35` |
 | a11y | has no accessibility violations | `apps/entry/src/app/[locale]/page.test.tsx:43` |
@@ -53,10 +53,11 @@ App shell, navigation, theming, and localization
 | functionality | renders the page heading | `apps/studio/src/app/[locale]/home/page.test.tsx:55` |
 | functionality | offers intake as a link to the project route | `apps/studio/src/app/[locale]/home/page.test.tsx:63` |
 | a11y | has no accessibility violations | `apps/studio/src/app/[locale]/home/page.test.tsx:74` |
-| functionality | renders the heading and the login section | `apps/studio/src/app/[locale]/page.test.tsx:29` |
-| functionality | renders the backdrop as a decorative image, not an announced one | `apps/studio/src/app/[locale]/page.test.tsx:36` |
-| functionality | applies the 0.75 to the image itself rather than as a scrim over it | `apps/studio/src/app/[locale]/page.test.tsx:49` |
-| a11y | has no accessibility violations | `apps/studio/src/app/[locale]/page.test.tsx:59` |
+| functionality | renders the heading and the login section | `apps/studio/src/app/[locale]/page.test.tsx:33` |
+| functionality | renders the backdrop as a decorative image, not an announced one | `apps/studio/src/app/[locale]/page.test.tsx:45` |
+| functionality | applies the 0.75 to the image itself rather than as a scrim over it | `apps/studio/src/app/[locale]/page.test.tsx:58` |
+| a11y | has no accessibility violations | `apps/studio/src/app/[locale]/page.test.tsx:68` |
+| functionality | links to the local Entry terms when no origin is configured | `apps/studio/src/app/[locale]/page.test.tsx:75` |
 | a11y | renders the resource directory in $locale | `apps/studio/src/app/[locale]/resources/page.test.tsx:14` |
 | a11y | links to the active $path page in $locale | `apps/studio/src/components/layout/studio-nav.test.tsx:15` |
 | functionality | renders children when no error occurs | `apps/studio/src/components/ui/error-boundary.test.tsx:15` |
@@ -64,22 +65,22 @@ App shell, navigation, theming, and localization
 | functionality | renders static fallback ReactNode when provided | `apps/studio/src/components/ui/error-boundary.test.tsx:42` |
 | functionality | renders fallback render function with error and reset | `apps/studio/src/components/ui/error-boundary.test.tsx:56` |
 | functionality | resets error state when reset is called | `apps/studio/src/components/ui/error-boundary.test.tsx:80` |
-| functionality | renders the org name and the app name after a separator | `packages/fascia/src/components/blocks/app-shell.test.tsx:49` |
-| functionality | omits the app name when the surface has none | `packages/fascia/src/components/blocks/app-shell.test.tsx:56` |
-| functionality | sends the org lockup to the entry point and the app name to this surface | `packages/fascia/src/components/blocks/app-shell.test.tsx:65` |
-| functionality | falls the org lockup back to homeHref when no entry origin is supplied | `packages/fascia/src/components/blocks/app-shell.test.tsx:76` |
-| functionality | keeps the header free of permanent notices | `packages/fascia/src/components/blocks/app-shell.test.tsx:82` |
-| functionality | puts the skip link ahead of the banner and points it at main | `packages/fascia/src/components/blocks/app-shell.test.tsx:87` |
-| functionality | renders children inside the main landmark | `packages/fascia/src/components/blocks/app-shell.test.tsx:102` |
-| functionality | orders the header controls: leading, theme, language, user | `packages/fascia/src/components/blocks/app-shell.test.tsx:108` |
-| functionality | omits the user chip when signed out | `packages/fascia/src/components/blocks/app-shell.test.tsx:135` |
-| functionality | renders no sidebar when the slot is omitted | `packages/fascia/src/components/blocks/app-shell.test.tsx:142` |
-| functionality | renders the sidebar and its mobile trigger when the slot is filled | `packages/fascia/src/components/blocks/app-shell.test.tsx:149` |
-| functionality | opens the localized About menu and dismisses it with Escape | `packages/fascia/src/components/blocks/app-shell.test.tsx:157` |
-| functionality | points the footer links at the About site and the repo issues | `packages/fascia/src/components/blocks/app-shell.test.tsx:177` |
-| functionality | links the About site same-origin when no base href is supplied | `packages/fascia/src/components/blocks/app-shell.test.tsx:199` |
-| functionality | renders the copyright the app formatted | `packages/fascia/src/components/blocks/app-shell.test.tsx:208` |
-| a11y | has no accessibility violations when signed in with a sidebar | `packages/fascia/src/components/blocks/app-shell.test.tsx:215` |
+| functionality | renders the org name and the app name after a separator | `packages/fascia/src/components/blocks/app-shell.test.tsx:50` |
+| functionality | omits the app name when the surface has none | `packages/fascia/src/components/blocks/app-shell.test.tsx:57` |
+| functionality | sends the org lockup to the entry point and the app name to this surface | `packages/fascia/src/components/blocks/app-shell.test.tsx:66` |
+| functionality | falls the org lockup back to homeHref when no entry origin is supplied | `packages/fascia/src/components/blocks/app-shell.test.tsx:77` |
+| functionality | keeps the header free of permanent notices | `packages/fascia/src/components/blocks/app-shell.test.tsx:83` |
+| functionality | puts the skip link ahead of the banner and points it at main | `packages/fascia/src/components/blocks/app-shell.test.tsx:88` |
+| functionality | renders children inside the main landmark | `packages/fascia/src/components/blocks/app-shell.test.tsx:103` |
+| functionality | orders the header controls: leading, theme, language, user | `packages/fascia/src/components/blocks/app-shell.test.tsx:109` |
+| functionality | omits the user chip when signed out | `packages/fascia/src/components/blocks/app-shell.test.tsx:136` |
+| functionality | renders no sidebar when the slot is omitted | `packages/fascia/src/components/blocks/app-shell.test.tsx:143` |
+| functionality | renders the sidebar and its mobile trigger when the slot is filled | `packages/fascia/src/components/blocks/app-shell.test.tsx:150` |
+| functionality | opens the localized About menu and dismisses it with Escape | `packages/fascia/src/components/blocks/app-shell.test.tsx:158` |
+| functionality | points the footer links at the About site and the repo issues | `packages/fascia/src/components/blocks/app-shell.test.tsx:180` |
+| functionality | links the About site same-origin when no base href is supplied | `packages/fascia/src/components/blocks/app-shell.test.tsx:206` |
+| functionality | renders the copyright the app formatted | `packages/fascia/src/components/blocks/app-shell.test.tsx:215` |
+| a11y | has no accessibility violations when signed in with a sidebar | `packages/fascia/src/components/blocks/app-shell.test.tsx:222` |
 | functionality | names the persistent rail as a navigation landmark | `packages/fascia/src/components/blocks/app-sidebar.test.tsx:43` |
 | functionality | keeps the overlay closed until the trigger is used | `packages/fascia/src/components/blocks/app-sidebar.test.tsx:50` |
 | functionality | opens a dialog carrying the same links | `packages/fascia/src/components/blocks/app-sidebar.test.tsx:57` |

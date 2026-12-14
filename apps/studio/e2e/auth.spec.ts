@@ -52,16 +52,16 @@ test.describe(
       await expect(page.getByRole('button', { name: 'Sign in' })).toBeEnabled();
     });
 
-    test('labels the identifier for an artist and carries no secondary links', async ({ page }) => {
+    test('labels artist credentials and links only to the Terms of Use', async ({ page }) => {
       await page.goto('/en');
 
       await expect(page.getByLabel('Artist ID')).toBeVisible();
       await expect(page.getByLabel('Password', { exact: true })).toBeVisible();
 
-      // Request Access and Forgot Password are both removed, leaving
-      // fields plus submit. Asserting on the card rather than the page keeps the
-      // shell's own footer links out of the count.
-      await expect(page.locator('[data-slot="card"]').getByRole('link')).toHaveCount(0);
+      const cardLinks = page.locator('[data-slot="card"]').getByRole('link');
+      await expect(cardLinks).toHaveCount(1);
+      await expect(cardLinks).toHaveAccessibleName('Terms of Use');
+      await expect(cardLinks).toHaveAttribute('href', /\/en\/about\/terms$/);
     });
 
     test('serves the backdrop through the optimizer in a modern format', async ({ page }) => {
