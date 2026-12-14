@@ -31,7 +31,7 @@ describe('About section', () => {
   ] as const)('links all About pages from %s', async (title, page, metadata) => {
     expect(await metadata()).toEqual({ title });
     const { container } = render(await AboutLayout({ children: await page() }));
-    expect(screen.getByRole('note')).toHaveTextContent(/About section is under construction/);
+    expect(screen.getByRole('note')).toHaveTextContent(/Art Loupe is still under construction/);
     expect(screen.getByRole('heading', { level: 1, name: title })).toBeInTheDocument();
     expect(
       within(screen.getByRole('navigation'))

@@ -26,7 +26,7 @@
     "description": "Un estudio para artistas y una vista de operaciones de los agentes que lo sostienen."
   },
   "about": {
-    "constructionNotice": "La sección «Acerca de» está en construcción. Aún estamos añadiendo información.",
+    "constructionNotice": "Art Loupe sigue en desarrollo. Algunas funciones pueden estar incompletas o cambiar a medida que avanza el proyecto.",
     "overview": {
       "title": "Acerca de Art Loupe",
       "intro": "Art Loupe ayuda a los artistas a estudiar una foto de referencia y decidir qué dibujar o pintar.",
