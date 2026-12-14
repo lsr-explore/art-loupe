@@ -8,11 +8,13 @@ export const StudioNav = () => {
   const path = usePathname();
   return (
     <nav aria-label={useTranslations('nav')('label')} className="border-b bg-card">
-      <div className="mx-auto flex max-w-7xl gap-4 px-4 text-sm font-medium sm:gap-8 sm:px-6">
+      <div className="mx-auto flex max-w-7xl flex-wrap gap-x-4 px-4 text-sm font-medium sm:px-6 md:gap-x-8">
         {(
           [
             ['projects', '/home'],
             ['tools', '/tools'],
+            ['getInspired', '/get-inspired'],
+            ['worksheets', '/worksheets'],
             ['learn', '/learn'],
           ] as const
         ).map(([key, href]) => (

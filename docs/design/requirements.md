@@ -16,7 +16,7 @@ test-traceability flows, and by the operations dashboard panels. Add, never renu
 Art Loupe turns a reference photograph into a medium-aware, time-boxed working plan for a
 human artist. Every recommendation traces to exactly one of three evidence classes — a
 **measured** pixel fact, a **cited** instructional source, or an explicitly labelled
-artistic **choice**. The system never generates or alters imagery.
+artistic **choice**. The critique graph never generates or alters imagery.
 
 The evidence taxonomy is not presentation polish. It is the anti-confabulation guardrail,
 the shape of the typed contracts, the axis the operations dashboard reports on, and the
@@ -276,8 +276,10 @@ retrieval while carrying a higher number range than the sections that follow it.
 
 ### 4.9 Safety and refusal — FR-800
 
-- **FR-801 (P0)** **Zero image generation.** No provider image endpoint is reachable from
-  any graph node. Asserted in CI as a build-time reachability check, not only a runtime test.
+- **FR-801 (P0)** **No image generation in the agent graph.** No provider image endpoint
+  is reachable from any graph node. The standalone Studio worksheet route may create
+  labelled practice illustrations from text only. It cannot use uploaded references
+  or contribute generated images to analysis, critique or measured claims.
 - **FR-802 (P0)** No identity recognition and no inference of sensitive traits — age, race,
   gender, health, emotion — from a face. An explicit, tested refusal category.
 - **FR-803 (P0)** Injection screening on every untrusted surface: EXIF, filename,
@@ -289,7 +291,7 @@ retrieval while carrying a higher number range than the sections that follow it.
 - **FR-806** Deletion propagates from the original to every derivative and to every cached
   artifact keyed by its checksum.
 - **FR-807** The acknowledgement gate states the three commitments before any upload is
-  possible: we never generate art, your uploads stay yours, here is the retention policy.
+  possible. Explain the worksheet exception, upload ownership and retention policy.
 
 ### 4.10 Operations — FR-900
 

@@ -10,10 +10,9 @@ working plan in the artist's medium. Every claim in the plan is **measured** (a 
 fact), **cited** (an open-access instructional source), or **chosen** (an explicitly
 labelled artistic call).
 
-> **The system never generates or alters imagery.** It reasons about a photograph the
-> artist supplies, and the artist makes the work. That is a design commitment, not a
-> limitation: it keeps the tool on the right side of authorship and copyright, and it
-> keeps "never generates" structurally verifiable rather than a policy promise.
+> **Critique and analysis use the artist’s reference.** Only the standalone worksheet
+> generator can request new practice illustrations from OpenAI. It uses text prompts
+> and keeps its output separate from uploads, measured studies and critique.
 
 ⚠️ **Educational demonstration only.** Art Loupe is a portfolio/capstone demo. It is not
 a valuation, authentication, or legal service. See [`NOTICE`](./NOTICE).

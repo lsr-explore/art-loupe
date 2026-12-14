@@ -1,0 +1,161 @@
+.maker {
+  display: grid;
+  grid-template-columns: minmax(0, 21rem) minmax(0, 45rem);
+  gap: clamp(1rem, 4vw, 4rem);
+  width: min(100%, 74rem);
+  margin: 0 auto;
+  padding: 2rem 1rem;
+  align-items: start;
+}
+
+.maker h1 {
+  font-size: 1.85rem;
+  font-weight: 650;
+  letter-spacing: -0.035em;
+  margin-bottom: 1.6rem;
+  line-height: 1.2;
+}
+
+.maker fieldset {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.maker label {
+  font-weight: 500;
+}
+
+.maker input {
+  margin-right: 0.6rem;
+  accent-color: var(--primary);
+}
+
+.maker textarea,
+.maker select {
+  display: block;
+  width: 100%;
+  margin-top: 0.45rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 0.55rem;
+  padding: 0.7rem;
+  font-weight: 400;
+}
+
+.maker button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-weight: 500;
+  font-size: 0.875rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.8rem;
+  border-radius: 0.6rem;
+  cursor: pointer;
+  border: 1px solid var(--border);
+}
+
+.maker button:hover {
+  background: var(--muted);
+}
+
+.maker button[type="submit"] {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+.maker button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.maker p {
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+  margin-top: 0.8rem;
+}
+
+.maker p[role="alert"] {
+  color: var(--destructive);
+}
+
+.progress {
+  margin-top: 1rem;
+  padding: 1rem;
+  background: var(--muted);
+  border-radius: 0.6rem;
+  font-size: 0.875rem;
+}
+
+.progress span {
+  display: block;
+  font-variant-numeric: tabular-nums;
+}
+
+.progress p {
+  min-height: 4.5em;
+  color: var(--foreground);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.actions output {
+  margin-right: auto;
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+
+.paper {
+  box-shadow: 0 3px 18px #1a2c391a;
+  border: 1px solid var(--border);
+}
+
+.paper svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (width < 800px) {
+  .maker {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .actions output {
+    width: 100%;
+  }
+}
+
+@media print {
+  body:has(.paper),
+  body *:has(.paper) {
+    display: block !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+    height: auto !important;
+    min-height: 0 !important;
+    width: 100% !important;
+  }
+
+  body:has(.paper) *:not(:has(.paper), .paper, .paper *) {
+    display: none !important;
+  }
+
+  .paper {
+    border: 0;
+    box-shadow: none;
+  }
+
+  .paper svg {
+    height: 96vh;
+  }
+}
