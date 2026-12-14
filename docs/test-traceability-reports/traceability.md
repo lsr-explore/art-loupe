@@ -40,18 +40,18 @@ exists, the detail tells you what it covers.
 | [`plan.synthesis`](flows/plan.synthesis.md) | P1 | 1 | – | – | 1 | 1 | – | 27 | 30 |
 | **plan** | | 1 | – | – | 2 | 1 | – | 42 | **46** |
 | [`platform.agent-runtime`](flows/platform.agent-runtime.md) | P1 | – | 83 | 1 | – | 3 | 1 | 87 | 175 |
-| [`platform.auth`](flows/platform.auth.md) | P1 | 5 | 121 | – | – | – | – | 13 | 139 |
+| [`platform.auth`](flows/platform.auth.md) | P1 | 5 | 122 | – | – | – | – | 13 | 140 |
 | [`platform.contracts`](flows/platform.contracts.md) | P2 | – | – | – | – | 30 | – | – | 30 |
 | [`platform.shell`](flows/platform.shell.md) | P2 | 35 | – | – | – | – | – | 110 | 145 |
-| **platform** | | 40 | 204 | 1 | – | 33 | 1 | 210 | **489** |
-| [`practice.drawing-dice`](flows/practice.drawing-dice.md) | P2 | 1 | – | – | – | 3 | – | 1 | 5 |
+| **platform** | | 40 | 205 | 1 | – | 33 | 1 | 210 | **490** |
+| [`practice.drawing-dice`](flows/practice.drawing-dice.md) | P2 | 1 | – | 1 | – | 4 | – | 3 | 9 |
 | [`practice.worksheets`](flows/practice.worksheets.md) | P2 | 1 | 2 | 2 | – | 3 | 1 | 7 | 16 |
-| **practice** | | 2 | 2 | 2 | – | 6 | 1 | 8 | **21** |
+| **practice** | | 2 | 2 | 3 | – | 7 | 1 | 10 | **25** |
 | [`retrieval.grounding`](flows/retrieval.grounding.md) | P0 | 2 | 8 | – | 39 | 8 | – | 4 | 61 |
 | **retrieval** | | 2 | 8 | – | 39 | 8 | – | 4 | **61** |
 | [`safety.untrusted-input`](flows/safety.untrusted-input.md) | P0 | – | 18 | – | 55 | – | – | – | 73 |
 | **safety** | | – | 18 | – | 55 | – | – | – | **73** |
-| **all flows** | | **79** | **333** | **4** | **107** | **131** | **6** | **687** | **1347** |
+| **all flows** | | **79** | **334** | **5** | **107** | **132** | **6** | **689** | **1352** |
 
 ## Gaps
 
@@ -90,6 +90,6 @@ Three specific limits:
 | Runner | Tagged | Untagged | Total |
 | --- | --- | --- | --- |
 | pytest | 574 | 0 | 574 |
-| Vitest | 731 | 0 | 731 |
+| Vitest | 736 | 0 | 736 |
 | Playwright | 42 | 0 | 42 |
-| **All** | **1347** | **0** | **1347** |
+| **All** | **1352** | **0** | **1352** |

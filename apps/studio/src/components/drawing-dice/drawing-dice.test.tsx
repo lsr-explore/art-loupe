@@ -17,6 +17,8 @@ const click = (name: string) => fireEvent.click(screen.getByRole('button', { nam
 
 afterEach(() => {
   cleanup();
+  vi.useRealTimers();
+  vi.unstubAllGlobals();
   vi.restoreAllMocks();
   localStorage.clear();
 });
@@ -75,7 +77,7 @@ it('limits the library to ten sets while allowing updates and deletion', () => {
 });
 
 // @trace flow=practice.drawing-dice category=data
-it('keeps the edited set downloadable when storage is full', () => {
+it('round-trips a set through JSON when storage is full and prevents duplicate names', async () => {
   mount();
   vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
     throw new Error('quota');
@@ -84,6 +86,39 @@ it('keeps the edited set downloadable when storage is full', () => {
   change(screen.getByLabelText('Set name'), 'Clouds');
   click('Save set');
   expect(screen.getByRole('alert')).toHaveTextContent('Download');
+  expect(screen.getByRole('combobox')).toHaveValue('Clouds');
+  const create = vi.fn((_blob: Blob) => 'blob:clouds');
+  const revoke = vi.fn();
+  vi.stubGlobal(
+    'URL',
+    class extends URL {
+      static createObjectURL = create;
+      static revokeObjectURL = revoke;
+    },
+  );
+  const download = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
+  vi.useFakeTimers();
+  click('Download JSON');
+  const link = download.mock.contexts[0];
+  expect.assert(link instanceof HTMLAnchorElement);
+  expect(link.download).toBe('art-loupe-drawing-dice.json');
+  expect(link.href).toBe('blob:clouds');
+  vi.advanceTimersByTime(1000);
+  expect(revoke).toHaveBeenCalledWith('blob:clouds');
+  vi.useRealTimers();
+
+  const blob = create.mock.calls[0][0];
+  expect(blob.type).toBe('application/json');
+  const picker = screen.getByLabelText('Import JSON');
+  const open = vi.spyOn(picker, 'click');
+  click('Import JSON');
+  expect(open).toHaveBeenCalledOnce();
+  fireEvent.change(picker, { target: { files: [new File([blob], link.download)] } });
+  expect(await screen.findByLabelText('Set name')).toHaveValue('Clouds');
+  expect(screen.getAllByLabelText(/^Face /)).toHaveLength(36);
+  click('Save set');
+  expect(screen.getByText(messages.dice.duplicate)).toHaveAttribute('role', 'alert');
+  click('Cancel');
   expect(screen.getByRole('combobox')).toHaveValue('Clouds');
 });
 
@@ -96,4 +131,62 @@ it('exposes each hold as a toggle with a stable accessible name', () => {
   expect(screen.getByRole('button', { name, pressed: true })).toBe(die);
   click(name);
   expect(screen.getByRole('button', { name, pressed: false })).toBe(die);
+});
+
+// @trace flow=practice.drawing-dice category=data
+it.each(['{}', 'x'.repeat(16001)])(
+  'rejects invalid imports without losing the current set #%#',
+  async (text) => {
+    mount();
+    const input = screen.getByLabelText('Import JSON');
+    fireEvent.change(input, { target: { files: [new File([text], 'set.json')] } });
+    expect(await screen.findByRole('alert')).toHaveTextContent(messages.dice.invalid);
+    expect(screen.getByRole('button', { name: 'Subject: a sleepy fox' })).toBeEnabled();
+    expect(localStorage.length).toBe(0);
+  },
+);
+
+// @trace flow=practice.drawing-dice category=functionality
+it.each([
+  [429, messages.dice.wait],
+  [503, messages.dice.unavailable],
+  [502, messages.dice.failed],
+  [200, messages.dice.failed],
+] as const)(
+  'keeps manual editing available after a failed or invalid AI response (%i)',
+  async (status, message) => {
+    vi.spyOn(globalThis, 'fetch').mockResolvedValue(Response.json({}, { status }));
+    mount();
+    change(screen.getByLabelText('Theme for AI dice'), 'Rain');
+    click('Generate with AI');
+    expect(await screen.findByRole('alert')).toHaveTextContent(message);
+    click('Customize');
+    expect(screen.queryByRole('alert')).toBeNull();
+    expect(screen.getByLabelText('Set name')).toBeEnabled();
+  },
+);
+
+// @trace flow=practice.drawing-dice category=functionality
+it('prints the selected set and marks the rolled choice for each die', () => {
+  const print = vi.spyOn(window, 'print').mockImplementation(() => {});
+  const { container } = mount();
+  click('Customize');
+  change(screen.getByLabelText('Set name'), 'Harbor');
+  change(screen.getAllByRole('textbox', { name: 'Face 1' })[0], 'a lighthouse');
+  click('Save set');
+  change(screen.getByRole('combobox'), '');
+  expect(screen.getByRole('button', { name: 'Subject: a sleepy fox' })).toBeEnabled();
+  change(screen.getByRole('combobox'), 'Harbor');
+  click('Customize');
+  click('Use original faces');
+  expect(screen.getAllByRole('textbox', { name: 'Face 1' })[0]).toHaveValue('a sleepy fox');
+  click('Cancel');
+  click('Print / Save PDF');
+  expect(print).toHaveBeenCalledOnce();
+  const plan = container.querySelector('[data-print-plan]');
+  expect(plan).toHaveTextContent('Harbor');
+  expect(plan).toHaveTextContent('Draw a lighthouse');
+  const choices = plan?.querySelectorAll('li.underline');
+  expect(choices).toHaveLength(6);
+  expect(choices?.[0]).toHaveTextContent('a lighthouse');
 });

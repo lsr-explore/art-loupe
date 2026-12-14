@@ -13,8 +13,8 @@ Acknowledgement gate, sign-in, and the route guard
 | **Severity** | P1 |
 | **Why** | Two independent gates in a fixed order. Reorder them and every visitor lands somewhere wrong, silently — the gate chain is snapshot-tested for exactly that reason. |
 | **Surfaces** | `apps/entry` · `apps/studio` · `apps/operations` · `packages/auth` · `packages/fascia` · `python/libs/auth` · `python/services/agent` |
-| **Tests** | 139 (4 parametrized) |
-| **Covered** | a11y 5 · security 121 · functionality 13 |
+| **Tests** | 140 (4 parametrized) |
+| **Covered** | a11y 5 · security 122 · functionality 13 |
 | **Not covered** | privacy · safety · data · performance |
 
 ## pytest — 23
@@ -45,7 +45,7 @@ Acknowledgement gate, sign-in, and the route guard
 | security | test_following_a_run_without_a_token_is_refused | `python/services/agent/tests/test_service.py:455` |
 | security | test_another_artists_run_is_not_found | `python/services/agent/tests/test_service.py:499` |
 
-## Vitest — 99
+## Vitest — 100
 
 | Category | Test | Location |
 | --- | --- | --- |
@@ -56,6 +56,7 @@ Acknowledgement gate, sign-in, and the route guard
 | security | uses the demo provider only when AUTH_PROVIDER asks for it | `apps/operations/src/app/[locale]/actions.test.ts:98` |
 | security | still restricts roles when the demo provider is in use | `apps/operations/src/app/[locale]/actions.test.ts:108` |
 | security | fails closed when Supabase is not configured | `apps/operations/src/app/[locale]/actions.test.ts:118` |
+| security | does not render a dice library without a session | `apps/studio/src/app/[locale]/drawing-dice/page.test.tsx:43` |
 | security | refuses a traversal attempt without asking Storage | `apps/studio/src/app/api/images/[...key]/route.test.ts:55` |
 | security | refuses an uppercase UUID, which no key this system wrote ever carries | `apps/studio/src/app/api/images/[...key]/route.test.ts:64` |
 | security | answers 404 when the session carries no Supabase token | `apps/studio/src/app/api/images/[...key]/route.test.ts:73` |

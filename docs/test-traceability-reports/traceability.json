@@ -3,9 +3,9 @@
   "totals": {
     "tagged": {
       "pytest": 574,
-      "vitest": 731,
+      "vitest": 736,
       "playwright": 42,
-      "all": 1347
+      "all": 1352
     },
     "untagged": {
       "pytest": 0,
@@ -15,9 +15,9 @@
     },
     "all": {
       "pytest": 574,
-      "vitest": 731,
+      "vitest": 736,
       "playwright": 42,
-      "all": 1347
+      "all": 1352
     }
   },
   "by_flow": {
@@ -226,7 +226,7 @@
       "title": "Acknowledgement gate, sign-in, and the route guard",
       "counts": {
         "a11y": 5,
-        "security": 121,
+        "security": 122,
         "privacy": 0,
         "safety": 0,
         "data": 0,
@@ -235,10 +235,10 @@
       },
       "runners": {
         "pytest": 23,
-        "vitest": 99,
+        "vitest": 100,
         "playwright": 17
       },
-      "total": 139,
+      "total": 140,
       "parametrized": 4
     },
     "canvas.session-plan": {
@@ -387,19 +387,19 @@
       "counts": {
         "a11y": 1,
         "security": 0,
-        "privacy": 0,
+        "privacy": 1,
         "safety": 0,
-        "data": 3,
+        "data": 4,
         "performance": 0,
-        "functionality": 1
+        "functionality": 3
       },
       "runners": {
         "pytest": 0,
-        "vitest": 5,
+        "vitest": 9,
         "playwright": 0
       },
-      "total": 5,
-      "parametrized": 0
+      "total": 9,
+      "parametrized": 2
     },
     "practice.worksheets": {
       "severity": "P2",
@@ -1551,6 +1551,20 @@
       "category": "functionality"
     },
     {
+      "id": "apps/studio/src/app/[locale]/drawing-dice/page.test.tsx:17",
+      "name": "keeps saved dice separate for artists sharing a browser",
+      "runner": "vitest",
+      "flow": "practice.drawing-dice",
+      "category": "privacy"
+    },
+    {
+      "id": "apps/studio/src/app/[locale]/drawing-dice/page.test.tsx:43",
+      "name": "does not render a dice library without a session",
+      "runner": "vitest",
+      "flow": "platform.auth",
+      "category": "security"
+    },
+    {
       "id": "apps/studio/src/app/[locale]/home/page.test.tsx:105",
       "name": "does not query saved projects with an expired token",
       "runner": "vitest",
@@ -2335,32 +2349,53 @@
       "category": "functionality"
     },
     {
-      "id": "apps/studio/src/components/drawing-dice/drawing-dice.test.tsx:25",
+      "id": "apps/studio/src/components/drawing-dice/drawing-dice.test.tsx:126",
+      "name": "exposes each hold as a toggle with a stable accessible name",
+      "runner": "vitest",
+      "flow": "practice.drawing-dice",
+      "category": "a11y"
+    },
+    {
+      "id": "apps/studio/src/components/drawing-dice/drawing-dice.test.tsx:137",
+      "name": "rejects invalid imports without losing the current set #%#",
+      "runner": "vitest",
+      "flow": "practice.drawing-dice",
+      "category": "data"
+    },
+    {
+      "id": "apps/studio/src/components/drawing-dice/drawing-dice.test.tsx:150",
+      "name": "keeps manual editing available after a failed or invalid AI response (%i)",
+      "runner": "vitest",
+      "flow": "practice.drawing-dice",
+      "category": "functionality"
+    },
+    {
+      "id": "apps/studio/src/components/drawing-dice/drawing-dice.test.tsx:170",
+      "name": "prints the selected set and marks the rolled choice for each die",
+      "runner": "vitest",
+      "flow": "practice.drawing-dice",
+      "category": "functionality"
+    },
+    {
+      "id": "apps/studio/src/components/drawing-dice/drawing-dice.test.tsx:27",
       "name": "generates a draft, saves edits and rolls locally while retaining held faces",
       "runner": "vitest",
       "flow": "practice.drawing-dice",
       "category": "functionality"
     },
     {
-      "id": "apps/studio/src/components/drawing-dice/drawing-dice.test.tsx:58",
+      "id": "apps/studio/src/components/drawing-dice/drawing-dice.test.tsx:60",
       "name": "limits the library to ten sets while allowing updates and deletion",
       "runner": "vitest",
       "flow": "practice.drawing-dice",
       "category": "data"
     },
     {
-      "id": "apps/studio/src/components/drawing-dice/drawing-dice.test.tsx:78",
-      "name": "keeps the edited set downloadable when storage is full",
+      "id": "apps/studio/src/components/drawing-dice/drawing-dice.test.tsx:80",
+      "name": "round-trips a set through JSON when storage is full and prevents duplicate names",
       "runner": "vitest",
       "flow": "practice.drawing-dice",
       "category": "data"
-    },
-    {
-      "id": "apps/studio/src/components/drawing-dice/drawing-dice.test.tsx:91",
-      "name": "exposes each hold as a toggle with a stable accessible name",
-      "runner": "vitest",
-      "flow": "practice.drawing-dice",
-      "category": "a11y"
     },
     {
       "id": "apps/studio/src/components/inspiration/inspiration-search.test.tsx:113",
