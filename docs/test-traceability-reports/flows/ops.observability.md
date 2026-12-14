@@ -12,12 +12,12 @@ Cost, latency, evaluation health, and corpus ingestion
 | --- | --- |
 | **Severity** | P2 |
 | **Why** | An internal surface. A wrong number here misleads the operator, not the artist. |
-| **Surfaces** | `apps/operations` · `python/services/agent` · `packages/schemas` · `python/libs/metering` |
-| **Tests** | 123 (2 parametrized) |
-| **Covered** | a11y 11 · security 10 · privacy 1 · data 16 · functionality 85 |
+| **Surfaces** | `apps/operations` · `apps/studio` · `python/services/agent` · `packages/schemas` · `python/libs/metering` |
+| **Tests** | 135 (2 parametrized) |
+| **Covered** | a11y 11 · security 10 · privacy 3 · data 17 · functionality 94 |
 | **Not covered** | safety · performance |
 
-## pytest — 46
+## pytest — 52
 
 | Category | Test | Location |
 | --- | --- | --- |
@@ -32,6 +32,7 @@ Cost, latency, evaluation health, and corpus ingestion
 | functionality | test_an_unknown_model_is_unpriced_rather_than_free | `python/libs/metering/tests/test_pricing.py:54` |
 | functionality | test_the_refusal_fallback_target_is_priced | `python/libs/metering/tests/test_pricing.py:66` |
 | functionality | test_model_ids_carry_no_date_suffix | `python/libs/metering/tests/test_pricing.py:75` |
+| functionality | test_practice_and_embedding_rates | `python/libs/metering/tests/test_pricing.py:85` |
 | functionality | test_a_node_that_reports_nothing_still_produces_a_row | `python/libs/metering/tests/test_recorder.py:29` |
 | functionality | test_latency_is_measured_not_declared | `python/libs/metering/tests/test_recorder.py:47` |
 | functionality | test_usage_reported_from_inside_the_node_lands_on_that_node | `python/libs/metering/tests/test_recorder.py:55` |
@@ -56,6 +57,7 @@ Cost, latency, evaluation health, and corpus ingestion
 | data | test_unpriced_is_counted_beside_the_priced_sum_never_folded_into_it | `python/services/agent/tests/test_ops_cost.py:210` |
 | functionality | test_pooled_connections_read_one_snapshot_as_the_role | `python/services/agent/tests/test_ops_cost.py:280` |
 | security | test_the_reader_role_sees_the_ledger_and_nothing_else | `python/services/agent/tests/test_ops_cost.py:302` |
+| functionality | test_feature_spend_and_resolved_models | `python/services/agent/tests/test_ops_cost.py:321` |
 | security | test_only_an_operator_may_read_run_health | `python/services/agent/tests/test_ops_runs.py:73` |
 | functionality | test_an_unknown_run_is_a_404_and_a_malformed_id_a_422 | `python/services/agent/tests/test_ops_runs.py:88` |
 | functionality | test_an_unreachable_database_is_a_503 | `python/services/agent/tests/test_ops_runs.py:100` |
@@ -67,8 +69,12 @@ Cost, latency, evaluation health, and corpus ingestion
 | functionality | test_an_unknown_run_is_not_found | `python/services/agent/tests/test_ops_runs.py:336` |
 | privacy | test_the_reader_cannot_see_a_runs_result_or_its_owner | `python/services/agent/tests/test_ops_runs.py:344` |
 | functionality | test_steps_pair_a_finish_only_with_its_own_node | `python/services/agent/tests/test_ops_runs.py:381` |
+| functionality | test_trace_limit_and_private_links | `python/services/agent/tests/test_ops_runs.py:400` |
+| functionality | test_only_signed_current_receipts_are_priced | `python/services/agent/tests/test_practice_metrics.py:17` |
+| privacy | test_trace_contains_only_safe_measurements | `python/services/agent/tests/test_trace_export.py:14` |
+| privacy | test_tracing_needs_opt_in_and_is_disabled_in_ci | `python/services/agent/tests/test_trace_export.py:49` |
 
-## Vitest — 77
+## Vitest — 83
 
 | Category | Test | Location |
 | --- | --- | --- |
@@ -88,27 +94,30 @@ Cost, latency, evaluation health, and corpus ingestion
 | functionality | is a 404 when the agent has no such run | `apps/operations/src/app/[locale]/runs/[id]/page.test.tsx:62` |
 | functionality | explains any other failed read | `apps/operations/src/app/[locale]/runs/[id]/page.test.tsx:67` |
 | a11y | has no accessibility violations | `apps/operations/src/app/[locale]/runs/[id]/page.test.tsx:74` |
-| functionality | renders a real zero as $0.00 | `apps/operations/src/components/costs/cost-panel.test.tsx:27` |
-| functionality | renders an unpriced cost as the word, never as $0.00 | `apps/operations/src/components/costs/cost-panel.test.tsx:32` |
-| functionality | states a sum with unpriced rows as a lower bound | `apps/operations/src/components/costs/cost-panel.test.tsx:39` |
-| functionality | carries the lower bound into the spend total | `apps/operations/src/components/costs/cost-panel.test.tsx:45` |
-| functionality | says how many runs it left out | `apps/operations/src/components/costs/cost-panel.test.tsx:51` |
-| functionality | says so when the window is empty rather than rendering empty tables | `apps/operations/src/components/costs/cost-panel.test.tsx:58` |
-| functionality | explains the %s state | `apps/operations/src/components/costs/cost-panel.test.tsx:64` |
-| a11y | does not rely on color to tell unpriced from zero | `apps/operations/src/components/costs/cost-panel.test.tsx:74` |
-| a11y | has no accessibility violations with data | `apps/operations/src/components/costs/cost-panel.test.tsx:85` |
-| a11y | has no accessibility violations when unavailable | `apps/operations/src/components/costs/cost-panel.test.tsx:93` |
-| functionality | calculates success rate from completed runs and flags attention | `apps/operations/src/components/overview-panel.test.tsx:44` |
-| functionality | keeps partial spend honest and links to the selected window | `apps/operations/src/components/overview-panel.test.tsx:60` |
-| functionality | does not claim a success rate when there are no completed runs | `apps/operations/src/components/overview-panel.test.tsx:74` |
-| functionality | keeps available run data when costs are unavailable | `apps/operations/src/components/overview-panel.test.tsx:81` |
-| a11y | has no accessibility violations | `apps/operations/src/components/overview-panel.test.tsx:89` |
-| functionality | marks the node that never finished in words | `apps/operations/src/components/runs/run-detail.test.tsx:19` |
-| functionality | says a step whose start was lost has no recorded start | `apps/operations/src/components/runs/run-detail.test.tsx:28` |
-| functionality | shows the reason and the detail the artist saw | `apps/operations/src/components/runs/run-detail.test.tsx:53` |
-| functionality | lists every event in order, the failure with its reason | `apps/operations/src/components/runs/run-detail.test.tsx:59` |
-| functionality | says a run with no ledger has no cost yet | `apps/operations/src/components/runs/run-detail.test.tsx:67` |
-| a11y | has no accessibility violations | `apps/operations/src/components/runs/run-detail.test.tsx:73` |
+| functionality | separates current settings from historical spend and shows sub-cent costs | `apps/operations/src/components/costs/cost-panel.test.tsx:27` |
+| functionality | renders a real zero as $0.00 | `apps/operations/src/components/costs/cost-panel.test.tsx:49` |
+| functionality | renders an unpriced cost as the word, never as $0.00 | `apps/operations/src/components/costs/cost-panel.test.tsx:54` |
+| functionality | states a sum with unpriced rows as a lower bound | `apps/operations/src/components/costs/cost-panel.test.tsx:61` |
+| functionality | carries the lower bound into the spend total | `apps/operations/src/components/costs/cost-panel.test.tsx:67` |
+| functionality | says how many runs it left out | `apps/operations/src/components/costs/cost-panel.test.tsx:73` |
+| functionality | says so when the window is empty rather than rendering empty tables | `apps/operations/src/components/costs/cost-panel.test.tsx:80` |
+| functionality | explains the %s state | `apps/operations/src/components/costs/cost-panel.test.tsx:86` |
+| a11y | does not rely on color to tell unpriced from zero | `apps/operations/src/components/costs/cost-panel.test.tsx:96` |
+| a11y | has no accessibility violations with data | `apps/operations/src/components/costs/cost-panel.test.tsx:107` |
+| a11y | has no accessibility violations when unavailable | `apps/operations/src/components/costs/cost-panel.test.tsx:115` |
+| functionality | labels active runs without reporting a failure | `apps/operations/src/components/overview-panel.test.tsx:44` |
+| functionality | calculates success rate from completed runs and flags attention | `apps/operations/src/components/overview-panel.test.tsx:59` |
+| functionality | keeps partial spend honest and links to the selected window | `apps/operations/src/components/overview-panel.test.tsx:75` |
+| functionality | does not claim a success rate when there are no completed runs | `apps/operations/src/components/overview-panel.test.tsx:89` |
+| functionality | keeps available run data when costs are unavailable | `apps/operations/src/components/overview-panel.test.tsx:96` |
+| a11y | has no accessibility violations | `apps/operations/src/components/overview-panel.test.tsx:104` |
+| functionality | links only exported runs to private traces | `apps/operations/src/components/runs/run-detail.test.tsx:19` |
+| functionality | marks the node that never finished in words | `apps/operations/src/components/runs/run-detail.test.tsx:37` |
+| functionality | says a step whose start was lost has no recorded start | `apps/operations/src/components/runs/run-detail.test.tsx:47` |
+| functionality | shows the reason and the detail the artist saw | `apps/operations/src/components/runs/run-detail.test.tsx:73` |
+| functionality | lists every event in order, the failure with its reason | `apps/operations/src/components/runs/run-detail.test.tsx:79` |
+| functionality | says a run with no ledger has no cost yet | `apps/operations/src/components/runs/run-detail.test.tsx:87` |
+| a11y | has no accessibility violations | `apps/operations/src/components/runs/run-detail.test.tsx:93` |
 | functionality | names each failure reason and the node it stopped in | `apps/operations/src/components/runs/run-health-panel.test.tsx:36` |
 | functionality | shows an unknown reason code as it is, and a stop between nodes in words | `apps/operations/src/components/runs/run-health-panel.test.tsx:41` |
 | functionality | lists stalled runs in their own table, tagged in words | `apps/operations/src/components/runs/run-health-panel.test.tsx:46` |
@@ -144,9 +153,12 @@ Cost, latency, evaluation health, and corpus ingestion
 | functionality | refuses a report for a different window | `apps/operations/src/lib/runs/fetch-runs.test.ts:28` |
 | functionality | refuses a drill-down for a different run | `apps/operations/src/lib/runs/fetch-runs.test.ts:33` |
 | functionality | accepts the drill-down for the run it asked about | `apps/operations/src/lib/runs/fetch-runs.test.ts:40` |
-| data | accepts report ${index} | `packages/schemas/src/ops-cost.test.ts:9` |
-| data | rejects report ${index} | `packages/schemas/src/ops-cost.test.ts:12` |
-| data | refuses a cost sent as a float | `packages/schemas/src/ops-cost.test.ts:14` |
+| functionality | groups planning and image calls and signs only model and usage metadata | `apps/studio/src/app/api/worksheets/metering.test.ts:17` |
+| functionality | records missing dice usage as unknown and tolerates a failed delivery | `apps/studio/src/app/api/worksheets/metering.test.ts:63` |
+| data | accepts report ${index} | `packages/schemas/src/ops-cost.test.ts:10` |
+| data | rejects report ${index} | `packages/schemas/src/ops-cost.test.ts:13` |
+| data | preserves the configured practice tasks and models in the operations report | `packages/schemas/src/ops-cost.test.ts:15` |
+| data | refuses a cost sent as a float | `packages/schemas/src/ops-cost.test.ts:30` |
 | data | accepts ${name} ${index} | `packages/schemas/src/ops-runs.test.ts:14` |
 | data | rejects ${name} ${index} | `packages/schemas/src/ops-runs.test.ts:16` |
 

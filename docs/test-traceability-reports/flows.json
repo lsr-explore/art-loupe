@@ -191,6 +191,7 @@
       "rationale": "An internal surface. A wrong number here misleads the operator, not the artist.",
       "surfaces": [
         "apps/operations",
+        "apps/studio",
         "python/services/agent",
         "packages/schemas",
         "python/libs/metering"

@@ -104,6 +104,15 @@ describe('launch panels', () => {
     );
     expect(screen.getByRole('link', { name: 'Go to Login' })).toHaveAttribute('href', next);
   });
+  it('preserves a Studio project link without changing the Operations destination', async () => {
+    const next = 'http://localhost:3001/en/projects/123';
+    await renderPage({ next });
+    expect(screen.getByRole('link', { name: 'Launch App' })).toHaveAttribute('href', next);
+    expect(screen.getByRole('link', { name: 'Go to Login' })).toHaveAttribute(
+      'href',
+      'http://localhost:3000',
+    );
+  });
   it('ignores an off-site resume URL', async () => {
     const { container } = await renderPage({ next: 'https://example.org/' });
     expect(container.innerHTML).not.toContain('example.org');

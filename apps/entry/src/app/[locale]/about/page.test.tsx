@@ -5,10 +5,10 @@ import { describe, expect, it, vi } from 'vitest';
 import { axe } from 'vitest-axe';
 
 import messages from '../../../../messages/en.json';
-import AccessibilityPage from './accessibility/page';
+import AccessibilityPage, { generateMetadata as accessibilityMetadata } from './accessibility/page';
 import AboutLayout from './layout';
-import OverviewPage from './page';
-import PrivacyPage from './privacy/page';
+import OverviewPage, { generateMetadata as overviewMetadata } from './page';
+import PrivacyPage, { generateMetadata as privacyMetadata } from './privacy/page';
 
 vi.mock('next-intl/server', () => ({
   getTranslations: async (namespace?: string) =>
@@ -23,10 +23,11 @@ describe('About section', () => {
     expect(screen.getByText(messages.about.overview.guidance)).toBeInTheDocument();
   });
   it.each([
-    ['About Art Loupe', OverviewPage],
-    ['Accessibility', AccessibilityPage],
-    ['Privacy', PrivacyPage],
-  ] as const)('links all three pages from %s', async (title, page) => {
+    ['About Art Loupe', OverviewPage, overviewMetadata],
+    ['Accessibility', AccessibilityPage, accessibilityMetadata],
+    ['Privacy', PrivacyPage, privacyMetadata],
+  ] as const)('links all three pages from %s', async (title, page, metadata) => {
+    expect(await metadata()).toEqual({ title });
     const { container } = render(await AboutLayout({ children: await page() }));
     expect(screen.getByRole('note')).toHaveTextContent(/About section is under construction/);
     expect(screen.getByRole('heading', { level: 1, name: title })).toBeInTheDocument();

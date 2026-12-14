@@ -13,8 +13,8 @@ Art-historical context is carried back to a real citation
 | **Severity** | P0 |
 | **Why** | A confident, ungrounded attribution is the confabulation failure mode this project exists to prevent. |
 | **Surfaces** | `apps/studio` · `python/services/agent` · `packages/schemas` |
-| **Tests** | 61 (11 parametrized) |
-| **Covered** | a11y 2 · security 8 · safety 39 · data 8 · functionality 4 |
+| **Tests** | 62 (11 parametrized) |
+| **Covered** | a11y 2 · security 8 · safety 39 · data 8 · functionality 5 |
 | **Not covered** | privacy · performance |
 
 ## pytest — 39
@@ -61,7 +61,7 @@ Art-historical context is carried back to a real citation
 | safety | test_live_eval_rejects_mock_embeddings_before_any_model_call | `python/services/agent/tests/test_learning.py:604` |
 | safety | test_a_fixture_lesson_announces_itself_wherever_it_is_cited | `python/services/agent/tests/test_lessons.py:49` |
 
-## Vitest — 21
+## Vitest — 22
 
 | Category | Test | Location |
 | --- | --- | --- |
@@ -73,11 +73,12 @@ Art-historical context is carried back to a real citation
 | security | refuses a citation absent from the returned evidence | `apps/studio/src/app/api/learning/route.test.ts:46` |
 | security | does not expose provider errors | `apps/studio/src/app/api/learning/route.test.ts:52` |
 | security | preserves a bounded retry delay | `apps/studio/src/app/api/learning/route.test.ts:60` |
-| functionality | renders cited evidence and keeps follow-up context bounded | `apps/studio/src/components/learning/learning-chat.test.tsx:25` |
-| functionality | does not announce a previous answer as ready after a failed follow-up | `apps/studio/src/components/learning/learning-chat.test.tsx:46` |
-| functionality | retains the draft when the service fails | `apps/studio/src/components/learning/learning-chat.test.tsx:57` |
-| functionality | shows an evidence gap without invented citations | `apps/studio/src/components/learning/learning-chat.test.tsx:64` |
-| a11y | has accessible question controls | `apps/studio/src/components/learning/learning-chat.test.tsx:81` |
+| functionality | shows the accuracy notice before a question is sent | `apps/studio/src/components/learning/learning-chat.test.tsx:25` |
+| functionality | renders cited evidence and keeps follow-up context bounded | `apps/studio/src/components/learning/learning-chat.test.tsx:29` |
+| functionality | does not announce a previous answer as ready after a failed follow-up | `apps/studio/src/components/learning/learning-chat.test.tsx:50` |
+| functionality | retains the draft when the service fails | `apps/studio/src/components/learning/learning-chat.test.tsx:61` |
+| functionality | shows an evidence gap without invented citations | `apps/studio/src/components/learning/learning-chat.test.tsx:68` |
+| a11y | has accessible question controls | `apps/studio/src/components/learning/learning-chat.test.tsx:85` |
 | data | accepts ${JSON.stringify(value)} | `packages/schemas/src/learning.test.ts:9` |
 | data | rejects ${JSON.stringify(value)} | `packages/schemas/src/learning.test.ts:12` |
 | data | accepts response ${index} | `packages/schemas/src/learning.test.ts:15` |

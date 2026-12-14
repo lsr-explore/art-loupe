@@ -2,10 +2,10 @@
   "generated_by": "scripts/reports/traceability-report.mjs",
   "totals": {
     "tagged": {
-      "pytest": 574,
-      "vitest": 736,
-      "playwright": 42,
-      "all": 1352
+      "pytest": 580,
+      "vitest": 733,
+      "playwright": 41,
+      "all": 1354
     },
     "untagged": {
       "pytest": 0,
@@ -14,10 +14,10 @@
       "all": 0
     },
     "all": {
-      "pytest": 574,
-      "vitest": 736,
-      "playwright": 42,
-      "all": 1352
+      "pytest": 580,
+      "vitest": 733,
+      "playwright": 41,
+      "all": 1354
     }
   },
   "by_flow": {
@@ -51,14 +51,14 @@
         "safety": 39,
         "data": 8,
         "performance": 0,
-        "functionality": 4
+        "functionality": 5
       },
       "runners": {
         "pytest": 39,
-        "vitest": 21,
+        "vitest": 22,
         "playwright": 1
       },
-      "total": 61,
+      "total": 62,
       "parametrized": 11
     },
     "safety.untrusted-input": {
@@ -226,7 +226,7 @@
       "title": "Acknowledgement gate, sign-in, and the route guard",
       "counts": {
         "a11y": 5,
-        "security": 122,
+        "security": 114,
         "privacy": 0,
         "safety": 0,
         "data": 0,
@@ -235,10 +235,10 @@
       },
       "runners": {
         "pytest": 23,
-        "vitest": 100,
-        "playwright": 17
+        "vitest": 94,
+        "playwright": 15
       },
-      "total": 140,
+      "total": 132,
       "parametrized": 4
     },
     "canvas.session-plan": {
@@ -291,15 +291,15 @@
         "safety": 5,
         "data": 61,
         "performance": 0,
-        "functionality": 145
+        "functionality": 148
       },
       "runners": {
         "pytest": 69,
-        "vitest": 217,
+        "vitest": 220,
         "playwright": 13
       },
-      "total": 299,
-      "parametrized": 25
+      "total": 302,
+      "parametrized": 26
     },
     "ops.observability": {
       "severity": "P2",
@@ -307,18 +307,18 @@
       "counts": {
         "a11y": 11,
         "security": 10,
-        "privacy": 1,
+        "privacy": 3,
         "safety": 0,
-        "data": 16,
+        "data": 17,
         "performance": 0,
-        "functionality": 85
+        "functionality": 94
       },
       "runners": {
-        "pytest": 46,
-        "vitest": 77,
+        "pytest": 52,
+        "vitest": 83,
         "playwright": 0
       },
-      "total": 123,
+      "total": 135,
       "parametrized": 2
     },
     "palette.extraction": {
@@ -365,21 +365,21 @@
       "severity": "P2",
       "title": "App shell, navigation, theming, and localization",
       "counts": {
-        "a11y": 35,
+        "a11y": 38,
         "security": 0,
         "privacy": 0,
         "safety": 0,
         "data": 0,
         "performance": 0,
-        "functionality": 110
+        "functionality": 98
       },
       "runners": {
         "pytest": 0,
-        "vitest": 137,
-        "playwright": 8
+        "vitest": 127,
+        "playwright": 9
       },
-      "total": 145,
-      "parametrized": 8
+      "total": 136,
+      "parametrized": 11
     },
     "practice.drawing-dice": {
       "severity": "P2",
@@ -411,41 +411,41 @@
         "safety": 0,
         "data": 3,
         "performance": 1,
-        "functionality": 7
+        "functionality": 10
       },
       "runners": {
         "pytest": 0,
-        "vitest": 16,
+        "vitest": 19,
         "playwright": 0
       },
-      "total": 16,
-      "parametrized": 5
+      "total": 19,
+      "parametrized": 6
     }
   },
   "by_test": [
     {
-      "id": "apps/entry/e2e/entry.spec.ts:18",
+      "id": "apps/entry/e2e/entry.spec.ts:13",
       "name": "serves the landing page and negotiates a locale",
       "runner": "playwright",
       "flow": "platform.shell",
       "category": "functionality"
     },
     {
-      "id": "apps/entry/e2e/entry.spec.ts:26",
+      "id": "apps/entry/e2e/entry.spec.ts:21",
       "name": "serves the Spanish locale",
       "runner": "playwright",
       "flow": "platform.shell",
       "category": "functionality"
     },
     {
-      "id": "apps/entry/e2e/entry.spec.ts:39",
+      "id": "apps/entry/e2e/entry.spec.ts:34",
       "name": "does not gate the landing page behind a login",
       "runner": "playwright",
       "flow": "platform.shell",
       "category": "functionality"
     },
     {
-      "id": "apps/entry/e2e/entry.spec.ts:46",
+      "id": "apps/entry/e2e/entry.spec.ts:43",
       "name": "has no detectable accessibility violations",
       "runner": "playwright",
       "flow": "platform.shell",
@@ -459,176 +459,99 @@
       "category": "functionality"
     },
     {
-      "id": "apps/entry/src/app/[locale]/actions.test.ts:107",
-      "name": "does not launch or set the cookie when the box is unticked",
+      "id": "apps/entry/src/app/[locale]/about/page.test.tsx:21",
+      "name": "explains how to interpret AI suggestions",
       "runner": "vitest",
       "flow": "platform.shell",
-      "category": "functionality"
+      "category": "a11y"
     },
     {
-      "id": "apps/entry/src/app/[locale]/actions.test.ts:112",
-      "name": "does not launch for a target that is not a known surface",
+      "id": "apps/entry/src/app/[locale]/about/page.test.tsx:25",
+      "name": "links all three pages from %s",
       "runner": "vitest",
       "flow": "platform.shell",
-      "category": "functionality"
-    },
-    {
-      "id": "apps/entry/src/app/[locale]/actions.test.ts:63",
-      "name": "launches the studio when the studio panel is clicked",
-      "runner": "vitest",
-      "flow": "platform.shell",
-      "category": "functionality"
-    },
-    {
-      "id": "apps/entry/src/app/[locale]/actions.test.ts:67",
-      "name": "launches operations when the operations panel is clicked",
-      "runner": "vitest",
-      "flow": "platform.shell",
-      "category": "functionality"
-    },
-    {
-      "id": "apps/entry/src/app/[locale]/actions.test.ts:71",
-      "name": "records the acknowledgement before launching",
-      "runner": "vitest",
-      "flow": "platform.shell",
-      "category": "functionality"
-    },
-    {
-      "id": "apps/entry/src/app/[locale]/actions.test.ts:77",
-      "name": "resumes a deep link that points at the clicked surface",
-      "runner": "vitest",
-      "flow": "platform.shell",
-      "category": "functionality"
-    },
-    {
-      "id": "apps/entry/src/app/[locale]/actions.test.ts:91",
-      "name": "prefers the clicked panel over a deep link to a different surface",
-      "runner": "vitest",
-      "flow": "platform.shell",
-      "category": "functionality"
-    },
-    {
-      "id": "apps/entry/src/app/[locale]/actions.test.ts:97",
-      "name": "ignores a deep link to a surface we do not own",
-      "runner": "vitest",
-      "flow": "platform.shell",
-      "category": "functionality"
+      "category": "a11y"
     },
     {
       "id": "apps/entry/src/app/[locale]/page.test.tsx:107",
-      "name": "scopes the operations panel to its app palette",
+      "name": "preserves a Studio project link without changing the Operations destination",
       "runner": "vitest",
       "flow": "platform.shell",
       "category": "functionality"
     },
     {
-      "id": "apps/entry/src/app/[locale]/page.test.tsx:115",
-      "name": "leaves the studio panel on the ambient skin",
+      "id": "apps/entry/src/app/[locale]/page.test.tsx:116",
+      "name": "ignores an off-site resume URL",
       "runner": "vitest",
       "flow": "platform.shell",
       "category": "functionality"
     },
     {
-      "id": "apps/entry/src/app/[locale]/page.test.tsx:121",
-      "name": "badges only Operations as authorized-access",
-      "runner": "vitest",
-      "flow": "platform.shell",
-      "category": "functionality"
-    },
-    {
-      "id": "apps/entry/src/app/[locale]/page.test.tsx:127",
-      "name": "keeps the launch buttons enabled while unacknowledged",
-      "runner": "vitest",
-      "flow": "platform.shell",
-      "category": "functionality"
-    },
-    {
-      "id": "apps/entry/src/app/[locale]/page.test.tsx:140",
-      "name": "shows no error before the user acts",
-      "runner": "vitest",
-      "flow": "platform.shell",
-      "category": "functionality"
-    },
-    {
-      "id": "apps/entry/src/app/[locale]/page.test.tsx:147",
-      "name": "blocks launch, announces, and moves focus when unacknowledged",
-      "runner": "vitest",
-      "flow": "platform.shell",
-      "category": "functionality"
-    },
-    {
-      "id": "apps/entry/src/app/[locale]/page.test.tsx:164",
-      "name": "clears the error once the box is ticked",
-      "runner": "vitest",
-      "flow": "platform.shell",
-      "category": "functionality"
-    },
-    {
-      "id": "apps/entry/src/app/[locale]/page.test.tsx:176",
-      "name": "posts the acknowledgement once the box is ticked",
-      "runner": "vitest",
-      "flow": "platform.shell",
-      "category": "functionality"
-    },
-    {
-      "id": "apps/entry/src/app/[locale]/page.test.tsx:187",
-      "name": "pre-ticks the box when the acknowledgement cookie is already set",
-      "runner": "vitest",
-      "flow": "platform.shell",
-      "category": "functionality"
-    },
-    {
-      "id": "apps/entry/src/app/[locale]/page.test.tsx:194",
-      "name": "leaves the box unticked when the cookie is absent",
-      "runner": "vitest",
-      "flow": "platform.shell",
-      "category": "functionality"
-    },
-    {
-      "id": "apps/entry/src/app/[locale]/page.test.tsx:201",
-      "name": "links the notice into the About site synthetic-data section",
-      "runner": "vitest",
-      "flow": "platform.shell",
-      "category": "functionality"
-    },
-    {
-      "id": "apps/entry/src/app/[locale]/page.test.tsx:213",
-      "name": "forwards an allowed resume URL as a hidden field",
-      "runner": "vitest",
-      "flow": "platform.shell",
-      "category": "functionality"
-    },
-    {
-      "id": "apps/entry/src/app/[locale]/page.test.tsx:223",
-      "name": "drops an off-origin resume URL rather than rendering it",
-      "runner": "vitest",
-      "flow": "platform.shell",
-      "category": "functionality"
-    },
-    {
-      "id": "apps/entry/src/app/[locale]/page.test.tsx:68",
+      "id": "apps/entry/src/app/[locale]/page.test.tsx:27",
       "name": "renders the headline and supporting copy",
       "runner": "vitest",
       "flow": "platform.shell",
       "category": "functionality"
     },
     {
-      "id": "apps/entry/src/app/[locale]/page.test.tsx:76",
+      "id": "apps/entry/src/app/[locale]/page.test.tsx:35",
       "name": "renders the logo decoratively",
       "runner": "vitest",
       "flow": "platform.shell",
       "category": "functionality"
     },
     {
-      "id": "apps/entry/src/app/[locale]/page.test.tsx:84",
+      "id": "apps/entry/src/app/[locale]/page.test.tsx:43",
       "name": "has no accessibility violations",
       "runner": "vitest",
       "flow": "platform.shell",
       "category": "a11y"
     },
     {
-      "id": "apps/entry/src/app/[locale]/page.test.tsx:93",
+      "id": "apps/entry/src/app/[locale]/page.test.tsx:52",
       "name": "renders both surfaces with their own headings",
+      "runner": "vitest",
+      "flow": "platform.shell",
+      "category": "functionality"
+    },
+    {
+      "id": "apps/entry/src/app/[locale]/page.test.tsx:66",
+      "name": "scopes the operations panel to its app palette",
+      "runner": "vitest",
+      "flow": "platform.shell",
+      "category": "functionality"
+    },
+    {
+      "id": "apps/entry/src/app/[locale]/page.test.tsx:74",
+      "name": "leaves the studio panel on the ambient skin",
+      "runner": "vitest",
+      "flow": "platform.shell",
+      "category": "functionality"
+    },
+    {
+      "id": "apps/entry/src/app/[locale]/page.test.tsx:80",
+      "name": "badges only Operations as authorized-access",
+      "runner": "vitest",
+      "flow": "platform.shell",
+      "category": "functionality"
+    },
+    {
+      "id": "apps/entry/src/app/[locale]/page.test.tsx:86",
+      "name": "links directly to both apps without requiring a checkbox",
+      "runner": "vitest",
+      "flow": "platform.shell",
+      "category": "functionality"
+    },
+    {
+      "id": "apps/entry/src/app/[locale]/page.test.tsx:98",
+      "name": "resumes a saved link only on the matching panel",
+      "runner": "vitest",
+      "flow": "platform.shell",
+      "category": "functionality"
+    },
+    {
+      "id": "apps/entry/src/app/metadata.test.ts:10",
+      "name": "keeps robots and sitemap on the same origin with NEXT_PUBLIC_APP_URL=%s",
       "runner": "vitest",
       "flow": "platform.shell",
       "category": "functionality"
@@ -914,147 +837,168 @@
       "category": "a11y"
     },
     {
-      "id": "apps/operations/src/components/costs/cost-panel.test.tsx:27",
-      "name": "renders a real zero as $0.00",
-      "runner": "vitest",
-      "flow": "ops.observability",
-      "category": "functionality"
-    },
-    {
-      "id": "apps/operations/src/components/costs/cost-panel.test.tsx:32",
-      "name": "renders an unpriced cost as the word, never as $0.00",
-      "runner": "vitest",
-      "flow": "ops.observability",
-      "category": "functionality"
-    },
-    {
-      "id": "apps/operations/src/components/costs/cost-panel.test.tsx:39",
-      "name": "states a sum with unpriced rows as a lower bound",
-      "runner": "vitest",
-      "flow": "ops.observability",
-      "category": "functionality"
-    },
-    {
-      "id": "apps/operations/src/components/costs/cost-panel.test.tsx:45",
-      "name": "carries the lower bound into the spend total",
-      "runner": "vitest",
-      "flow": "ops.observability",
-      "category": "functionality"
-    },
-    {
-      "id": "apps/operations/src/components/costs/cost-panel.test.tsx:51",
-      "name": "says how many runs it left out",
-      "runner": "vitest",
-      "flow": "ops.observability",
-      "category": "functionality"
-    },
-    {
-      "id": "apps/operations/src/components/costs/cost-panel.test.tsx:58",
-      "name": "says so when the window is empty rather than rendering empty tables",
-      "runner": "vitest",
-      "flow": "ops.observability",
-      "category": "functionality"
-    },
-    {
-      "id": "apps/operations/src/components/costs/cost-panel.test.tsx:64",
-      "name": "explains the %s state",
-      "runner": "vitest",
-      "flow": "ops.observability",
-      "category": "functionality"
-    },
-    {
-      "id": "apps/operations/src/components/costs/cost-panel.test.tsx:74",
-      "name": "does not rely on color to tell unpriced from zero",
-      "runner": "vitest",
-      "flow": "ops.observability",
-      "category": "a11y"
-    },
-    {
-      "id": "apps/operations/src/components/costs/cost-panel.test.tsx:85",
+      "id": "apps/operations/src/components/costs/cost-panel.test.tsx:107",
       "name": "has no accessibility violations with data",
       "runner": "vitest",
       "flow": "ops.observability",
       "category": "a11y"
     },
     {
-      "id": "apps/operations/src/components/costs/cost-panel.test.tsx:93",
+      "id": "apps/operations/src/components/costs/cost-panel.test.tsx:115",
       "name": "has no accessibility violations when unavailable",
       "runner": "vitest",
       "flow": "ops.observability",
       "category": "a11y"
     },
     {
-      "id": "apps/operations/src/components/overview-panel.test.tsx:44",
-      "name": "calculates success rate from completed runs and flags attention",
+      "id": "apps/operations/src/components/costs/cost-panel.test.tsx:27",
+      "name": "separates current settings from historical spend and shows sub-cent costs",
       "runner": "vitest",
       "flow": "ops.observability",
       "category": "functionality"
     },
     {
-      "id": "apps/operations/src/components/overview-panel.test.tsx:60",
-      "name": "keeps partial spend honest and links to the selected window",
+      "id": "apps/operations/src/components/costs/cost-panel.test.tsx:49",
+      "name": "renders a real zero as $0.00",
       "runner": "vitest",
       "flow": "ops.observability",
       "category": "functionality"
     },
     {
-      "id": "apps/operations/src/components/overview-panel.test.tsx:74",
-      "name": "does not claim a success rate when there are no completed runs",
+      "id": "apps/operations/src/components/costs/cost-panel.test.tsx:54",
+      "name": "renders an unpriced cost as the word, never as $0.00",
       "runner": "vitest",
       "flow": "ops.observability",
       "category": "functionality"
     },
     {
-      "id": "apps/operations/src/components/overview-panel.test.tsx:81",
-      "name": "keeps available run data when costs are unavailable",
+      "id": "apps/operations/src/components/costs/cost-panel.test.tsx:61",
+      "name": "states a sum with unpriced rows as a lower bound",
       "runner": "vitest",
       "flow": "ops.observability",
       "category": "functionality"
     },
     {
-      "id": "apps/operations/src/components/overview-panel.test.tsx:89",
+      "id": "apps/operations/src/components/costs/cost-panel.test.tsx:67",
+      "name": "carries the lower bound into the spend total",
+      "runner": "vitest",
+      "flow": "ops.observability",
+      "category": "functionality"
+    },
+    {
+      "id": "apps/operations/src/components/costs/cost-panel.test.tsx:73",
+      "name": "says how many runs it left out",
+      "runner": "vitest",
+      "flow": "ops.observability",
+      "category": "functionality"
+    },
+    {
+      "id": "apps/operations/src/components/costs/cost-panel.test.tsx:80",
+      "name": "says so when the window is empty rather than rendering empty tables",
+      "runner": "vitest",
+      "flow": "ops.observability",
+      "category": "functionality"
+    },
+    {
+      "id": "apps/operations/src/components/costs/cost-panel.test.tsx:86",
+      "name": "explains the %s state",
+      "runner": "vitest",
+      "flow": "ops.observability",
+      "category": "functionality"
+    },
+    {
+      "id": "apps/operations/src/components/costs/cost-panel.test.tsx:96",
+      "name": "does not rely on color to tell unpriced from zero",
+      "runner": "vitest",
+      "flow": "ops.observability",
+      "category": "a11y"
+    },
+    {
+      "id": "apps/operations/src/components/overview-panel.test.tsx:104",
       "name": "has no accessibility violations",
       "runner": "vitest",
       "flow": "ops.observability",
       "category": "a11y"
     },
     {
+      "id": "apps/operations/src/components/overview-panel.test.tsx:44",
+      "name": "labels active runs without reporting a failure",
+      "runner": "vitest",
+      "flow": "ops.observability",
+      "category": "functionality"
+    },
+    {
+      "id": "apps/operations/src/components/overview-panel.test.tsx:59",
+      "name": "calculates success rate from completed runs and flags attention",
+      "runner": "vitest",
+      "flow": "ops.observability",
+      "category": "functionality"
+    },
+    {
+      "id": "apps/operations/src/components/overview-panel.test.tsx:75",
+      "name": "keeps partial spend honest and links to the selected window",
+      "runner": "vitest",
+      "flow": "ops.observability",
+      "category": "functionality"
+    },
+    {
+      "id": "apps/operations/src/components/overview-panel.test.tsx:89",
+      "name": "does not claim a success rate when there are no completed runs",
+      "runner": "vitest",
+      "flow": "ops.observability",
+      "category": "functionality"
+    },
+    {
+      "id": "apps/operations/src/components/overview-panel.test.tsx:96",
+      "name": "keeps available run data when costs are unavailable",
+      "runner": "vitest",
+      "flow": "ops.observability",
+      "category": "functionality"
+    },
+    {
       "id": "apps/operations/src/components/runs/run-detail.test.tsx:19",
+      "name": "links only exported runs to private traces",
+      "runner": "vitest",
+      "flow": "ops.observability",
+      "category": "functionality"
+    },
+    {
+      "id": "apps/operations/src/components/runs/run-detail.test.tsx:37",
       "name": "marks the node that never finished in words",
       "runner": "vitest",
       "flow": "ops.observability",
       "category": "functionality"
     },
     {
-      "id": "apps/operations/src/components/runs/run-detail.test.tsx:28",
+      "id": "apps/operations/src/components/runs/run-detail.test.tsx:47",
       "name": "says a step whose start was lost has no recorded start",
       "runner": "vitest",
       "flow": "ops.observability",
       "category": "functionality"
     },
     {
-      "id": "apps/operations/src/components/runs/run-detail.test.tsx:53",
+      "id": "apps/operations/src/components/runs/run-detail.test.tsx:73",
       "name": "shows the reason and the detail the artist saw",
       "runner": "vitest",
       "flow": "ops.observability",
       "category": "functionality"
     },
     {
-      "id": "apps/operations/src/components/runs/run-detail.test.tsx:59",
+      "id": "apps/operations/src/components/runs/run-detail.test.tsx:79",
       "name": "lists every event in order, the failure with its reason",
       "runner": "vitest",
       "flow": "ops.observability",
       "category": "functionality"
     },
     {
-      "id": "apps/operations/src/components/runs/run-detail.test.tsx:67",
+      "id": "apps/operations/src/components/runs/run-detail.test.tsx:87",
       "name": "says a run with no ledger has no cost yet",
       "runner": "vitest",
       "flow": "ops.observability",
       "category": "functionality"
     },
     {
-      "id": "apps/operations/src/components/runs/run-detail.test.tsx:73",
+      "id": "apps/operations/src/components/runs/run-detail.test.tsx:93",
       "name": "has no accessibility violations",
       "runner": "vitest",
       "flow": "ops.observability",
@@ -1341,78 +1285,64 @@
       "category": "functionality"
     },
     {
-      "id": "apps/studio/e2e/auth.spec.ts:101",
-      "name": "signs in, reaches the gated home, and bounces an authed user off the landing",
-      "runner": "playwright",
-      "flow": "platform.auth",
-      "category": "security"
-    },
-    {
-      "id": "apps/studio/e2e/auth.spec.ts:117",
+      "id": "apps/studio/e2e/auth.spec.ts:107",
       "name": "shows the signed-in identity in the header on every gated page",
       "runner": "playwright",
       "flow": "platform.auth",
       "category": "security"
     },
     {
-      "id": "apps/studio/e2e/auth.spec.ts:132",
+      "id": "apps/studio/e2e/auth.spec.ts:122",
       "name": "the authenticated header reflows at 320 CSS px",
       "runner": "playwright",
       "flow": "platform.auth",
       "category": "security"
     },
     {
-      "id": "apps/studio/e2e/auth.spec.ts:148",
+      "id": "apps/studio/e2e/auth.spec.ts:138",
       "name": "the authenticated home has no accessibility violations",
       "runner": "playwright",
       "flow": "platform.auth",
       "category": "a11y"
     },
     {
-      "id": "apps/studio/e2e/auth.spec.ts:188",
-      "name": "redirects an unacknowledged visitor to the entry point with a resume link",
-      "runner": "playwright",
-      "flow": "platform.auth",
-      "category": "security"
-    },
-    {
-      "id": "apps/studio/e2e/auth.spec.ts:202",
-      "name": "gates the public landing as well, not just authenticated routes",
-      "runner": "playwright",
-      "flow": "platform.auth",
-      "category": "security"
-    },
-    {
-      "id": "apps/studio/e2e/auth.spec.ts:31",
+      "id": "apps/studio/e2e/auth.spec.ts:28",
       "name": "renders the public landing with no accessibility violations",
       "runner": "playwright",
       "flow": "platform.auth",
       "category": "a11y"
     },
     {
-      "id": "apps/studio/e2e/auth.spec.ts:44",
+      "id": "apps/studio/e2e/auth.spec.ts:41",
       "name": "redirects the gated home to the landing when unauthenticated",
       "runner": "playwright",
       "flow": "platform.auth",
       "category": "security"
     },
     {
-      "id": "apps/studio/e2e/auth.spec.ts:56",
+      "id": "apps/studio/e2e/auth.spec.ts:46",
       "name": "carries no acknowledgement checkbox and enables sign-in immediately",
       "runner": "playwright",
       "flow": "platform.auth",
       "category": "security"
     },
     {
-      "id": "apps/studio/e2e/auth.spec.ts:65",
+      "id": "apps/studio/e2e/auth.spec.ts:55",
       "name": "labels the identifier for an artist and carries no secondary links",
       "runner": "playwright",
       "flow": "platform.auth",
       "category": "security"
     },
     {
-      "id": "apps/studio/e2e/auth.spec.ts:77",
+      "id": "apps/studio/e2e/auth.spec.ts:67",
       "name": "serves the backdrop through the optimizer in a modern format",
+      "runner": "playwright",
+      "flow": "platform.auth",
+      "category": "security"
+    },
+    {
+      "id": "apps/studio/e2e/auth.spec.ts:91",
+      "name": "signs in, reaches the gated home, and bounces an authed user off the landing",
       "runner": "playwright",
       "flow": "platform.auth",
       "category": "security"
@@ -1446,91 +1376,91 @@
       "category": "functionality"
     },
     {
-      "id": "apps/studio/e2e/intake.spec.ts:131",
+      "id": "apps/studio/e2e/intake.spec.ts:132",
       "name": "uploads a photograph dropped on the drop target",
       "runner": "playwright",
       "flow": "intake.project-intent",
       "category": "functionality"
     },
     {
-      "id": "apps/studio/e2e/intake.spec.ts:160",
+      "id": "apps/studio/e2e/intake.spec.ts:161",
       "name": "opens the created project on a 201",
       "runner": "playwright",
       "flow": "intake.project-intent",
       "category": "functionality"
     },
     {
-      "id": "apps/studio/e2e/intake.spec.ts:174",
+      "id": "apps/studio/e2e/intake.spec.ts:175",
       "name": "validates in the browser before anything is uploaded",
       "runner": "playwright",
       "flow": "intake.project-intent",
       "category": "functionality"
     },
     {
-      "id": "apps/studio/e2e/intake.spec.ts:191",
+      "id": "apps/studio/e2e/intake.spec.ts:192",
       "name": "moves focus to the error summary so the failure is announced",
       "runner": "playwright",
       "flow": "intake.project-intent",
       "category": "functionality"
     },
     {
-      "id": "apps/studio/e2e/intake.spec.ts:210",
+      "id": "apps/studio/e2e/intake.spec.ts:211",
       "name": "explains the refusal ${reason} in words an artist can act on",
       "runner": "playwright",
       "flow": "intake.project-intent",
       "category": "functionality"
     },
     {
-      "id": "apps/studio/e2e/intake.spec.ts:224",
+      "id": "apps/studio/e2e/intake.spec.ts:225",
       "name": "reports a duplicate upload without pretending it failed",
       "runner": "playwright",
       "flow": "intake.project-intent",
       "category": "functionality"
     },
     {
-      "id": "apps/studio/e2e/intake.spec.ts:234",
+      "id": "apps/studio/e2e/intake.spec.ts:235",
       "name": "reports an expired session rather than a generic failure",
       "runner": "playwright",
       "flow": "intake.project-intent",
       "category": "functionality"
     },
     {
-      "id": "apps/studio/e2e/intake.spec.ts:244",
+      "id": "apps/studio/e2e/intake.spec.ts:245",
       "name": "renders the form in Spanish on the Spanish route",
       "runner": "playwright",
       "flow": "platform.shell",
       "category": "functionality"
     },
     {
-      "id": "apps/studio/e2e/intake.spec.ts:259",
+      "id": "apps/studio/e2e/intake.spec.ts:260",
       "name": "reflows at 320 CSS px without horizontal scrolling",
       "runner": "playwright",
       "flow": "intake.project-intent",
       "category": "functionality"
     },
     {
-      "id": "apps/studio/e2e/intake.spec.ts:272",
+      "id": "apps/studio/e2e/intake.spec.ts:273",
       "name": "the intake form has no accessibility violations",
       "runner": "playwright",
       "flow": "intake.project-intent",
       "category": "a11y"
     },
     {
-      "id": "apps/studio/e2e/intake.spec.ts:286",
+      "id": "apps/studio/e2e/intake.spec.ts:287",
       "name": "the error state has no accessibility violations",
       "runner": "playwright",
       "flow": "intake.project-intent",
       "category": "a11y"
     },
     {
-      "id": "apps/studio/e2e/intake.spec.ts:304",
+      "id": "apps/studio/e2e/intake.spec.ts:305",
       "name": "the project page has no accessibility violations",
       "runner": "playwright",
       "flow": "intake.project-intent",
       "category": "a11y"
     },
     {
-      "id": "apps/studio/e2e/intake.spec.ts:325",
+      "id": "apps/studio/e2e/intake.spec.ts:326",
       "name": "catalog and setup fit a ",
       "runner": "playwright",
       "flow": "intake.project-intent",
@@ -1551,6 +1481,13 @@
       "category": "functionality"
     },
     {
+      "id": "apps/studio/e2e/resources.spec.ts:3",
+      "name": "prints the full destination of each resource without the Studio controls",
+      "runner": "playwright",
+      "flow": "platform.shell",
+      "category": "functionality"
+    },
+    {
       "id": "apps/studio/src/app/[locale]/drawing-dice/page.test.tsx:17",
       "name": "keeps saved dice separate for artists sharing a browser",
       "runner": "vitest",
@@ -1565,43 +1502,50 @@
       "category": "security"
     },
     {
-      "id": "apps/studio/src/app/[locale]/home/page.test.tsx:105",
+      "id": "apps/studio/src/app/[locale]/home/page.test.tsx:108",
+      "name": "confirms the selected project, reports incomplete deletion and refreshes only on success",
+      "runner": "vitest",
+      "flow": "intake.project-intent",
+      "category": "functionality"
+    },
+    {
+      "id": "apps/studio/src/app/[locale]/home/page.test.tsx:136",
+      "name": "offers pagination for older projects",
+      "runner": "vitest",
+      "flow": "intake.project-intent",
+      "category": "functionality"
+    },
+    {
+      "id": "apps/studio/src/app/[locale]/home/page.test.tsx:142",
       "name": "does not query saved projects with an expired token",
       "runner": "vitest",
       "flow": "intake.project-intent",
       "category": "functionality"
     },
     {
-      "id": "apps/studio/src/app/[locale]/home/page.test.tsx:47",
+      "id": "apps/studio/src/app/[locale]/home/page.test.tsx:55",
       "name": "renders the page heading",
       "runner": "vitest",
       "flow": "platform.shell",
       "category": "functionality"
     },
     {
-      "id": "apps/studio/src/app/[locale]/home/page.test.tsx:55",
+      "id": "apps/studio/src/app/[locale]/home/page.test.tsx:63",
       "name": "offers intake as a link to the project route",
       "runner": "vitest",
       "flow": "platform.shell",
       "category": "functionality"
     },
     {
-      "id": "apps/studio/src/app/[locale]/home/page.test.tsx:65",
+      "id": "apps/studio/src/app/[locale]/home/page.test.tsx:74",
       "name": "has no accessibility violations",
       "runner": "vitest",
       "flow": "platform.shell",
       "category": "a11y"
     },
     {
-      "id": "apps/studio/src/app/[locale]/home/page.test.tsx:75",
+      "id": "apps/studio/src/app/[locale]/home/page.test.tsx:84",
       "name": "links a saved reference to its project",
-      "runner": "vitest",
-      "flow": "intake.project-intent",
-      "category": "functionality"
-    },
-    {
-      "id": "apps/studio/src/app/[locale]/home/page.test.tsx:99",
-      "name": "offers pagination for older projects",
       "runner": "vitest",
       "flow": "intake.project-intent",
       "category": "functionality"
@@ -1730,6 +1674,13 @@
       "name": "has no accessibility violations",
       "runner": "vitest",
       "flow": "intake.project-intent",
+      "category": "a11y"
+    },
+    {
+      "id": "apps/studio/src/app/[locale]/resources/page.test.tsx:14",
+      "name": "renders the resource directory in $locale",
+      "runner": "vitest",
+      "flow": "platform.shell",
       "category": "a11y"
     },
     {
@@ -2279,70 +2230,84 @@
       "category": "security"
     },
     {
-      "id": "apps/studio/src/app/api/worksheets/route.test.ts:107",
+      "id": "apps/studio/src/app/api/worksheets/metering.test.ts:17",
+      "name": "groups planning and image calls and signs only model and usage metadata",
+      "runner": "vitest",
+      "flow": "ops.observability",
+      "category": "functionality"
+    },
+    {
+      "id": "apps/studio/src/app/api/worksheets/metering.test.ts:63",
+      "name": "records missing dice usage as unknown and tolerates a failed delivery",
+      "runner": "vitest",
+      "flow": "ops.observability",
+      "category": "functionality"
+    },
+    {
+      "id": "apps/studio/src/app/api/worksheets/route.test.ts:117",
       "name": "requests exactly one example per day and rejects missing days",
       "runner": "vitest",
       "flow": "practice.worksheets",
       "category": "data"
     },
     {
-      "id": "apps/studio/src/app/api/worksheets/route.test.ts:149",
+      "id": "apps/studio/src/app/api/worksheets/route.test.ts:159",
       "name": "rejects markup in a drawing",
       "runner": "vitest",
       "flow": "practice.worksheets",
       "category": "security"
     },
     {
-      "id": "apps/studio/src/app/api/worksheets/route.test.ts:159",
+      "id": "apps/studio/src/app/api/worksheets/route.test.ts:169",
       "name": "pairs all 31 %s with distinct local drawings even when the plan repeats",
       "runner": "vitest",
       "flow": "practice.worksheets",
       "category": "data"
     },
     {
-      "id": "apps/studio/src/app/api/worksheets/route.test.ts:205",
+      "id": "apps/studio/src/app/api/worksheets/route.test.ts:215",
       "name": "plans and illustrates $format with bounded image calls",
       "runner": "vitest",
       "flow": "practice.worksheets",
       "category": "performance"
     },
     {
-      "id": "apps/studio/src/app/api/worksheets/route.test.ts:248",
+      "id": "apps/studio/src/app/api/worksheets/route.test.ts:264",
       "name": "rejects malformed image responses without leaking provider content",
       "runner": "vitest",
       "flow": "practice.worksheets",
       "category": "privacy"
     },
     {
-      "id": "apps/studio/src/app/api/worksheets/route.test.ts:30",
+      "id": "apps/studio/src/app/api/worksheets/route.test.ts:40",
       "name": "generates localized dice and rejects incomplete sets",
       "runner": "vitest",
       "flow": "practice.drawing-dice",
       "category": "data"
     },
     {
-      "id": "apps/studio/src/app/api/worksheets/route.test.ts:53",
+      "id": "apps/studio/src/app/api/worksheets/route.test.ts:63",
       "name": "uses the shared key file when no direct key is configured",
       "runner": "vitest",
       "flow": "practice.worksheets",
       "category": "functionality"
     },
     {
-      "id": "apps/studio/src/app/api/worksheets/route.test.ts:63",
+      "id": "apps/studio/src/app/api/worksheets/route.test.ts:73",
       "name": "keeps unreadable and empty files private and skips OpenAI",
       "runner": "vitest",
       "flow": "practice.worksheets",
       "category": "privacy"
     },
     {
-      "id": "apps/studio/src/app/api/worksheets/route.test.ts:75",
+      "id": "apps/studio/src/app/api/worksheets/route.test.ts:85",
       "name": "requires a session, same origin and bounded input before calling OpenAI",
       "runner": "vitest",
       "flow": "practice.worksheets",
       "category": "security"
     },
     {
-      "id": "apps/studio/src/app/api/worksheets/route.test.ts:86",
+      "id": "apps/studio/src/app/api/worksheets/route.test.ts:96",
       "name": "returns validated private %s sheets and throttles repeats",
       "runner": "vitest",
       "flow": "practice.worksheets",
@@ -2469,181 +2434,195 @@
     },
     {
       "id": "apps/studio/src/components/intake/intake-form.test.tsx:147",
+      "name": "describes image permissions and AI use before upload",
+      "runner": "vitest",
+      "flow": "intake.project-intent",
+      "category": "functionality"
+    },
+    {
+      "id": "apps/studio/src/components/intake/intake-form.test.tsx:154",
       "name": "posts the photograph and a validated intent, then opens the new project",
       "runner": "vitest",
       "flow": "intake.project-intent",
       "category": "functionality"
     },
     {
-      "id": "apps/studio/src/components/intake/intake-form.test.tsx:177",
+      "id": "apps/studio/src/components/intake/intake-form.test.tsx:185",
       "name": "collects every missing required field into one summary instead of one per submit",
       "runner": "vitest",
       "flow": "intake.project-intent",
       "category": "functionality"
     },
     {
-      "id": "apps/studio/src/components/intake/intake-form.test.tsx:189",
+      "id": "apps/studio/src/components/intake/intake-form.test.tsx:197",
       "name": "moves focus to the summary and links each entry to the field it belongs to",
       "runner": "vitest",
       "flow": "intake.project-intent",
       "category": "functionality"
     },
     {
-      "id": "apps/studio/src/components/intake/intake-form.test.tsx:203",
+      "id": "apps/studio/src/components/intake/intake-form.test.tsx:211",
       "name": "refuses an over-sized photograph before it is uploaded",
       "runner": "vitest",
       "flow": "intake.project-intent",
       "category": "functionality"
     },
     {
-      "id": "apps/studio/src/components/intake/intake-form.test.tsx:214",
+      "id": "apps/studio/src/components/intake/intake-form.test.tsx:222",
       "name": "treats a blank support size as ",
       "runner": "vitest",
       "flow": "intake.project-intent",
       "category": "functionality"
     },
     {
-      "id": "apps/studio/src/components/intake/intake-form.test.tsx:237",
-      "name": "rejects a fractional or negative time budget",
+      "id": "apps/studio/src/components/intake/intake-form.test.tsx:245",
+      "name": "saves %s fidelity with its plan budget",
       "runner": "vitest",
       "flow": "intake.project-intent",
       "category": "functionality"
     },
     {
-      "id": "apps/studio/src/components/intake/intake-form.test.tsx:253",
+      "id": "apps/studio/src/components/intake/intake-form.test.tsx:261",
+      "name": "requires a supported fidelity",
+      "runner": "vitest",
+      "flow": "intake.project-intent",
+      "category": "functionality"
+    },
+    {
+      "id": "apps/studio/src/components/intake/intake-form.test.tsx:277",
       "name": "sends the artist goal verbatim, including instruction-shaped text",
       "runner": "vitest",
       "flow": "intake.project-intent",
       "category": "functionality"
     },
     {
-      "id": "apps/studio/src/components/intake/intake-form.test.tsx:271",
+      "id": "apps/studio/src/components/intake/intake-form.test.tsx:295",
       "name": "preserves whitespace the artist typed around the goal",
       "runner": "vitest",
       "flow": "intake.project-intent",
       "category": "functionality"
     },
     {
-      "id": "apps/studio/src/components/intake/intake-form.test.tsx:284",
+      "id": "apps/studio/src/components/intake/intake-form.test.tsx:308",
       "name": "sends a blank goal as null rather than an empty string",
       "runner": "vitest",
       "flow": "intake.project-intent",
       "category": "functionality"
     },
     {
-      "id": "apps/studio/src/components/intake/intake-form.test.tsx:296",
+      "id": "apps/studio/src/components/intake/intake-form.test.tsx:320",
       "name": "renders the server refusal %s as something to act on",
       "runner": "vitest",
       "flow": "intake.project-intent",
       "category": "functionality"
     },
     {
-      "id": "apps/studio/src/components/intake/intake-form.test.tsx:312",
+      "id": "apps/studio/src/components/intake/intake-form.test.tsx:336",
       "name": "reports a %i as a whole-request failure with no field link",
       "runner": "vitest",
       "flow": "intake.project-intent",
       "category": "functionality"
     },
     {
-      "id": "apps/studio/src/components/intake/intake-form.test.tsx:332",
+      "id": "apps/studio/src/components/intake/intake-form.test.tsx:356",
       "name": "falls back to a readable message when a refusal carries no reason",
       "runner": "vitest",
       "flow": "intake.project-intent",
       "category": "functionality"
     },
     {
-      "id": "apps/studio/src/components/intake/intake-form.test.tsx:349",
+      "id": "apps/studio/src/components/intake/intake-form.test.tsx:373",
       "name": "recovers from a 201 with %s",
       "runner": "vitest",
       "flow": "intake.project-intent",
       "category": "functionality"
     },
     {
-      "id": "apps/studio/src/components/intake/intake-form.test.tsx:367",
+      "id": "apps/studio/src/components/intake/intake-form.test.tsx:391",
       "name": "reports a transport failure rather than leaving the button spinning",
       "runner": "vitest",
       "flow": "intake.project-intent",
       "category": "functionality"
     },
     {
-      "id": "apps/studio/src/components/intake/intake-form.test.tsx:385",
+      "id": "apps/studio/src/components/intake/intake-form.test.tsx:409",
       "name": "cannot be submitted twice while a project is being created",
       "runner": "vitest",
       "flow": "intake.project-intent",
       "category": "functionality"
     },
     {
-      "id": "apps/studio/src/components/intake/intake-form.test.tsx:403",
+      "id": "apps/studio/src/components/intake/intake-form.test.tsx:427",
       "name": "previews a picked photograph and announces which file was chosen",
       "runner": "vitest",
       "flow": "intake.project-intent",
       "category": "functionality"
     },
     {
-      "id": "apps/studio/src/components/intake/intake-form.test.tsx:416",
+      "id": "apps/studio/src/components/intake/intake-form.test.tsx:440",
       "name": "keeps the file name but drops the thumbnail when the browser cannot draw the file",
       "runner": "vitest",
       "flow": "intake.project-intent",
       "category": "functionality"
     },
     {
-      "id": "apps/studio/src/components/intake/intake-form.test.tsx:426",
+      "id": "apps/studio/src/components/intake/intake-form.test.tsx:450",
       "name": "uploads a dropped photograph exactly as it would a picked one",
       "runner": "vitest",
       "flow": "intake.project-intent",
       "category": "functionality"
     },
     {
-      "id": "apps/studio/src/components/intake/intake-form.test.tsx:440",
+      "id": "apps/studio/src/components/intake/intake-form.test.tsx:464",
       "name": "keeps a dropped photograph when the browser refuses to mirror it into the input",
       "runner": "vitest",
       "flow": "intake.project-intent",
       "category": "functionality"
     },
     {
-      "id": "apps/studio/src/components/intake/intake-form.test.tsx:449",
+      "id": "apps/studio/src/components/intake/intake-form.test.tsx:473",
       "name": "clears a stale pick from the input when a drop cannot be mirrored into it",
       "runner": "vitest",
       "flow": "intake.project-intent",
       "category": "functionality"
     },
     {
-      "id": "apps/studio/src/components/intake/intake-form.test.tsx:464",
+      "id": "apps/studio/src/components/intake/intake-form.test.tsx:488",
       "name": "applies the same size check to a dropped photograph",
       "runner": "vitest",
       "flow": "intake.project-intent",
       "category": "functionality"
     },
     {
-      "id": "apps/studio/src/components/intake/intake-form.test.tsx:475",
+      "id": "apps/studio/src/components/intake/intake-form.test.tsx:499",
       "name": "ignores a drag that carries no file",
       "runner": "vitest",
       "flow": "intake.project-intent",
       "category": "functionality"
     },
     {
-      "id": "apps/studio/src/components/intake/intake-form.test.tsx:485",
+      "id": "apps/studio/src/components/intake/intake-form.test.tsx:509",
       "name": "keeps the file input as the labelled, keyboard-reachable control",
       "runner": "vitest",
       "flow": "intake.project-intent",
       "category": "functionality"
     },
     {
-      "id": "apps/studio/src/components/intake/intake-form.test.tsx:494",
+      "id": "apps/studio/src/components/intake/intake-form.test.tsx:518",
       "name": "has no accessibility violations",
       "runner": "vitest",
       "flow": "intake.project-intent",
       "category": "a11y"
     },
     {
-      "id": "apps/studio/src/components/intake/intake-form.test.tsx:500",
+      "id": "apps/studio/src/components/intake/intake-form.test.tsx:524",
       "name": "has no accessibility violations with a photograph previewed",
       "runner": "vitest",
       "flow": "intake.project-intent",
       "category": "a11y"
     },
     {
-      "id": "apps/studio/src/components/intake/intake-form.test.tsx:509",
+      "id": "apps/studio/src/components/intake/intake-form.test.tsx:533",
       "name": "has no accessibility violations while showing errors",
       "runner": "vitest",
       "flow": "intake.project-intent",
@@ -2658,34 +2637,41 @@
     },
     {
       "id": "apps/studio/src/components/learning/learning-chat.test.tsx:25",
+      "name": "shows the accuracy notice before a question is sent",
+      "runner": "vitest",
+      "flow": "retrieval.grounding",
+      "category": "functionality"
+    },
+    {
+      "id": "apps/studio/src/components/learning/learning-chat.test.tsx:29",
       "name": "renders cited evidence and keeps follow-up context bounded",
       "runner": "vitest",
       "flow": "retrieval.grounding",
       "category": "functionality"
     },
     {
-      "id": "apps/studio/src/components/learning/learning-chat.test.tsx:46",
+      "id": "apps/studio/src/components/learning/learning-chat.test.tsx:50",
       "name": "does not announce a previous answer as ready after a failed follow-up",
       "runner": "vitest",
       "flow": "retrieval.grounding",
       "category": "functionality"
     },
     {
-      "id": "apps/studio/src/components/learning/learning-chat.test.tsx:57",
+      "id": "apps/studio/src/components/learning/learning-chat.test.tsx:61",
       "name": "retains the draft when the service fails",
       "runner": "vitest",
       "flow": "retrieval.grounding",
       "category": "functionality"
     },
     {
-      "id": "apps/studio/src/components/learning/learning-chat.test.tsx:64",
+      "id": "apps/studio/src/components/learning/learning-chat.test.tsx:68",
       "name": "shows an evidence gap without invented citations",
       "runner": "vitest",
       "flow": "retrieval.grounding",
       "category": "functionality"
     },
     {
-      "id": "apps/studio/src/components/learning/learning-chat.test.tsx:81",
+      "id": "apps/studio/src/components/learning/learning-chat.test.tsx:85",
       "name": "has accessible question controls",
       "runner": "vitest",
       "flow": "retrieval.grounding",
@@ -3028,28 +3014,49 @@
       "category": "functionality"
     },
     {
-      "id": "apps/studio/src/components/worksheets/worksheet-maker.test.tsx:105",
+      "id": "apps/studio/src/components/worksheets/worksheet-maker.test.tsx:113",
       "name": "updates the topic label and required state when switching to a calendar",
       "runner": "vitest",
       "flow": "practice.worksheets",
       "category": "a11y"
     },
     {
-      "id": "apps/studio/src/components/worksheets/worksheet-maker.test.tsx:15",
-      "name": "allows an editable random topic, keeps the last result on failure and adjusts practice space locally",
+      "id": "apps/studio/src/components/worksheets/worksheet-maker.test.tsx:127",
+      "name": "keeps the full prompt and creation time in the %s SVG",
       "runner": "vitest",
       "flow": "practice.worksheets",
       "category": "functionality"
     },
     {
-      "id": "apps/studio/src/components/worksheets/worksheet-maker.test.tsx:49",
+      "id": "apps/studio/src/components/worksheets/worksheet-maker.test.tsx:167",
+      "name": "cycles through all editable random topics before repeating",
+      "runner": "vitest",
+      "flow": "practice.worksheets",
+      "category": "functionality"
+    },
+    {
+      "id": "apps/studio/src/components/worksheets/worksheet-maker.test.tsx:18",
+      "name": "keeps linework prompt-free, retains results on failure and adjusts practice space locally",
+      "runner": "vitest",
+      "flow": "practice.worksheets",
+      "category": "functionality"
+    },
+    {
+      "id": "apps/studio/src/components/worksheets/worksheet-maker.test.tsx:188",
+      "name": "embeds the sample JPEG once in a standalone SVG download",
+      "runner": "vitest",
+      "flow": "practice.worksheets",
+      "category": "functionality"
+    },
+    {
+      "id": "apps/studio/src/components/worksheets/worksheet-maker.test.tsx:57",
       "name": "shows the selected month of this year and allows a blank theme",
       "runner": "vitest",
       "flow": "practice.worksheets",
       "category": "functionality"
     },
     {
-      "id": "apps/studio/src/components/worksheets/worksheet-maker.test.tsx:76",
+      "id": "apps/studio/src/components/worksheets/worksheet-maker.test.tsx:84",
       "name": "rotates warm-ups until the request resolves with %i",
       "runner": "vitest",
       "flow": "practice.worksheets",
@@ -4001,99 +4008,50 @@
       "category": "data"
     },
     {
-      "id": "apps/studio/src/proxy.test.ts:228",
+      "id": "apps/studio/src/proxy.test.ts:204",
       "name": "matches the committed route × visitor gate matrix",
       "runner": "vitest",
       "flow": "platform.auth",
       "category": "security"
     },
     {
-      "id": "apps/studio/src/proxy.test.ts:268",
+      "id": "apps/studio/src/proxy.test.ts:244",
       "name": "admits no anonymous visitor to any route but the landing",
       "runner": "vitest",
       "flow": "platform.auth",
       "category": "security"
     },
     {
-      "id": "apps/studio/src/proxy.test.ts:293",
-      "name": "applies the acknowledgement gate before the auth gate",
+      "id": "apps/studio/src/proxy.test.ts:269",
+      "name": "serves the login directly and redirects anonymous page requests there",
       "runner": "vitest",
       "flow": "platform.auth",
       "category": "security"
     },
     {
-      "id": "apps/studio/src/proxy.test.ts:305",
+      "id": "apps/studio/src/proxy.test.ts:275",
       "name": "refuses an operator session rather than treating it as authorized",
       "runner": "vitest",
       "flow": "platform.auth",
       "category": "security"
     },
     {
-      "id": "apps/studio/src/proxy.test.ts:312",
+      "id": "apps/studio/src/proxy.test.ts:282",
       "name": "never answers a route handler with a redirect",
       "runner": "vitest",
       "flow": "platform.auth",
       "category": "security"
     },
     {
-      "id": "apps/studio/src/proxy.test.ts:335",
+      "id": "apps/studio/src/proxy.test.ts:305",
       "name": "refuses an unauthenticated or cross-app caller at every route handler with 401",
       "runner": "vitest",
       "flow": "platform.auth",
       "category": "security"
     },
     {
-      "id": "apps/studio/src/proxy.test.ts:350",
-      "name": "lets an artist through to the handler without requiring the acknowledgement",
-      "runner": "vitest",
-      "flow": "platform.auth",
-      "category": "security"
-    },
-    {
-      "id": "packages/auth/src/ack.test.ts:17",
-      "name": "is true when the cookie is present",
-      "runner": "vitest",
-      "flow": "platform.auth",
-      "category": "security"
-    },
-    {
-      "id": "packages/auth/src/ack.test.ts:21",
-      "name": "is false when it is absent",
-      "runner": "vitest",
-      "flow": "platform.auth",
-      "category": "security"
-    },
-    {
-      "id": "packages/auth/src/ack.test.ts:25",
-      "name": "does not accept the session cookie in its place",
-      "runner": "vitest",
-      "flow": "platform.auth",
-      "category": "security"
-    },
-    {
-      "id": "packages/auth/src/ack.test.ts:32",
-      "name": "sends the visitor to the entry point carrying an absolute next=",
-      "runner": "vitest",
-      "flow": "platform.auth",
-      "category": "security"
-    },
-    {
-      "id": "packages/auth/src/ack.test.ts:43",
-      "name": "preserves the deep link query string",
-      "runner": "vitest",
-      "flow": "platform.auth",
-      "category": "security"
-    },
-    {
-      "id": "packages/auth/src/ack.test.ts:56",
-      "name": "prefers the configured public origin over the request origin",
-      "runner": "vitest",
-      "flow": "platform.auth",
-      "category": "security"
-    },
-    {
-      "id": "packages/auth/src/ack.test.ts:75",
-      "name": "is the name the entry point writes and the apps read",
+      "id": "apps/studio/src/proxy.test.ts:320",
+      "name": "lets artists reach their pages and API handlers directly",
       "runner": "vitest",
       "flow": "platform.auth",
       "category": "security"
@@ -4379,35 +4337,35 @@
       "category": "security"
     },
     {
-      "id": "packages/auth/src/server.test.ts:106",
+      "id": "packages/auth/src/server.test.ts:114",
       "name": "reports a refused role identically to a bad password",
       "runner": "vitest",
       "flow": "platform.auth",
       "category": "security"
     },
     {
-      "id": "packages/auth/src/server.test.ts:122",
+      "id": "packages/auth/src/server.test.ts:130",
       "name": "accepts any authenticated role when no allow list is given",
       "runner": "vitest",
       "flow": "platform.auth",
       "category": "security"
     },
     {
-      "id": "packages/auth/src/server.test.ts:144",
+      "id": "packages/auth/src/server.test.ts:152",
       "name": "returns a token with more than the refresh margin left",
       "runner": "vitest",
       "flow": "platform.auth",
       "category": "security"
     },
     {
-      "id": "packages/auth/src/server.test.ts:149",
+      "id": "packages/auth/src/server.test.ts:157",
       "name": "reports a token inside the refresh margin as expired, and changes nothing",
       "runner": "vitest",
       "flow": "platform.auth",
       "category": "security"
     },
     {
-      "id": "packages/auth/src/server.test.ts:156",
+      "id": "packages/auth/src/server.test.ts:164",
       "name": "tells a session without tokens apart from an expired one",
       "runner": "vitest",
       "flow": "platform.auth",
@@ -4415,104 +4373,111 @@
     },
     {
       "id": "packages/auth/src/server.test.ts:44",
+      "name": "returns no principal before sign-in and destroys the signed-in session on exit",
+      "runner": "vitest",
+      "flow": "platform.auth",
+      "category": "security"
+    },
+    {
+      "id": "packages/auth/src/server.test.ts:52",
       "name": "persists the session for an accepted principal",
       "runner": "vitest",
       "flow": "platform.auth",
       "category": "security"
     },
     {
-      "id": "packages/auth/src/server.test.ts:55",
+      "id": "packages/auth/src/server.test.ts:63",
       "name": "refuses invalid credentials without writing a session",
       "runner": "vitest",
       "flow": "platform.auth",
       "category": "security"
     },
     {
-      "id": "packages/auth/src/server.test.ts:65",
+      "id": "packages/auth/src/server.test.ts:73",
       "name": "admits a principal whose role is on the allow list",
       "runner": "vitest",
       "flow": "platform.auth",
       "category": "security"
     },
     {
-      "id": "packages/auth/src/server.test.ts:81",
+      "id": "packages/auth/src/server.test.ts:89",
       "name": "refuses a valid principal whose role is not on the allow list",
       "runner": "vitest",
       "flow": "platform.auth",
       "category": "security"
     },
     {
-      "id": "packages/auth/src/server.test.ts:91",
+      "id": "packages/auth/src/server.test.ts:99",
       "name": "writes no session at all for a refused role",
       "runner": "vitest",
       "flow": "platform.auth",
       "category": "security"
     },
     {
-      "id": "packages/fascia/src/components/blocks/app-shell.test.tsx:100",
-      "name": "puts the skip link ahead of the banner and points it at main",
-      "runner": "vitest",
-      "flow": "platform.shell",
-      "category": "functionality"
-    },
-    {
-      "id": "packages/fascia/src/components/blocks/app-shell.test.tsx:115",
+      "id": "packages/fascia/src/components/blocks/app-shell.test.tsx:102",
       "name": "renders children inside the main landmark",
       "runner": "vitest",
       "flow": "platform.shell",
       "category": "functionality"
     },
     {
-      "id": "packages/fascia/src/components/blocks/app-shell.test.tsx:121",
+      "id": "packages/fascia/src/components/blocks/app-shell.test.tsx:108",
       "name": "orders the header controls: leading, theme, language, user",
       "runner": "vitest",
       "flow": "platform.shell",
       "category": "functionality"
     },
     {
-      "id": "packages/fascia/src/components/blocks/app-shell.test.tsx:148",
+      "id": "packages/fascia/src/components/blocks/app-shell.test.tsx:135",
       "name": "omits the user chip when signed out",
       "runner": "vitest",
       "flow": "platform.shell",
       "category": "functionality"
     },
     {
-      "id": "packages/fascia/src/components/blocks/app-shell.test.tsx:155",
+      "id": "packages/fascia/src/components/blocks/app-shell.test.tsx:142",
       "name": "renders no sidebar when the slot is omitted",
       "runner": "vitest",
       "flow": "platform.shell",
       "category": "functionality"
     },
     {
-      "id": "packages/fascia/src/components/blocks/app-shell.test.tsx:162",
+      "id": "packages/fascia/src/components/blocks/app-shell.test.tsx:149",
       "name": "renders the sidebar and its mobile trigger when the slot is filled",
       "runner": "vitest",
       "flow": "platform.shell",
       "category": "functionality"
     },
     {
-      "id": "packages/fascia/src/components/blocks/app-shell.test.tsx:170",
+      "id": "packages/fascia/src/components/blocks/app-shell.test.tsx:157",
+      "name": "opens the localized About menu and dismisses it with Escape",
+      "runner": "vitest",
+      "flow": "platform.shell",
+      "category": "functionality"
+    },
+    {
+      "id": "packages/fascia/src/components/blocks/app-shell.test.tsx:177",
       "name": "points the footer links at the About site and the repo issues",
       "runner": "vitest",
       "flow": "platform.shell",
       "category": "functionality"
     },
     {
-      "id": "packages/fascia/src/components/blocks/app-shell.test.tsx:189",
+      "id": "packages/fascia/src/components/blocks/app-shell.test.tsx:199",
       "name": "links the About site same-origin when no base href is supplied",
       "runner": "vitest",
       "flow": "platform.shell",
       "category": "functionality"
     },
     {
-      "id": "packages/fascia/src/components/blocks/app-shell.test.tsx:198",
+      "id": "packages/fascia/src/components/blocks/app-shell.test.tsx:208",
       "name": "renders the copyright the app formatted",
       "runner": "vitest",
       "flow": "platform.shell",
       "category": "functionality"
     },
     {
-      "id": "packages/fascia/src/components/blocks/app-shell.test.tsx:205",
+      "id": "packages/fascia/src/components/blocks/app-shell.test.tsx:215",
       "name": "has no accessibility violations when signed in with a sidebar",
       "runner": "vitest",
       "flow": "platform.shell",
@@ -4547,15 +4512,15 @@
       "category": "functionality"
     },
     {
-      "id": "packages/fascia/src/components/blocks/app-shell.test.tsx:84",
-      "name": "carries the demo disclaimer as a permanent note, not an alert",
+      "id": "packages/fascia/src/components/blocks/app-shell.test.tsx:82",
+      "name": "keeps the header free of permanent notices",
       "runner": "vitest",
       "flow": "platform.shell",
       "category": "functionality"
     },
     {
-      "id": "packages/fascia/src/components/blocks/app-shell.test.tsx:94",
-      "name": "keeps the disclaimer inside the banner landmark",
+      "id": "packages/fascia/src/components/blocks/app-shell.test.tsx:87",
+      "name": "puts the skip link ahead of the banner and points it at main",
       "runner": "vitest",
       "flow": "platform.shell",
       "category": "functionality"
@@ -5723,22 +5688,29 @@
       "category": "data"
     },
     {
-      "id": "packages/schemas/src/ops-cost.test.ts:12",
+      "id": "packages/schemas/src/ops-cost.test.ts:10",
+      "name": "accepts report ${index}",
+      "runner": "vitest",
+      "flow": "ops.observability",
+      "category": "data"
+    },
+    {
+      "id": "packages/schemas/src/ops-cost.test.ts:13",
       "name": "rejects report ${index}",
       "runner": "vitest",
       "flow": "ops.observability",
       "category": "data"
     },
     {
-      "id": "packages/schemas/src/ops-cost.test.ts:14",
-      "name": "refuses a cost sent as a float",
+      "id": "packages/schemas/src/ops-cost.test.ts:15",
+      "name": "preserves the configured practice tasks and models in the operations report",
       "runner": "vitest",
       "flow": "ops.observability",
       "category": "data"
     },
     {
-      "id": "packages/schemas/src/ops-cost.test.ts:9",
-      "name": "accepts report ${index}",
+      "id": "packages/schemas/src/ops-cost.test.ts:30",
+      "name": "refuses a cost sent as a float",
       "runner": "vitest",
       "flow": "ops.observability",
       "category": "data"
@@ -7139,6 +7111,13 @@
     {
       "id": "python/libs/metering/tests/test_pricing.py:75",
       "name": "test_model_ids_carry_no_date_suffix",
+      "runner": "pytest",
+      "flow": "ops.observability",
+      "category": "functionality"
+    },
+    {
+      "id": "python/libs/metering/tests/test_pricing.py:85",
+      "name": "test_practice_and_embedding_rates",
       "runner": "pytest",
       "flow": "ops.observability",
       "category": "functionality"
@@ -9328,6 +9307,13 @@
       "category": "security"
     },
     {
+      "id": "python/services/agent/tests/test_ops_cost.py:321",
+      "name": "test_feature_spend_and_resolved_models",
+      "runner": "pytest",
+      "flow": "ops.observability",
+      "category": "functionality"
+    },
+    {
       "id": "python/services/agent/tests/test_ops_cost.py:70",
       "name": "test_only_an_operator_may_read_costs",
       "runner": "pytest",
@@ -9400,6 +9386,13 @@
     {
       "id": "python/services/agent/tests/test_ops_runs.py:381",
       "name": "test_steps_pair_a_finish_only_with_its_own_node",
+      "runner": "pytest",
+      "flow": "ops.observability",
+      "category": "functionality"
+    },
+    {
+      "id": "python/services/agent/tests/test_ops_runs.py:400",
+      "name": "test_trace_limit_and_private_links",
       "runner": "pytest",
       "flow": "ops.observability",
       "category": "functionality"
@@ -9514,6 +9507,13 @@
       "name": "test_a_revision_is_shown_the_previous_plan_and_its_verdict",
       "runner": "pytest",
       "flow": "plan.synthesis",
+      "category": "functionality"
+    },
+    {
+      "id": "python/services/agent/tests/test_practice_metrics.py:17",
+      "name": "test_only_signed_current_receipts_are_priced",
+      "runner": "pytest",
+      "flow": "ops.observability",
       "category": "functionality"
     },
     {
@@ -9886,6 +9886,20 @@
       "runner": "pytest",
       "flow": "platform.agent-runtime",
       "category": "functionality"
+    },
+    {
+      "id": "python/services/agent/tests/test_trace_export.py:14",
+      "name": "test_trace_contains_only_safe_measurements",
+      "runner": "pytest",
+      "flow": "ops.observability",
+      "category": "privacy"
+    },
+    {
+      "id": "python/services/agent/tests/test_trace_export.py:49",
+      "name": "test_tracing_needs_opt_in_and_is_disabled_in_ci",
+      "runner": "pytest",
+      "flow": "ops.observability",
+      "category": "privacy"
     }
   ],
   "gaps": {

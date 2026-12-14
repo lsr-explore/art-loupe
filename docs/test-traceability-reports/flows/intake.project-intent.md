@@ -13,8 +13,8 @@ Upload, intake, and the typed ProjectIntent
 | **Severity** | P2 |
 | **Why** | Medium and time budget drive tool selection, so a mis-parsed intent misroutes the whole run. The artist stated these values and can see them, which keeps it below the analysis flows — but the untrusted surfaces arrive here too: EXIF, filename, and the free-text goal are screened at ingest, never interpreted as instruction (FR-106). |
 | **Surfaces** | `apps/studio` · `packages/schemas` · `python/libs/persistence` · `python/libs/schemas` · `python/services/agent` |
-| **Tests** | 299 (25 parametrized) |
-| **Covered** | a11y 10 · security 78 · safety 5 · data 61 · functionality 145 |
+| **Tests** | 302 (26 parametrized) |
+| **Covered** | a11y 10 · security 78 · safety 5 · data 61 · functionality 148 |
 | **Not covered** | privacy · performance |
 
 ## pytest — 69
@@ -91,13 +91,14 @@ Upload, intake, and the typed ProjectIntent
 | functionality | test_the_model_id_is_configuration | `python/services/agent/tests/test_routing.py:217` |
 | functionality | test_no_pixels_reach_the_model | `python/services/agent/tests/test_routing.py:229` |
 
-## Vitest — 217
+## Vitest — 220
 
 | Category | Test | Location |
 | --- | --- | --- |
-| functionality | links a saved reference to its project | `apps/studio/src/app/[locale]/home/page.test.tsx:75` |
-| functionality | offers pagination for older projects | `apps/studio/src/app/[locale]/home/page.test.tsx:99` |
-| functionality | does not query saved projects with an expired token | `apps/studio/src/app/[locale]/home/page.test.tsx:105` |
+| functionality | links a saved reference to its project | `apps/studio/src/app/[locale]/home/page.test.tsx:84` |
+| functionality | confirms the selected project, reports incomplete deletion and refreshes only on success | `apps/studio/src/app/[locale]/home/page.test.tsx:108` |
+| functionality | offers pagination for older projects | `apps/studio/src/app/[locale]/home/page.test.tsx:136` |
+| functionality | does not query saved projects with an expired token | `apps/studio/src/app/[locale]/home/page.test.tsx:142` |
 | functionality | shows the reference photograph through the image route, with its dimensions | `apps/studio/src/app/[locale]/projects/[id]/page.test.tsx:90` |
 | functionality | says what analysing the reference will produce | `apps/studio/src/app/[locale]/projects/[id]/page.test.tsx:103` |
 | functionality | hands the run panel the project and no run when there is none | `apps/studio/src/app/[locale]/projects/[id]/page.test.tsx:108` |
@@ -156,32 +157,34 @@ Upload, intake, and the typed ProjectIntent
 | security | answers 404 for an id that is not a UUID, without asking the agent | `apps/studio/src/app/api/runs/[id]/events/route.test.ts:78` |
 | security | passes the agent | `apps/studio/src/app/api/runs/[id]/events/route.test.ts:83` |
 | security | answers 404 with no token | `apps/studio/src/app/api/runs/[id]/events/route.test.ts:88` |
-| functionality | posts the photograph and a validated intent, then opens the new project | `apps/studio/src/components/intake/intake-form.test.tsx:147` |
-| functionality | collects every missing required field into one summary instead of one per submit | `apps/studio/src/components/intake/intake-form.test.tsx:177` |
-| functionality | moves focus to the summary and links each entry to the field it belongs to | `apps/studio/src/components/intake/intake-form.test.tsx:189` |
-| functionality | refuses an over-sized photograph before it is uploaded | `apps/studio/src/components/intake/intake-form.test.tsx:203` |
-| functionality | treats a blank support size as  | `apps/studio/src/components/intake/intake-form.test.tsx:214` |
-| functionality | rejects a fractional or negative time budget | `apps/studio/src/components/intake/intake-form.test.tsx:237` |
-| functionality | sends the artist goal verbatim, including instruction-shaped text | `apps/studio/src/components/intake/intake-form.test.tsx:253` |
-| functionality | preserves whitespace the artist typed around the goal | `apps/studio/src/components/intake/intake-form.test.tsx:271` |
-| functionality | sends a blank goal as null rather than an empty string | `apps/studio/src/components/intake/intake-form.test.tsx:284` |
-| functionality | renders the server refusal %s as something to act on | `apps/studio/src/components/intake/intake-form.test.tsx:296` |
-| functionality | reports a %i as a whole-request failure with no field link | `apps/studio/src/components/intake/intake-form.test.tsx:312` |
-| functionality | falls back to a readable message when a refusal carries no reason | `apps/studio/src/components/intake/intake-form.test.tsx:332` |
-| functionality | recovers from a 201 with %s | `apps/studio/src/components/intake/intake-form.test.tsx:349` |
-| functionality | reports a transport failure rather than leaving the button spinning | `apps/studio/src/components/intake/intake-form.test.tsx:367` |
-| functionality | cannot be submitted twice while a project is being created | `apps/studio/src/components/intake/intake-form.test.tsx:385` |
-| functionality | previews a picked photograph and announces which file was chosen | `apps/studio/src/components/intake/intake-form.test.tsx:403` |
-| functionality | keeps the file name but drops the thumbnail when the browser cannot draw the file | `apps/studio/src/components/intake/intake-form.test.tsx:416` |
-| functionality | uploads a dropped photograph exactly as it would a picked one | `apps/studio/src/components/intake/intake-form.test.tsx:426` |
-| functionality | keeps a dropped photograph when the browser refuses to mirror it into the input | `apps/studio/src/components/intake/intake-form.test.tsx:440` |
-| functionality | clears a stale pick from the input when a drop cannot be mirrored into it | `apps/studio/src/components/intake/intake-form.test.tsx:449` |
-| functionality | applies the same size check to a dropped photograph | `apps/studio/src/components/intake/intake-form.test.tsx:464` |
-| functionality | ignores a drag that carries no file | `apps/studio/src/components/intake/intake-form.test.tsx:475` |
-| functionality | keeps the file input as the labelled, keyboard-reachable control | `apps/studio/src/components/intake/intake-form.test.tsx:485` |
-| a11y | has no accessibility violations | `apps/studio/src/components/intake/intake-form.test.tsx:494` |
-| a11y | has no accessibility violations with a photograph previewed | `apps/studio/src/components/intake/intake-form.test.tsx:500` |
-| a11y | has no accessibility violations while showing errors | `apps/studio/src/components/intake/intake-form.test.tsx:509` |
+| functionality | describes image permissions and AI use before upload | `apps/studio/src/components/intake/intake-form.test.tsx:147` |
+| functionality | posts the photograph and a validated intent, then opens the new project | `apps/studio/src/components/intake/intake-form.test.tsx:154` |
+| functionality | collects every missing required field into one summary instead of one per submit | `apps/studio/src/components/intake/intake-form.test.tsx:185` |
+| functionality | moves focus to the summary and links each entry to the field it belongs to | `apps/studio/src/components/intake/intake-form.test.tsx:197` |
+| functionality | refuses an over-sized photograph before it is uploaded | `apps/studio/src/components/intake/intake-form.test.tsx:211` |
+| functionality | treats a blank support size as  | `apps/studio/src/components/intake/intake-form.test.tsx:222` |
+| functionality | saves %s fidelity with its plan budget | `apps/studio/src/components/intake/intake-form.test.tsx:245` |
+| functionality | requires a supported fidelity | `apps/studio/src/components/intake/intake-form.test.tsx:261` |
+| functionality | sends the artist goal verbatim, including instruction-shaped text | `apps/studio/src/components/intake/intake-form.test.tsx:277` |
+| functionality | preserves whitespace the artist typed around the goal | `apps/studio/src/components/intake/intake-form.test.tsx:295` |
+| functionality | sends a blank goal as null rather than an empty string | `apps/studio/src/components/intake/intake-form.test.tsx:308` |
+| functionality | renders the server refusal %s as something to act on | `apps/studio/src/components/intake/intake-form.test.tsx:320` |
+| functionality | reports a %i as a whole-request failure with no field link | `apps/studio/src/components/intake/intake-form.test.tsx:336` |
+| functionality | falls back to a readable message when a refusal carries no reason | `apps/studio/src/components/intake/intake-form.test.tsx:356` |
+| functionality | recovers from a 201 with %s | `apps/studio/src/components/intake/intake-form.test.tsx:373` |
+| functionality | reports a transport failure rather than leaving the button spinning | `apps/studio/src/components/intake/intake-form.test.tsx:391` |
+| functionality | cannot be submitted twice while a project is being created | `apps/studio/src/components/intake/intake-form.test.tsx:409` |
+| functionality | previews a picked photograph and announces which file was chosen | `apps/studio/src/components/intake/intake-form.test.tsx:427` |
+| functionality | keeps the file name but drops the thumbnail when the browser cannot draw the file | `apps/studio/src/components/intake/intake-form.test.tsx:440` |
+| functionality | uploads a dropped photograph exactly as it would a picked one | `apps/studio/src/components/intake/intake-form.test.tsx:450` |
+| functionality | keeps a dropped photograph when the browser refuses to mirror it into the input | `apps/studio/src/components/intake/intake-form.test.tsx:464` |
+| functionality | clears a stale pick from the input when a drop cannot be mirrored into it | `apps/studio/src/components/intake/intake-form.test.tsx:473` |
+| functionality | applies the same size check to a dropped photograph | `apps/studio/src/components/intake/intake-form.test.tsx:488` |
+| functionality | ignores a drag that carries no file | `apps/studio/src/components/intake/intake-form.test.tsx:499` |
+| functionality | keeps the file input as the labelled, keyboard-reachable control | `apps/studio/src/components/intake/intake-form.test.tsx:509` |
+| a11y | has no accessibility violations | `apps/studio/src/components/intake/intake-form.test.tsx:518` |
+| a11y | has no accessibility violations with a photograph previewed | `apps/studio/src/components/intake/intake-form.test.tsx:524` |
+| a11y | has no accessibility violations while showing errors | `apps/studio/src/components/intake/intake-form.test.tsx:533` |
 | functionality | offers a private image, full-size view and PNG download with limitations | `apps/studio/src/components/project/artifact-gallery.test.tsx:30` |
 | functionality | provides a working retry after image failure | `apps/studio/src/components/project/artifact-gallery.test.tsx:47` |
 | functionality | shows the rationale, every selection, and every declination with its reason (FR-307) | `apps/studio/src/components/project/routing-summary.test.tsx:20` |
@@ -318,18 +321,18 @@ Upload, intake, and the typed ProjectIntent
 | Category | Test | Location |
 | --- | --- | --- |
 | functionality | builds the multipart request the upload route expects | `apps/studio/e2e/intake.spec.ts:102` |
-| functionality | uploads a photograph dropped on the drop target | `apps/studio/e2e/intake.spec.ts:131` |
-| functionality | opens the created project on a 201 | `apps/studio/e2e/intake.spec.ts:160` |
-| functionality | validates in the browser before anything is uploaded | `apps/studio/e2e/intake.spec.ts:174` |
-| functionality | moves focus to the error summary so the failure is announced | `apps/studio/e2e/intake.spec.ts:191` |
-| functionality | explains the refusal ${reason} in words an artist can act on | `apps/studio/e2e/intake.spec.ts:210` |
-| functionality | reports a duplicate upload without pretending it failed | `apps/studio/e2e/intake.spec.ts:224` |
-| functionality | reports an expired session rather than a generic failure | `apps/studio/e2e/intake.spec.ts:234` |
-| functionality | reflows at 320 CSS px without horizontal scrolling | `apps/studio/e2e/intake.spec.ts:259` |
-| a11y | the intake form has no accessibility violations | `apps/studio/e2e/intake.spec.ts:272` |
-| a11y | the error state has no accessibility violations | `apps/studio/e2e/intake.spec.ts:286` |
-| a11y | the project page has no accessibility violations | `apps/studio/e2e/intake.spec.ts:304` |
-| functionality | catalog and setup fit a  | `apps/studio/e2e/intake.spec.ts:325` |
+| functionality | uploads a photograph dropped on the drop target | `apps/studio/e2e/intake.spec.ts:132` |
+| functionality | opens the created project on a 201 | `apps/studio/e2e/intake.spec.ts:161` |
+| functionality | validates in the browser before anything is uploaded | `apps/studio/e2e/intake.spec.ts:175` |
+| functionality | moves focus to the error summary so the failure is announced | `apps/studio/e2e/intake.spec.ts:192` |
+| functionality | explains the refusal ${reason} in words an artist can act on | `apps/studio/e2e/intake.spec.ts:211` |
+| functionality | reports a duplicate upload without pretending it failed | `apps/studio/e2e/intake.spec.ts:225` |
+| functionality | reports an expired session rather than a generic failure | `apps/studio/e2e/intake.spec.ts:235` |
+| functionality | reflows at 320 CSS px without horizontal scrolling | `apps/studio/e2e/intake.spec.ts:260` |
+| a11y | the intake form has no accessibility violations | `apps/studio/e2e/intake.spec.ts:273` |
+| a11y | the error state has no accessibility violations | `apps/studio/e2e/intake.spec.ts:287` |
+| a11y | the project page has no accessibility violations | `apps/studio/e2e/intake.spec.ts:305` |
+| functionality | catalog and setup fit a  | `apps/studio/e2e/intake.spec.ts:326` |
 
 ---
 

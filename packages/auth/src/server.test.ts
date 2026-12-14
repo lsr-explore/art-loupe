@@ -19,7 +19,7 @@ vi.mock('iron-session', () => ({
   getIronSession: () => Promise.resolve(sessionStore.data),
 }));
 
-import { peekAccessToken, signIn } from './server';
+import { getSession, peekAccessToken, signIn, signOut } from './server';
 
 const providerFor = (role: 'artist' | 'operator' | 'superuser'): AuthProvider => ({
   authenticate: () => Promise.resolve({ user: { username: 'someone@example.test', role } }),
@@ -33,12 +33,20 @@ const save = vi.fn();
 const destroy = vi.fn();
 
 // @trace flow=platform.auth category=security
-describe('signIn', () => {
+describe('session lifecycle', () => {
   beforeEach(() => {
     save.mockReset();
     destroy.mockReset();
     process.env.AUTH_SESSION_PASSWORD = 'a'.repeat(32);
     sessionStore.data = { save, destroy } as typeof sessionStore.data;
+  });
+
+  it('returns no principal before sign-in and destroys the signed-in session on exit', async () => {
+    expect(await getSession()).toBeNull();
+    await signIn({ username: 'someone@example.test', password: 'pw' }, providerFor('artist'));
+    expect(await getSession()).toEqual({ username: 'someone@example.test', role: 'artist' });
+    await signOut();
+    expect(destroy).toHaveBeenCalledOnce();
   });
 
   it('persists the session for an accepted principal', async () => {

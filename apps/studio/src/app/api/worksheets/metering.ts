@@ -1,4 +1,4 @@
-import { createHmac, randomUUID } from 'node:crypto';
+import { randomUUID, webcrypto } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 
 import { practiceModels } from '@artloupe/schemas/practice-models';
@@ -84,6 +84,15 @@ const sendReceipt = async (body: string) => {
       await readFile(env.PRACTICE_METERING_KEY_FILE ?? '/run/secrets/practice_metering_key', 'utf8')
     ).trim();
     if (key.length < 32) throw new Error();
+    // Sign the exact UTF-8 receipt bytes verified by the agent's practice_metrics endpoint.
+    const signingKey = await webcrypto.subtle.importKey(
+      'raw',
+      Buffer.from(key),
+      { name: 'HMAC', hash: 'SHA-256' },
+      false,
+      ['sign'],
+    );
+    const signature = await webcrypto.subtle.sign('HMAC', signingKey, Buffer.from(body));
     const signal = AbortSignal.timeout(2500);
     const identity = await cloudRunHeaders(env.ARTLOUPE_AGENT_URL, signal);
     const result = await fetch(new URL('/internal/practice-usage', env.ARTLOUPE_AGENT_URL), {
@@ -94,7 +103,7 @@ const sendReceipt = async (body: string) => {
       headers: {
         ...identity,
         'Content-Type': 'application/json',
-        'X-Practice-Signature': createHmac('sha256', key).update(body).digest('hex'),
+        'X-Practice-Signature': Buffer.from(signature).toString('hex'),
       },
       body,
     });
