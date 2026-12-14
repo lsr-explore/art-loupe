@@ -275,3 +275,22 @@ it('rejects malformed image responses without leaking provider content', async (
   expect(result.status).toBe(502);
   expect(await result.text()).not.toContain('PHN2');
 });
+
+// @trace flow=practice.drawing-dice category=functionality
+it('returns a retryable 429 without exposing provider details for English dice', async () => {
+  session.mockResolvedValue({ role: 'artist', username: 'limited-dice' });
+  const provider = vi
+    .spyOn(globalThis, 'fetch')
+    .mockResolvedValueOnce(Response.json({ error: 'private provider details' }, { status: 429 }));
+  const response = await POST(
+    new Request('https://studio.test/api/worksheets', {
+      method: 'POST',
+      headers: { origin: 'https://studio.test' },
+      body: JSON.stringify({ format: 'dice', topic: 'the sea', locale: 'en' }),
+    }),
+  );
+  expect(provider.mock.calls[0][1]?.body).toContain('Create six drawing dice in English');
+  expect(provider.mock.calls[0][1]?.body).toContain('Draw {subject}');
+  expect(response.status).toBe(429);
+  expect(await response.json()).toEqual({ error: 'worksheet_unavailable' });
+});

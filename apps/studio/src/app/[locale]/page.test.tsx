@@ -6,7 +6,14 @@ import { axe } from 'vitest-axe';
 
 import messages from '../../../messages/en.json';
 
-vi.mock('@/env', () => ({ env: { NEXT_PUBLIC_ENTRY_URL: 'https://entry.test' } }));
+const entryOrigin = vi.hoisted(() => vi.fn<() => string | undefined>(() => 'https://entry.test'));
+vi.mock('@/env', () => ({
+  env: {
+    get NEXT_PUBLIC_ENTRY_URL() {
+      return entryOrigin();
+    },
+  },
+}));
 vi.mock('next-intl/server', () => ({
   getTranslations: async (namespace?: string) =>
     createTranslator({ locale: 'en', messages: withSharedMessages('en', messages), namespace }),
@@ -63,5 +70,14 @@ describe('Companion landing page', () => {
     const { container } = render(page);
     const results = await axe(container);
     expect(results).toHaveNoViolations();
+  });
+
+  it('links to the local Entry terms when no origin is configured', async () => {
+    entryOrigin.mockReturnValueOnce(undefined);
+    render(await LandingPage());
+    expect(screen.getByRole('link', { name: 'Terms of Use' })).toHaveAttribute(
+      'href',
+      'http://localhost:3003/en/about/terms',
+    );
   });
 });

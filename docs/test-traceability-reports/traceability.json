@@ -3,9 +3,9 @@
   "totals": {
     "tagged": {
       "pytest": 580,
-      "vitest": 733,
+      "vitest": 735,
       "playwright": 41,
-      "all": 1354
+      "all": 1356
     },
     "untagged": {
       "pytest": 0,
@@ -15,9 +15,9 @@
     },
     "all": {
       "pytest": 580,
-      "vitest": 733,
+      "vitest": 735,
       "playwright": 41,
-      "all": 1354
+      "all": 1356
     }
   },
   "by_flow": {
@@ -371,14 +371,14 @@
         "safety": 0,
         "data": 0,
         "performance": 0,
-        "functionality": 98
+        "functionality": 99
       },
       "runners": {
         "pytest": 0,
-        "vitest": 127,
+        "vitest": 128,
         "playwright": 9
       },
-      "total": 136,
+      "total": 137,
       "parametrized": 11
     },
     "practice.drawing-dice": {
@@ -391,14 +391,14 @@
         "safety": 0,
         "data": 4,
         "performance": 0,
-        "functionality": 3
+        "functionality": 4
       },
       "runners": {
         "pytest": 0,
-        "vitest": 9,
+        "vitest": 10,
         "playwright": 0
       },
-      "total": 9,
+      "total": 10,
       "parametrized": 2
     },
     "practice.worksheets": {
@@ -1551,32 +1551,39 @@
       "category": "functionality"
     },
     {
-      "id": "apps/studio/src/app/[locale]/page.test.tsx:26",
+      "id": "apps/studio/src/app/[locale]/page.test.tsx:33",
       "name": "renders the heading and the login section",
       "runner": "vitest",
       "flow": "platform.shell",
       "category": "functionality"
     },
     {
-      "id": "apps/studio/src/app/[locale]/page.test.tsx:38",
+      "id": "apps/studio/src/app/[locale]/page.test.tsx:45",
       "name": "renders the backdrop as a decorative image, not an announced one",
       "runner": "vitest",
       "flow": "platform.shell",
       "category": "functionality"
     },
     {
-      "id": "apps/studio/src/app/[locale]/page.test.tsx:51",
+      "id": "apps/studio/src/app/[locale]/page.test.tsx:58",
       "name": "applies the 0.75 to the image itself rather than as a scrim over it",
       "runner": "vitest",
       "flow": "platform.shell",
       "category": "functionality"
     },
     {
-      "id": "apps/studio/src/app/[locale]/page.test.tsx:61",
+      "id": "apps/studio/src/app/[locale]/page.test.tsx:68",
       "name": "has no accessibility violations",
       "runner": "vitest",
       "flow": "platform.shell",
       "category": "a11y"
+    },
+    {
+      "id": "apps/studio/src/app/[locale]/page.test.tsx:75",
+      "name": "links to the local Entry terms when no origin is configured",
+      "runner": "vitest",
+      "flow": "platform.shell",
+      "category": "functionality"
     },
     {
       "id": "apps/studio/src/app/[locale]/projects/[id]/page.test.tsx:103",
@@ -2277,6 +2284,13 @@
       "runner": "vitest",
       "flow": "practice.worksheets",
       "category": "privacy"
+    },
+    {
+      "id": "apps/studio/src/app/api/worksheets/route.test.ts:280",
+      "name": "returns a retryable 429 without exposing provider details for English dice",
+      "runner": "vitest",
+      "flow": "practice.drawing-dice",
+      "category": "functionality"
     },
     {
       "id": "apps/studio/src/app/api/worksheets/route.test.ts:40",

@@ -13,16 +13,17 @@ Drawing prompt generation, dice rolls and saved sets
 | **Severity** | P2 |
 | **Why** | Artists need complete sets of prompts, predictable holds and access to their saved choices. |
 | **Surfaces** | `apps/studio` |
-| **Tests** | 9 (2 parametrized) |
-| **Covered** | a11y 1 · privacy 1 · data 4 · functionality 3 |
+| **Tests** | 10 (2 parametrized) |
+| **Covered** | a11y 1 · privacy 1 · data 4 · functionality 4 |
 | **Not covered** | security · safety · performance |
 
-## Vitest — 9
+## Vitest — 10
 
 | Category | Test | Location |
 | --- | --- | --- |
 | privacy | keeps saved dice separate for artists sharing a browser | `apps/studio/src/app/[locale]/drawing-dice/page.test.tsx:17` |
 | data | generates localized dice and rejects incomplete sets | `apps/studio/src/app/api/worksheets/route.test.ts:40` |
+| functionality | returns a retryable 429 without exposing provider details for English dice | `apps/studio/src/app/api/worksheets/route.test.ts:280` |
 | functionality | generates a draft, saves edits and rolls locally while retaining held faces | `apps/studio/src/components/drawing-dice/drawing-dice.test.tsx:27` |
 | data | limits the library to ten sets while allowing updates and deletion | `apps/studio/src/components/drawing-dice/drawing-dice.test.tsx:61` |
 | data | round-trips a set through JSON when storage is full and prevents duplicate names | `apps/studio/src/components/drawing-dice/drawing-dice.test.tsx:81` |

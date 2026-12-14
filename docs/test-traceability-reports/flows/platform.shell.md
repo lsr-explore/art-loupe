@@ -13,11 +13,11 @@ App shell, navigation, theming, and localization
 | **Severity** | P2 |
 | **Why** | The chrome every surface renders identically. Regressions here are wide but shallow, and a11y lives here. |
 | **Surfaces** | `apps/entry` · `apps/studio` · `apps/operations` · `packages/fascia` |
-| **Tests** | 136 (11 parametrized) |
-| **Covered** | a11y 38 · functionality 98 |
+| **Tests** | 137 (11 parametrized) |
+| **Covered** | a11y 38 · functionality 99 |
 | **Not covered** | security · privacy · safety · data · performance |
 
-## Vitest — 127
+## Vitest — 128
 
 | Category | Test | Location |
 | --- | --- | --- |
@@ -53,10 +53,11 @@ App shell, navigation, theming, and localization
 | functionality | renders the page heading | `apps/studio/src/app/[locale]/home/page.test.tsx:55` |
 | functionality | offers intake as a link to the project route | `apps/studio/src/app/[locale]/home/page.test.tsx:63` |
 | a11y | has no accessibility violations | `apps/studio/src/app/[locale]/home/page.test.tsx:74` |
-| functionality | renders the heading and the login section | `apps/studio/src/app/[locale]/page.test.tsx:26` |
-| functionality | renders the backdrop as a decorative image, not an announced one | `apps/studio/src/app/[locale]/page.test.tsx:38` |
-| functionality | applies the 0.75 to the image itself rather than as a scrim over it | `apps/studio/src/app/[locale]/page.test.tsx:51` |
-| a11y | has no accessibility violations | `apps/studio/src/app/[locale]/page.test.tsx:61` |
+| functionality | renders the heading and the login section | `apps/studio/src/app/[locale]/page.test.tsx:33` |
+| functionality | renders the backdrop as a decorative image, not an announced one | `apps/studio/src/app/[locale]/page.test.tsx:45` |
+| functionality | applies the 0.75 to the image itself rather than as a scrim over it | `apps/studio/src/app/[locale]/page.test.tsx:58` |
+| a11y | has no accessibility violations | `apps/studio/src/app/[locale]/page.test.tsx:68` |
+| functionality | links to the local Entry terms when no origin is configured | `apps/studio/src/app/[locale]/page.test.tsx:75` |
 | a11y | renders the resource directory in $locale | `apps/studio/src/app/[locale]/resources/page.test.tsx:14` |
 | a11y | links to the active $path page in $locale | `apps/studio/src/components/layout/studio-nav.test.tsx:15` |
 | functionality | renders children when no error occurs | `apps/studio/src/components/ui/error-boundary.test.tsx:15` |
