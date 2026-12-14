@@ -395,3 +395,37 @@ def test_steps_pair_a_finish_only_with_its_own_node() -> None:
         ("plates", False, None),
         ("direct", True, 2000),
     ]
+
+
+async def test_trace_limit_and_private_links(
+    ledger: psycopg.AsyncConnection, seeded: dict[str, UUID]
+) -> None:
+    from artloupe.agent.trace_export import reserve
+
+    await ledger.execute("reset role")
+    run_id = seeded["succeeded"]
+    trace_id = uuid4()
+    count = await (
+        await ledger.execute(
+            "select count(*) from ops.trace_exports "
+            "where reserved_at>=date_trunc('month',now(),'UTC')"
+        )
+    ).fetchone()
+    limit = count[0] + 1
+    assert await reserve(ledger, run_id, trace_id, limit)
+    assert not await reserve(ledger, run_id, uuid4(), limit + 1)
+    assert not await reserve(ledger, uuid4(), uuid4(), limit)
+    assert (await build_run_detail(ledger, run_id)).trace is None
+    await ledger.execute(
+        "update ops.trace_exports set workspace_id=%s, project_id=%s where run_id=%s",
+        (uuid4(), uuid4(), run_id),
+    )
+    await ledger.execute(f"set local role {OPS_ROLE}")
+    detail = await build_run_detail(ledger, run_id)
+    assert detail.trace is not None and detail.trace.trace_id == trace_id
+    await ledger.execute("reset role")
+    await ledger.execute(
+        "update ops.trace_exports set reserved_at=now()-interval '15 days' where run_id=%s",
+        (run_id,),
+    )
+    assert (await build_run_detail(ledger, run_id)).trace is None

@@ -4,8 +4,7 @@ The operational dashboard — the single pane of glass for the studio's agent ac
 evaluation health, guardrails, and cost. Planned panels: activity feed, eval health,
 prompt version management, cost & latency per agent.
 
-> Currently a scaffold: the shell, the acknowledgement gate, sign-in, and a placeholder
-> home. `/` is the public landing; the panels live at the post-login home.
+Open `/` to sign in and reach the operations panels.
 
 ## Run
 
@@ -30,7 +29,7 @@ pnpm dev:operations                      # http://localhost:3000
 
 Or from this directory: `pnpm dev`.
 
-Open `/`, accept the synthetic-data consent, and sign in as
+Open `/` and sign in as
 `demo.operator@demo.artloupestudio.com` to reach the operations panels.
 
 The `DEMO_AUTH_*` shared credential remains only for the hermetic e2e run

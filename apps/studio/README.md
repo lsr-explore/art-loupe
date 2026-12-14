@@ -45,8 +45,7 @@ pnpm dev:studio                          # http://localhost:3001
 
 Or from this directory: `pnpm dev`.
 
-Reach this app through the entry point at <http://localhost:3003> — the acknowledgement
-gate runs before the auth gate, so visiting port 3001 directly bounces you there first.
+Open <http://localhost:3001> directly or launch Studio from <http://localhost:3003>.
 
 To run without Docker, set `AUTH_PROVIDER=demo` in `.env.local` and sign in with the
 `DEMO_AUTH_*` credentials instead.

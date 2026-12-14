@@ -9,6 +9,7 @@ export const env = createEnv({
   server: {
     NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
     OPENAI_API_KEY: z.string().optional(),
+    PRACTICE_METERING_KEY_FILE: z.string().optional(),
     OPENAI_API_KEY_FILE: z.string().optional(),
     ARTLOUPE_AGENT_URL: z.url().optional(),
     GCP_WIF_AUDIENCE: z.string().optional(),
@@ -60,6 +61,7 @@ export const env = createEnv({
   runtimeEnv: {
     NODE_ENV: process.env.NODE_ENV,
     OPENAI_API_KEY: process.env.OPENAI_API_KEY,
+    PRACTICE_METERING_KEY_FILE: process.env.PRACTICE_METERING_KEY_FILE,
     OPENAI_API_KEY_FILE: process.env.OPENAI_API_KEY_FILE,
     ARTLOUPE_AGENT_URL: process.env.ARTLOUPE_AGENT_URL,
     GCP_WIF_AUDIENCE: process.env.GCP_WIF_AUDIENCE,

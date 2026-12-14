@@ -22,14 +22,14 @@
   },
   "costs": {
     "title": "Coste de los agentes",
-    "description": "Gasto, tokens y ejecuciones de nodos del registro de ejecuciones. Las horas están en UTC.",
+    "description": "Gasto estimado a partir del uso registrado. Las horas se indican en UTC.",
     "stats": {
       "label": "Totales de este periodo",
       "spend": "Gasto",
       "runs": "Ejecuciones",
       "tokens": "Tokens (entrada + salida)",
       "unpriced": "Ejecuciones sin precio",
-      "unpricedHint": "Llamadas a un modelo que no está en la tabla de precios. Su coste es desconocido, no cero."
+      "unpricedHint": "Faltan tarifas o datos de uso. Estas llamadas se excluyen del gasto."
     },
     "amount": {
       "unpriced": "Sin precio",
@@ -41,7 +41,8 @@
       "byNode": "Gasto por nodo",
       "recentRuns": "Ejecuciones recientes",
       "deterministic": "Determinista (sin modelo)",
-      "truncated": "Se muestran las {shown} más recientes de {total} ejecuciones."
+      "truncated": "Se muestran las {shown} más recientes de {total} ejecuciones.",
+      "byFeature": "Gasto por función"
     },
     "columns": {
       "model": "Modelo",
@@ -55,10 +56,40 @@
       "cacheRead": "Lectura de caché",
       "cacheWrite": "Escritura de caché",
       "time": "Tiempo total",
-      "cost": "Coste"
+      "cost": "Coste",
+      "feature": "Función"
     },
     "seconds": "{value} s",
-    "empty": "No se registró actividad de los agentes en este periodo."
+    "empty": "No se registró actividad de los agentes en este periodo.",
+    "configuration": "Configuración de modelos activos",
+    "configurationHint": "Ajustes actuales del agente y modelos de Studio. El filtro de fechas solo afecta al gasto registrado.",
+    "noAgentConfig": "Los ajustes del agente no están disponibles.",
+    "features": {
+      "projects": "Proyectos",
+      "learning": "Aprendizaje",
+      "worksheets": "Hojas de dibujo",
+      "dice": "Dados de dibujo",
+      "critique": "Crítica"
+    },
+    "providers": {
+      "openai": "OpenAI",
+      "anthropic": "Anthropic",
+      "mock": "Simulación",
+      "unavailable": "No disponible"
+    },
+    "tasks": {
+      "director": "Dirección de proyectos",
+      "analyst": "Análisis de referencias",
+      "planner": "Planificación",
+      "critic": "Revisión del plan",
+      "learning-answer": "Respuestas de aprendizaje",
+      "learning-judge": "Evaluación del aprendizaje",
+      "learning-embeddings": "Vectores de aprendizaje",
+      "worksheet-plan": "Planificación de hojas",
+      "worksheet-image": "Imágenes de hojas",
+      "worksheet-svg": "Dibujos vectoriales del calendario",
+      "drawing-dice": "Dados de dibujo"
+    }
   },
   "window": {
     "label": "Periodo",
@@ -173,7 +204,8 @@
         "succeeded": "Ejecución completada",
         "failed": "Ejecución fallida"
       },
-      "notRecorded": "Sin registrar"
+      "notRecorded": "Sin registrar",
+      "trace": "Ver en LangSmith (se abre en una pestaña nueva)"
     },
     "stallRule": "Una ejecución que sigue en cola o en curso después de {minutes} minutos se marca como estancada, porque el propio límite del agente ya la habría detenido."
   },
@@ -196,8 +228,7 @@
     "runtimeHint": "Ejecuciones medidas en este período",
     "spend": "Gasto de agentes",
     "spendHint": "Gasto registrado en el libro de ejecuciones",
-    "attention": "Requiere atención",
-    "issues": "Revisa las ejecuciones fallidas o estancadas",
+    "issues": "Requiere atención. Revisa las ejecuciones fallidas o estancadas.",
     "clear": "No se informan ejecuciones fallidas ni estancadas",
     "noRuns": "No hay ejecuciones supervisadas en este período",
     "failed": "Fallidas en este período",
@@ -213,6 +244,8 @@
     "partialPricing": "Algunas ejecuciones tienen costes desconocidos. El gasto puede estar incompleto.",
     "priced": "No se informan ejecuciones sin precio.",
     "viewCosts": "Explorar costes",
-    "recentActivity": "Actividad reciente"
+    "recentActivity": "Actividad reciente",
+    "runStatus": "Estado de las ejecuciones",
+    "running": "Ejecuciones en curso"
   }
 }

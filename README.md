@@ -54,9 +54,8 @@ The planned workflows, in the order they are being built:
 | `apps/studio` | `localhost:3001` | `studio.artloupestudio.com` | Supabase email/password |
 | `apps/operations` | `localhost:3000` | `ops.artloupestudio.com` | env credentials |
 
-The entry point is the only surface that lists the others, so it is the whole
-cross-app navigation. It also owns the **acknowledgement gate**: every app bounces an
-unacknowledged visitor back to entry *before* checking authentication.
+The entry page links to Studio and Operations. You can also visit either app
+directly. Each app checks your session and role before opening protected pages.
 
 ## Repository layout
 
@@ -135,7 +134,7 @@ pnpm supabase start                      # both studio and operations sign in th
 pnpm dev                                 # all three apps in parallel
 ```
 
-Open <http://localhost:3003>, acknowledge the notice, and launch either surface.
+Open <http://localhost:3003> and launch either surface.
 
 ### Demo credentials
 
@@ -317,11 +316,44 @@ Set `ARTLOUPE_AGENT_URL="http://127.0.0.1:8080"` in `apps/studio/.env.local` and
 | Learning assistant | studio, `/en/learn` or `/es/learn` |
 | Cost and run health, with a per-run drill-down | operations home page |
 
-These actions spend money: a studio run (the Director calls Anthropic), each learning answer,
-the `embed` step, `learning.cli eval --live`, and `poe test-live`.
+Live project runs, learning answers, worksheet generation, drawing dice, embedding and live
+evaluations can incur provider charges. Operations shows estimates from recorded token usage.
+
+#### Practice usage reporting
+
+Studio reports each worksheet and dice provider response to the agent using signed metadata.
+The report excludes prompts, images, API keys and artist identifiers. If delivery fails, Studio
+logs a warning and still returns the worksheet. Unavailable token counts appear as unpriced.
+
+- Apply the database migrations and set `ARTLOUPE_METERING=postgres` for the agent.
+- Generate a dedicated secret with `openssl rand -hex 32` and store it in a private file.
+  Set `PRACTICE_METERING_KEY_FILE` in both `apps/studio/.env.local` and `python/.env` to its
+  absolute path. Restart both services. The Docker launcher provisions this automatically
+  when the OpenAI key is attached.
+- In production, mount the same secret at `/run/secrets/practice_metering_key` in both services.
+  Deploy Studio and Operations from the same revision so the shared model list stays in sync.
+- The Costs view groups the project plan review under Projects. A future standalone critique
+  agent can use the `critique-` node prefix to appear as a separate feature.
 
 The Python workspace's own tasks and conventions live in
 [`python/README.md`](./python/README.md).
+
+#### Optional LangSmith tracing
+
+Create a private LangSmith project named `Art Loupe` in the US workspace and apply the
+Supabase migrations. Set `LANGSMITH_API_KEY_FILE` to the absolute path of the private key
+file in `python/.env`. Pass `ARTLOUPE_LANGSMITH_ENABLED=1` to the agent process to opt in.
+Leave automatic LangChain and LangSmith tracing off to keep graph state private.
+
+Each new project analysis or learning request sends one base trace with nested steps.
+The exporter sends timings, known model and step names, usage, estimates, attempts
+and error categories. It excludes artist identifiers, artwork, questions, answers and
+raw errors. Operations links to accepted project traces for 14 days. Worksheet and
+dice usage stays in the Operations ledger.
+
+`ARTLOUPE_TRACE_LIMIT` defaults to 1,000 attempts per UTC month across agent workers
+sharing the same database. Failed deliveries consume slots. This limit cannot account for
+other projects or workspaces. Set `ARTLOUPE_LANGSMITH_ENABLED=0` and restart to disable.
 
 ### Running with a published PostgreSQL learning corpus
 

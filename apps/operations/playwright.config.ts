@@ -1,4 +1,3 @@
-import { ACK_COOKIE_NAME } from '@artloupe/auth/ack';
 import { defineConfig, devices } from '@playwright/test';
 
 export default defineConfig({
@@ -11,32 +10,6 @@ export default defineConfig({
   use: {
     baseURL: 'http://localhost:3000',
     trace: 'on-first-retry',
-    /**
-     * Arrive already acknowledged.
-     *
-     * This app's middleware bounces an unacknowledged visitor to the entry point on
-     * **every** route, including the login screen — so without this seed the whole
-     * suite redirects to :3003, which this config never starts. Seeding the cookie
-     * is not a bypass: it is the state of every real visitor, who reached this app
-     * by ticking the box on the apex.
-     *
-     * `expires: -1` keeps it session-scoped, matching what the entry point writes.
-     */
-    storageState: {
-      cookies: [
-        {
-          name: ACK_COOKIE_NAME,
-          value: '1',
-          domain: 'localhost',
-          path: '/',
-          expires: -1,
-          httpOnly: true,
-          secure: false,
-          sameSite: 'Lax',
-        },
-      ],
-      origins: [],
-    },
   },
   projects: [
     { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
@@ -55,11 +28,6 @@ export default defineConfig({
     // serializes `headers()` into routes-manifest.json, so the CSP and HSTS values are
     // fixed at build time and setting the flag on `next start` has no effect at all.
     command: 'DISABLE_HTTPS_UPGRADE=true pnpm build && NODE_ENV=test pnpm start',
-    // A metadata route, not `/`. The acknowledgement gate redirects `/` to
-    // the entry point on :3003, which this config never starts — the acknowledgement
-    // probe carries no cookies, so it cannot satisfy the gate and would follow the
-    // redirect to a dead port until it timed out. `robots.txt` contains a dot, so
-    // the proxy matcher excludes it and it is served directly.
     url: 'http://localhost:3000/robots.txt',
     reuseExistingServer: !process.env.CI,
     // `DISABLE_HTTPS_UPGRADE` lives in `.env.test`: the prod build is served over

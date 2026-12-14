@@ -316,3 +316,37 @@ async def test_the_reader_role_sees_the_ledger_and_nothing_else(
         with pytest.raises(psycopg.errors.InsufficientPrivilege):
             async with ledger.transaction():
                 await ledger.execute(statement)
+
+
+async def test_feature_spend_and_resolved_models(
+    ledger: psycopg.AsyncConnection, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv("LLM_MODE", "live")
+    monkeypatch.setenv("AI_MODEL_DIRECTOR", "anthropic-sonnet")
+    for node in [
+        "worksheet-plan",
+        "worksheet-image",
+        "drawing-dice",
+        "critique",
+        "learning-retrieval",
+    ]:
+        await _write(
+            ledger,
+            node,
+            node,
+            model="test",
+            cost=None if node == "drawing-dice" else Decimal("0.00000016"),
+            started_at=LEDGER_NOW,
+        )
+    await _as_reader(ledger)
+    report = await build_cost_report(ledger, "24h", now=LEDGER_NOW)
+    features = {row.feature: row for row in report.by_feature}
+    assert features["projects"].node_executions == 1
+    assert features["worksheets"].node_executions == 2
+    assert features["dice"].unpriced_rows == 1
+    assert features["learning"].model_dump(mode="json")["priced_cost_usd"] == "0.00000016"
+    assert sum(row.priced_cost_usd for row in report.by_feature) == report.totals.priced_cost_usd
+    assert (
+        next(row for row in report.active_models if row.task == "director").model
+        == "claude-sonnet-5"
+    )

@@ -90,12 +90,13 @@ const LocaleLayout = async ({ children, params }: LocaleLayoutProps) => {
               // an app can be more specific than the default.
               labels={shellLabels(translate, { sidebarLabel: translate('nav.label') })}
               linkComponent={Link}
-              aboutBaseHref={entryOrigin}
+              aboutBaseHref={`${entryOrigin}/${locale}`}
               // The org lockup leaves for the entry point — the only surface that
               // lists the others, so it is this demo's whole cross-app navigation.
               // The app name stays local and goes to this surface's home.
               orgHref={entryOrigin}
               homeHref="/home"
+              showAboutMenu
               languageControl={<LanguageToggle label={translate('language.label')} />}
               userControl={
                 session ? (

@@ -60,8 +60,8 @@ type Entry = Record<keyof typeof VALID_ENTRY, string>;
 const fillIntent = (overrides: Partial<Entry> = {}) => {
   const entry = { ...VALID_ENTRY, ...overrides };
   fireEvent.change(screen.getByLabelText('Medium'), { target: { value: entry.medium } });
-  fireEvent.change(screen.getByLabelText('Time available'), {
-    target: { value: entry.timeBudgetMinutes },
+  fireEvent.change(screen.getByLabelText('Sketch fidelity'), {
+    target: { value: entry.fidelity },
   });
   fireEvent.change(screen.getByLabelText('Width'), { target: { value: entry.supportWidth } });
   fireEvent.change(screen.getByLabelText('Height'), { target: { value: entry.supportHeight } });
@@ -144,6 +144,13 @@ describe('IntakeForm', () => {
     vi.unstubAllGlobals();
   });
 
+  it('describes image permissions and AI use before upload', () => {
+    renderForm();
+    expect(screen.getByLabelText(/reference photograph/i)).toHaveAccessibleDescription(
+      /permission to use.*AI services/,
+    );
+  });
+
   it('posts the photograph and a validated intent, then opens the new project', async () => {
     fetchMock.mockResolvedValue(createdResponse());
     renderForm();
@@ -162,6 +169,7 @@ describe('IntakeForm', () => {
     expect((body.get('file') as File).name).toBe('studio-reference.png');
     expect(sentIntent(fetchMock)).toEqual({
       medium: 'graphite',
+      sketch_fidelity: 'detailed',
       time_budget_minutes: 180,
       support: { width: 9, height: 12, units: 'in' },
       skill_level: 'advanced',
@@ -182,7 +190,7 @@ describe('IntakeForm', () => {
     const summary = errorSummary();
     expect(within(summary).getByText(/choose a reference photograph/i)).toBeInTheDocument();
     expect(within(summary).getByText(/choose the medium/i)).toBeInTheDocument();
-    expect(within(summary).getByText(/how many minutes/i)).toBeInTheDocument();
+    expect(within(summary).getByText(/choose a sketch fidelity/i)).toBeInTheDocument();
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
@@ -234,14 +242,30 @@ describe('IntakeForm', () => {
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
-  it('rejects a fractional or negative time budget', () => {
+  it.each([
+    ['quick', 30],
+    ['medium', 90],
+  ] as const)('saves %s fidelity with its plan budget', async (fidelity, minutes) => {
+    fetchMock.mockResolvedValue(createdResponse());
+    renderForm();
+    attach(referencePhotograph());
+    fillIntent({ fidelity });
+    submit();
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledOnce());
+    expect(sentIntent(fetchMock)).toMatchObject({
+      sketch_fidelity: fidelity,
+      time_budget_minutes: minutes,
+    });
+  });
+
+  it('requires a supported fidelity', () => {
     renderForm();
 
     attach(referencePhotograph());
-    fillIntent({ timeBudgetMinutes: '-30' });
+    fillIntent({ fidelity: 'unknown' });
     submit();
 
-    expect(within(errorSummary()).getByText(/whole number above zero/i)).toBeInTheDocument();
+    expect(within(errorSummary()).getByText(/choose a sketch fidelity/i)).toBeInTheDocument();
     expect(fetchMock).not.toHaveBeenCalled();
   });
 

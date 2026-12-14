@@ -1,0 +1,40 @@
+import { withSharedMessages } from '@artloupe/fascia/i18n/messages';
+import { render, screen } from '@testing-library/react';
+import { createTranslator } from 'next-intl';
+import { describe, expect, it, vi } from 'vitest';
+import { axe } from 'vitest-axe';
+
+import messages from '../../../../messages/en.json';
+import AccessibilityPage from './accessibility/page';
+import AboutLayout from './layout';
+import OverviewPage from './page';
+import PrivacyPage from './privacy/page';
+
+vi.mock('next-intl/server', () => ({
+  getTranslations: async (namespace?: string) =>
+    createTranslator({ locale: 'en', messages: withSharedMessages('en', messages), namespace }),
+}));
+vi.mock('@/i18n/navigation', () => ({ Link: 'a' }));
+
+// @trace flow=platform.shell category=a11y
+describe('About section', () => {
+  it('explains how to interpret AI suggestions', async () => {
+    render(await OverviewPage());
+    expect(screen.getByText(messages.about.overview.guidance)).toBeInTheDocument();
+  });
+  it.each([
+    ['About Art Loupe', OverviewPage],
+    ['Accessibility', AccessibilityPage],
+    ['Privacy', PrivacyPage],
+  ] as const)('links all three pages from %s', async (title, page) => {
+    const { container } = render(await AboutLayout({ children: await page() }));
+    expect(screen.getByRole('note')).toHaveTextContent(/About section is under construction/);
+    expect(screen.getByRole('heading', { level: 1, name: title })).toBeInTheDocument();
+    expect(screen.getAllByRole('link').map((link) => link.getAttribute('href'))).toEqual([
+      '/about',
+      '/about/accessibility',
+      '/about/privacy',
+    ]);
+    expect(await axe(container)).toHaveNoViolations();
+  });
+});

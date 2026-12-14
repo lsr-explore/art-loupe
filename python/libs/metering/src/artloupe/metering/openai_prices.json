@@ -1,0 +1,26 @@
+[
+  {
+    "models": ["text-embedding-3-small"],
+    "input": "0.02",
+    "output": "0",
+    "cached_input": "0.02"
+  },
+  {
+    "models": ["gpt-4.1-mini", "gpt-4.1-mini-2025-04-14"],
+    "input": "0.40",
+    "output": "1.60",
+    "cached_input": "0.10"
+  },
+  {
+    "models": ["gpt-image-2.5-flare", "gpt-image-2.5-flare-2026-09-08"],
+    "input": "5.00",
+    "output": "30.00",
+    "cached_input": "1.25"
+  },
+  {
+    "models": ["gpt-5.4", "gpt-5.4-2026-03-05"],
+    "input": "2.50",
+    "output": "15.00",
+    "cached_input": "0.25"
+  }
+]

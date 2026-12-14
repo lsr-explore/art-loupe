@@ -119,7 +119,6 @@
   },
   "home": {
     "title": "Proyectos",
-    "worksheets": "Hojas de dibujo",
     "description": "Elige un proyecto guardado o sube una referencia para crear un plan de trabajo.",
     "startProject": "Iniciar un proyecto",
     "savedTitle": "Biblioteca de proyectos",
@@ -141,7 +140,11 @@
       "failed": "Análisis detenido"
     },
     "created": "Creado el {date} (UTC)",
-    "opened": "Última visita el {date}"
+    "opened": "Última visita el {date}",
+    "deleteProject": "Eliminar proyecto",
+    "confirmDelete": "¿Eliminar «{title}», su foto de referencia, sus estudios y su plan de trabajo? Esta acción no se puede deshacer.",
+    "deleting": "Eliminando…",
+    "deleteFailed": "No se pudo completar la eliminación. Vuelve a intentarlo o inicia sesión de nuevo."
   },
   "intake": {
     "title": "Iniciar un proyecto",
@@ -158,8 +161,6 @@
     },
     "mediumLabel": "Medio",
     "mediumPlaceholder": "Elige un medio",
-    "timeLabel": "Tiempo disponible",
-    "timeHint": "En minutos. Una sesión de tres horas son 180.",
     "supportLegend": "Tamaño del soporte",
     "supportHint": "Opcional. El tamaño físico del papel, el tablero o el lienzo con el que trabajas: déjalo en blanco si aún no lo has decidido.",
     "supportWidthLabel": "Ancho",
@@ -197,15 +198,24 @@
       "belowMinDimension": "Esa fotografía es demasiado pequeña para medirla. El lado largo debe tener al menos {minPx} px.",
       "invalidIntent": "No se aceptó algún dato del proyecto. Revisa los campos e inténtalo de nuevo.",
       "missingMedium": "Elige el medio con el que trabajas.",
-      "invalidTime": "Indica de cuántos minutos dispones, como un número entero mayor que cero.",
       "invalidSupport": "Indica el ancho y el alto como números mayores que cero, o deja el tamaño del soporte en blanco.",
       "goalTooLong": "Es más largo de lo que admite el campo. Acórtalo e inténtalo de nuevo.",
       "duplicate": "Ya has subido exactamente esta fotografía.",
       "createdUnreadable": "Tu fotografía se subió, pero no se pudo leer la respuesta, así que no se pudo abrir el proyecto. Puede que el proyecto ya exista: recarga la página antes de volver a subirla.",
       "sessionExpired": "Tu sesión ha terminado. Inicia sesión de nuevo y empieza el proyecto.",
       "network": "La subida no llegó. Comprueba tu conexión e inténtalo de nuevo.",
-      "unavailable": "No se pudo completar la subida ahora mismo. Inténtalo dentro de un momento."
-    }
+      "unavailable": "No se pudo completar la subida ahora mismo. Inténtalo dentro de un momento.",
+      "missingFidelity": "Elige el nivel de detalle del boceto."
+    },
+    "fidelityLabel": "Nivel de detalle del boceto",
+    "fidelityPlaceholder": "Elige el nivel de detalle",
+    "fidelityHint": "El boceto rápido se centra en las formas principales. El medio añade luces y sombras. El detallado incluye bordes y texturas más finos.",
+    "fidelity": {
+      "quick": "Rápido",
+      "medium": "Medio",
+      "detailed": "Detallado"
+    },
+    "uploadNotice": "Sube solo imágenes propias o que tengas permiso para usar. Los servicios de IA pueden procesarlas para generar estudios y recomendaciones."
   },
   "project": {
     "referenceLabel": "Referencia del proyecto",
@@ -465,7 +475,8 @@
     "citation": "Leer el pasaje de apoyo {number}",
     "ready": "Respuesta lista.",
     "link": "Pregunta al asistente de aprendizaje",
-    "tokenLimit": "Esta pregunta y su contexto superan el límite de aprendizaje. Borra la conversación o haz una pregunta más breve."
+    "tokenLimit": "Esta pregunta y su contexto superan el límite de aprendizaje. Borra la conversación o haz una pregunta más breve.",
+    "accuracy": "Las respuestas generadas por IA pueden contener errores. Consulta las fuentes citadas cuando la precisión sea importante."
   },
   "resources": {
     "print": "Imprimir / Guardar como PDF",

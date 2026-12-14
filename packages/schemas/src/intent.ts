@@ -12,7 +12,7 @@
 
 import { z } from 'zod';
 
-import { MEDIA, SKILL_LEVELS } from './intent-values';
+import { MEDIA, SKETCH_FIDELITIES, SKILL_LEVELS } from './intent-values';
 
 /**
  * `MEDIA` and `SKILL_LEVELS` live in `intent-values.ts`, not here.
@@ -39,6 +39,7 @@ export const supportSizeSchema = z.object({
 
 export const projectIntentSchema = z.object({
   medium: z.enum(MEDIA),
+  sketch_fidelity: z.enum(SKETCH_FIDELITIES).optional(),
   time_budget_minutes: z.int().positive(),
   support: supportSizeSchema.nullable().default(null),
   skill_level: z.enum(SKILL_LEVELS).default('intermediate'),

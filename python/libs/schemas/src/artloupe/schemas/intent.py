@@ -70,6 +70,9 @@ class ProjectIntent(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     medium: Medium
+    sketch_fidelity: Literal["quick", "medium", "detailed"] | None = Field(
+        default=None, exclude_if=lambda value: value is None
+    )
     time_budget_minutes: int = Field(gt=0)
     support: SupportSize | None = None
     skill_level: SkillLevel = "intermediate"

@@ -89,6 +89,7 @@ export const LearningChat = () => {
       <header className="space-y-2">
         <h1 className="text-3xl font-bold tracking-tight">{translate('title')}</h1>
         <p className="text-muted-foreground">{translate('description')}</p>
+        <p className="text-sm text-muted-foreground">{translate('accuracy')}</p>
         <p className="text-sm text-muted-foreground">{translate('privacy')}</p>
       </header>
       <fieldset className="flex flex-wrap gap-2">

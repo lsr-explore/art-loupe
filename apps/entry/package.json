@@ -18,7 +18,6 @@
     "size": "size-limit"
   },
   "dependencies": {
-    "@artloupe/auth": "workspace:*",
     "@artloupe/fascia": "workspace:*",
     "@opentelemetry/api": "^1.10.0",
     "@t3-oss/env-nextjs": "^0.13.11",

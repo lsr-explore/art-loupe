@@ -26,6 +26,7 @@ from artloupe.agent.ops_runs_models import (
     RunLedger,
     RunSummary,
     StatusCounts,
+    TraceLink,
 )
 from artloupe.metering.config import get_settings
 
@@ -269,8 +270,23 @@ async def build_run_detail(
         )
         ledger = [NodeCost(**node) for node in await cur.fetchall()]
 
+        await cur.execute(
+            """
+          select workspace_id,project_id,trace_id from ops.trace_exports
+          where run_id=%(run_id)s and workspace_id is not null and project_id is not null
+          and reserved_at > now() - interval '14 days'
+        """,
+            params,
+        )
+        trace = await cur.fetchone()
+
     return RunDetail(
-        run=run, error_detail=error_detail, events=events, steps=_steps(events), ledger=ledger
+        trace=TraceLink(**trace) if trace else None,
+        run=run,
+        error_detail=error_detail,
+        events=events,
+        steps=_steps(events),
+        ledger=ledger,
     )
 
 

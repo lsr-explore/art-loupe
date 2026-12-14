@@ -1,31 +1,14 @@
-"""What a node's tokens cost, in dollars.
+"""Estimated USD at standard API list rates per million tokens.
 
-No provider is wired into this repository yet, so nothing here has been exercised against a
-real invoice. That is precisely why it exists now rather than later: FR-905 renders
-per-node cost, and a cost column added after the first paid call is retroactively blank.
-
-Three decisions worth not re-deriving:
-
-- **`Decimal`, not `float`.** These numbers are summed across every node of every run and
-  then shown to an operator as money. Binary floating point accumulates error in exactly
-  that pattern, and a cost dashboard that disagrees with the invoice is worse than no
-  dashboard.
-- **An unknown model prices to `None`, not to zero.** A model can ship before this table is
-  updated, and a run must not fail over its own accounting. But `0.00` and "we do not know"
-  are different claims, and collapsing them would quietly understate the bill — the
-  operations flow's whole risk is a wrong number misleading the operator. `None` is
-  reportable; a wrong zero is not.
-- **A node with no model prices to zero, and that is a real zero.** Deterministic image
-  tools cost nothing per token because they spend no tokens (FR-801: there is no image
-  *generation* call to price at all).
-
-Rates are Anthropic first-party API list prices in USD per million tokens. Partner-operated
-platforms (Bedrock, Vertex) price separately; if a run ever executes there, this table is
-wrong and needs a per-platform key rather than a fudge factor.
+https://developers.openai.com/api/docs/pricing
+Studio sends only text prompts to image generation. Its output is billed in image tokens.
+Unknown models remain unpriced. Deterministic nodes have a known cost of zero.
 """
 
+import json
 from dataclasses import dataclass
 from decimal import Decimal
+from pathlib import Path
 
 # Anthropic bills cached input at a fraction of the uncached rate, and charges a premium to
 # write the cache. These are the published multipliers rather than separate columns, so a
@@ -42,12 +25,22 @@ class ModelPrice:
 
     input_per_mtok: Decimal
     output_per_mtok: Decimal
+    cache_read_multiplier: Decimal = CACHE_READ_MULTIPLIER
 
 
-# Price the actual response model, including dated OpenAI snapshots.
+def _openai_prices() -> dict[str, ModelPrice]:
+    """Group stable IDs with their verified snapshots. Never guess rates for future IDs."""
+    prices = {}
+    for row in json.loads(Path(__file__).with_name("openai_prices.json").read_text()):
+        rate = Decimal(row["input"])
+        price = ModelPrice(rate, Decimal(row["output"]), Decimal(row["cached_input"]) / rate)
+        for name in row["models"]:
+            prices[name] = price
+    return prices
+
+
 MODEL_PRICES: dict[str, ModelPrice] = {
-    "gpt-5.4": ModelPrice(Decimal("2.50"), Decimal("15.00")),
-    "gpt-5.4-2026-03-05": ModelPrice(Decimal("2.50"), Decimal("15.00")),
+    **_openai_prices(),
     "mock:fixture-v1": ModelPrice(Decimal("0"), Decimal("0")),
     "claude-opus-5": ModelPrice(Decimal("5.00"), Decimal("25.00")),
     # Not assigned to any node. It is here because a server-side refusal fallback can answer a
@@ -89,7 +82,7 @@ def estimate_cost_usd(
 
     billable_input = (
         Decimal(input_tokens)
-        + Decimal(cache_read_tokens) * CACHE_READ_MULTIPLIER
+        + Decimal(cache_read_tokens) * price.cache_read_multiplier
         + Decimal(cache_write_tokens) * CACHE_WRITE_MULTIPLIER
     )
     return (

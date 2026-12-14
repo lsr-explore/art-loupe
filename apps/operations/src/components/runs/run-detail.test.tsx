@@ -16,8 +16,27 @@ const renderDetail = () =>
 
 // @trace flow=ops.observability category=functionality
 describe('RunDetailView', () => {
+  it('links only exported runs to private traces', () => {
+    const trace = {
+      workspace_id: crypto.randomUUID(),
+      project_id: crypto.randomUUID(),
+      trace_id: crypto.randomUUID(),
+    };
+    render(
+      <NextIntlClientProvider locale="en" messages={messages} timeZone="UTC">
+        <RunDetailView detail={{ ...failedDetail, trace }} />
+      </NextIntlClientProvider>,
+    );
+    const link = screen.getByRole('link', { name: /View in LangSmith/ });
+    expect(link).toHaveAttribute(
+      'href',
+      `https://smith.langchain.com/o/${trace.workspace_id}/projects/p/${trace.project_id}/r/${trace.trace_id}`,
+    );
+    expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+  });
   it('marks the node that never finished in words', () => {
     renderDetail();
+    expect(screen.queryByRole('link', { name: /View in LangSmith/ })).toBeNull();
     const steps = screen.getByRole('table', { name: 'Node steps' });
     const plates = within(steps).getByRole('rowheader', { name: 'plates' }).closest('tr');
     expect(plates).toHaveTextContent('Did not finish');
@@ -43,6 +62,7 @@ describe('RunDetailView', () => {
         />
       </NextIntlClientProvider>,
     );
+    expect(screen.queryByRole('link', { name: /View in LangSmith/ })).toBeNull();
     const steps = screen.getByRole('table', { name: 'Node steps' });
     const survey = within(steps).getByRole('rowheader', { name: 'survey' }).closest('tr');
     expect(survey).toHaveTextContent('Not recorded');

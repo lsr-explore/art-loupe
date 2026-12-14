@@ -31,9 +31,7 @@ const geistSans = Geist({
  * negotiated locale to read — `/es/nope` lands here in English. A stranded visitor
  * getting a usable page in the wrong language beats a crash in the right one.
  *
- * The way out is the *entry point*, not this app's own root: a visitor who reached a
- * dead URL here may not have a session, and this app's root would bounce them through
- * the acknowledgement gate anyway.
+ * The entry point lets visitors choose either app.
  */
 export const metadata: Metadata = {
   title: 'Page not found — Art Loupe',

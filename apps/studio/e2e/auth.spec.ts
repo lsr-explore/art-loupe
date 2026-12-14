@@ -10,9 +10,6 @@ const DEMO_PASSWORD = 'demo-pass';
 
 const signIn = async (page: import('@playwright/test').Page) => {
   await page.goto('/en');
-  // No consent checkbox — the synthetic-data acknowledgement moved to the
-  // entry point, and this suite arrives already holding its cookie (seeded in
-  // playwright.config.ts). Reaching this screen at all means the gate let us through.
   await page.getByLabel('Artist ID').fill(DEMO_USER);
   await page.getByLabel('Password', { exact: true }).fill(DEMO_PASSWORD);
   await page.getByRole('button', { name: 'Sign in' }).click();
@@ -46,13 +43,6 @@ test.describe(
       await expect(page).toHaveURL(/\/en$/);
     });
 
-    /**
-     * Replaces "keeps sign-in disabled until the synthetic-data consent is given".
-     *
-     * The acknowledgement moved to the entry point, so the login screen is now
-     * fields plus submit with nothing gating it. Asserting the absence
-     * is what stops a future change quietly reintroducing a second ask here.
-     */
     test('carries no acknowledgement checkbox and enables sign-in immediately', async ({
       page,
     }) => {
@@ -159,51 +149,5 @@ test.describe(
         expect(results.violations).toEqual([]);
       },
     );
-  },
-);
-
-/**
- * The app-side half of the acknowledgement gate.
- *
- * The rest of this file runs with the ack cookie seeded, which is the normal
- * arrival state — so nothing else here would notice if the gate stopped working.
- * This block drops the cookie to assert the redirect itself.
- *
- * Asserted at the HTTP layer rather than by navigating: following the redirect
- * would land on the entry point at :3003, which this config deliberately does not
- * start. The status and `Location` are the whole contract, and checking them keeps
- * the suite hermetic to this app. The entry point's own side is tested there.
- */
-test.describe(
-  'the synthetic-data acknowledgement gate',
-  {
-    annotation: [
-      { type: 'flow', description: 'platform.auth' },
-      { type: 'category', description: 'security' },
-    ],
-  },
-  () => {
-    test.use({ storageState: { cookies: [], origins: [] } });
-
-    test('redirects an unacknowledged visitor to the entry point with a resume link', async ({
-      page,
-    }) => {
-      const response = await page.request.get('/en/home', { maxRedirects: 0 });
-
-      expect(response.status()).toBe(307);
-
-      const location = new URL(response.headers().location);
-      expect(location.origin).toBe('http://localhost:3003');
-      expect(location.searchParams.get('next')).toBe(new URL('/en/home', response.url()).href);
-    });
-
-    // The login screen is gated too — the acknowledgement precedes authentication,
-    // so an unacknowledged visitor never reaches it.
-    test('gates the public landing as well, not just authenticated routes', async ({ page }) => {
-      const response = await page.request.get('/en', { maxRedirects: 0 });
-
-      expect(response.status()).toBe(307);
-      expect(response.headers().location).toContain('localhost:3003');
-    });
   },
 );

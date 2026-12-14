@@ -1,10 +1,8 @@
 import type { Role } from '@artloupe/auth';
-import { acknowledgementRedirectUrl, hasAcknowledged } from '@artloupe/auth/ack';
 import { getSessionFromRequest } from '@artloupe/auth/middleware';
 import createMiddleware from 'next-intl/middleware';
 import { type NextRequest, NextResponse } from 'next/server';
 
-import { env } from '@/env';
 import { routing } from '@/i18n/routing';
 import { unauthenticated } from '@/lib/api/responses';
 
@@ -41,12 +39,6 @@ const isApiPath = (pathname: string): boolean =>
  *   through `next-intl` would redirect `/api/images/x` to `/en/api/images/x`, which routes
  *   nowhere. This branch returns before `intlMiddleware` is ever called.
  *
- * The acknowledgement gate is deliberately **not** applied here. It is a synthetic-data
- * disclaimer about what the UI shows (`packages/auth/src/ack.ts`: "a demo disclaimer, not a
- * consent record"), and no studio page renders without it — so any request reaching a handler
- * came from a surface that already displayed it. Keeping it out also means issue #27, which
- * moves the notice to the login page, does not have to touch route handlers at all.
- *
  * Ownership is not decided here and cannot be: middleware does not know who owns a given
  * project. This establishes only that the caller is an artist on this surface; the 404 half of
  * the vocabulary belongs to each handler, answered from RLS.
@@ -76,20 +68,6 @@ export const proxy = async (request: NextRequest) => {
   // Let that happen; the follow-up request re-enters here with a locale to gate.
   if (response.headers.has('location')) {
     return response;
-  }
-
-  // The acknowledgement gate runs *before* the auth gate, and applies to
-  // public paths too: an unacknowledged visitor must reach the entry point rather
-  // than this app's login screen, which no longer carries a consent checkbox of its
-  // own. Deep links resume via `?next=`.
-  if (!hasAcknowledged(request)) {
-    return NextResponse.redirect(
-      acknowledgementRedirectUrl({
-        request,
-        entryOrigin: env.NEXT_PUBLIC_ENTRY_URL ?? 'http://localhost:3003',
-        appOrigin: env.NEXT_PUBLIC_APP_URL,
-      }),
-    );
   }
 
   const segments = request.nextUrl.pathname.split('/').filter(Boolean);

@@ -30,17 +30,8 @@ interface AppHeaderProps {
   languageControl: React.ReactNode;
   /** `<UserChip>` bound to the app's sign-out action; absent when signed out. */
   userControl?: React.ReactNode;
-  /** Rendered first in the control row. The entry point puts its About link here. */
+  /** Rendered first in the control row. Studio and Entry put the About menu here. */
   leadingControl?: React.ReactNode;
-  /**
-   * Rendered above the control row but **inside** the `<header>` element.
-   *
-   * Inside, not as a sibling, because `role="note"` is not a landmark: a banner
-   * floating between `<body>` and `<header>` leaves page content outside every
-   * landmark, which axe flags as `region` and which makes the disclaimer
-   * unreachable by landmark navigation. Visually it still sits above the header.
-   */
-  banner?: React.ReactNode;
 }
 
 /** Shared by both branches of the lockup so the two renderings cannot drift apart. */
@@ -73,21 +64,14 @@ export const AppHeader = ({
   languageControl,
   userControl,
   leadingControl,
-  banner,
 }: AppHeaderProps) => (
-  <header className="border-b bg-background">
-    {banner}
+  <header className="border-b bg-background print:hidden">
     {/* Wraps rather than locking to h-14: the identity chip pushes the control
         row past 320 CSS px, which would force two-dimensional scrolling
-        (WCAG 2.2 AA, SC 1.4.10 Reflow).
-
-        `print:hidden` on this row and not on the `<header>`, so that printing a
-        page keeps the demonstration banner and drops only the controls. A theme
-        toggle on paper is noise; a printed critique that reads as a real appraisal
-        with no disclaimer on it is a genuine problem. */}
+        (WCAG 2.2 AA, SC 1.4.10 Reflow). */}
     <div
       className={cn(
-        'mx-auto flex min-h-14 max-w-6xl flex-wrap items-center justify-between gap-x-3 gap-y-2 px-4 py-2 print:hidden',
+        'mx-auto flex min-h-14 max-w-6xl flex-wrap items-center justify-between gap-x-3 gap-y-2 px-4 py-2',
         rowClassName,
       )}
     >

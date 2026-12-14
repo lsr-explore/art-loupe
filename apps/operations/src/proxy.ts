@@ -1,10 +1,8 @@
 import type { Role } from '@artloupe/auth';
-import { acknowledgementRedirectUrl, hasAcknowledged } from '@artloupe/auth/ack';
 import { getSessionFromRequest } from '@artloupe/auth/middleware';
 import createMiddleware from 'next-intl/middleware';
 import { type NextRequest, NextResponse } from 'next/server';
 
-import { env } from '@/env';
 import { routing } from '@/i18n/routing';
 
 const intlMiddleware = createMiddleware(routing);
@@ -29,20 +27,6 @@ export const proxy = async (request: NextRequest) => {
   // Let that happen; the follow-up request re-enters here with a locale to gate.
   if (response.headers.has('location')) {
     return response;
-  }
-
-  // The acknowledgement gate runs *before* the auth gate, and applies to
-  // public paths too: an unacknowledged visitor must reach the entry point rather
-  // than this app's login screen, which no longer carries a consent checkbox of its
-  // own. Deep links resume via `?next=`.
-  if (!hasAcknowledged(request)) {
-    return NextResponse.redirect(
-      acknowledgementRedirectUrl({
-        request,
-        entryOrigin: env.NEXT_PUBLIC_ENTRY_URL ?? 'http://localhost:3003',
-        appOrigin: env.NEXT_PUBLIC_APP_URL,
-      }),
-    );
   }
 
   const segments = request.nextUrl.pathname.split('/').filter(Boolean);

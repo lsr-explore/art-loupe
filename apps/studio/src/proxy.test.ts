@@ -7,7 +7,6 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import type { Role } from '@artloupe/auth';
-import { ACK_COOKIE_NAME } from '@artloupe/auth/ack';
 import { NextRequest, NextResponse } from 'next/server';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -15,12 +14,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
  * Topology test for the middleware gate chain — the frontend counterpart to the agent's
  * `test_graph_topology.py`.
  *
- * `proxy.ts` is this app's guard node: an ordered chain (locale → acknowledgement → auth →
- * role) where the **order** carries the safety property, not any single branch. A page
- * added under `app/[locale]/` inherits gating implicitly from the matcher, so the failure
- * mode is silent in both directions — a new route can arrive ungated without anyone
- * writing a line of code that looks wrong, and a reordering can move the acknowledgement
- * behind the login without changing any single route's final destination.
+ * The proxy checks locale, session and role for every page.
  *
  * Same two-layer split as the Python topology test:
  *
@@ -57,8 +51,6 @@ vi.mock('next-intl/middleware', () => ({
 const { proxy } = await import('./proxy');
 
 const APP_ORIGIN = 'http://localhost:3000';
-/** `proxy.ts` falls back to this when `NEXT_PUBLIC_ENTRY_URL` is unset, as it is here. */
-const ENTRY_ORIGIN = 'http://localhost:3003';
 const LOCALE = 'en';
 
 /**
@@ -140,27 +132,18 @@ const concretePathFor = (pattern: string): string =>
 interface Visitor {
   label: string;
   role: Role | null;
-  acknowledged: boolean;
 }
 
 const VISITORS: Visitor[] = [
-  { label: 'anonymous', role: null, acknowledged: true },
-  { label: 'artist', role: 'artist', acknowledged: true },
+  { label: 'anonymous', role: null },
+  { label: 'artist', role: 'artist' },
   // An operator cookie must not open the studio: the apps are deliberately separated
   // (`ALLOWED_ROLES`), so this column existing and reading "login" is the test.
-  { label: 'operator', role: 'operator', acknowledged: true },
-  { label: 'superuser', role: 'superuser', acknowledged: true },
-  // Authenticated but has not acknowledged — the column that pins gate *order*.
-  { label: 'artist, no ack', role: 'artist', acknowledged: false },
-  // Unauthenticated *and* unacknowledged, which is the only combination that can tell the
-  // two gates apart: reorder them and this column flips from the entry point to the login
-  // screen while every other cell in the matrix stays put. It was missing from the first
-  // draft of this table, and a reordering refactor slipped through the snapshot because of
-  // it — the invariant test below caught what the matrix did not.
-  { label: 'anonymous, no ack', role: null, acknowledged: false },
+  { label: 'operator', role: 'operator' },
+  { label: 'superuser', role: 'superuser' },
 ];
 
-const requestFor = (route: string, visitor: Visitor): NextRequest => {
+const requestFor = (route: string): NextRequest => {
   // A route beginning `/api` is already an absolute path and carries no locale segment.
   // Pages go through `concretePathFor` too — a dynamic page segment (`projects/[id]`) is a
   // pattern, and `new URL()` would carry the brackets through as percent-encoded path text.
@@ -169,11 +152,7 @@ const requestFor = (route: string, visitor: Visitor): NextRequest => {
     : route
       ? `/${LOCALE}/${concretePathFor(route)}`
       : `/${LOCALE}`;
-  const request = new NextRequest(new URL(`${APP_ORIGIN}${path}`));
-  if (visitor.acknowledged) {
-    request.cookies.set(ACK_COOKIE_NAME, '1');
-  }
-  return request;
+  return new NextRequest(new URL(`${APP_ORIGIN}${path}`));
 };
 
 /**
@@ -182,9 +161,7 @@ const requestFor = (route: string, visitor: Visitor): NextRequest => {
  * Two vocabularies, because the two kinds of route answer in different currencies and
  * flattening them would hide the distinction this PR exists to establish:
  *
- * - **Pages** answer in redirects. The acknowledgement redirect carries a `?next=` absolute
- *   URL, which would make the snapshot churn on any origin change, so it is normalised to the
- *   gate that produced it rather than asserted verbatim.
+ * - **Pages** answer in redirects.
  * - **Route handlers** answer in status codes. A redirect is not a legitimate outcome for one
  *   at all — `fetch` follows it transparently and the caller receives a 200 of HTML — so the
  *   status is what the row records, and a redirect appearing in an API row is itself the bug.
@@ -193,7 +170,6 @@ const outcomeOf = (response: NextResponse, isApi: boolean): string => {
   const location = response.headers.get('location');
 
   if (location !== null) {
-    if (location.startsWith(ENTRY_ORIGIN)) return 'redirect → entry (acknowledgement gate)';
     const { pathname } = new URL(location, APP_ORIGIN);
     if (pathname === `/${LOCALE}`) return 'redirect → /en (login)';
     if (pathname === `/${LOCALE}/home`) return 'redirect → /en/home';
@@ -212,7 +188,7 @@ const outcomeOf = (response: NextResponse, isApi: boolean): string => {
 
 const gateFor = async (route: string, visitor: Visitor): Promise<string> => {
   session.current = visitor.role ? { role: visitor.role } : null;
-  const response = await proxy(requestFor(route, visitor));
+  const response = await proxy(requestFor(route));
   return outcomeOf(response, route.startsWith('/api'));
 };
 
@@ -290,16 +266,10 @@ describe('Studio middleware gate chain', () => {
     ).toEqual([]);
   });
 
-  it('applies the acknowledgement gate before the auth gate', async () => {
-    // The ordering property, and the one a reordering refactor breaks silently: a visitor
-    // who is *both* unauthenticated and unacknowledged must reach the entry point, never
-    // this app's login. Both outcomes are redirects and no route changes reachability, so
-    // nothing else in the suite moves — swapping the two `if` blocks in `proxy.ts` leaves
-    // every other test in this app green.
-    const visitor = VISITORS.find((candidate) => candidate.label === 'anonymous, no ack');
-    if (!visitor) throw new Error('the unauthenticated, unacknowledged visitor left the matrix');
-
-    expect(await gateFor('home', visitor)).toBe('redirect → entry (acknowledgement gate)');
+  it('serves the login directly and redirects anonymous page requests there', async () => {
+    const anonymous = VISITORS[0];
+    expect(await gateFor('', anonymous)).toBe('render');
+    expect(await gateFor('home', anonymous)).toBe('redirect → /en (login)');
   });
 
   it('refuses an operator session rather than treating it as authorized', async () => {
@@ -347,13 +317,10 @@ describe('Studio middleware gate chain', () => {
     }
   });
 
-  it('lets an artist through to the handler without requiring the acknowledgement', async () => {
-    // Deliberate, and the one place the API chain differs from the page chain in what it
-    // *checks* rather than how it answers. See the note on `gateApiRequest` in `proxy.ts`,
-    // and issue #27, which moves the acknowledgement to the login page.
-    const visitor = VISITORS.find((candidate) => candidate.label === 'artist, no ack');
-    if (!visitor) throw new Error('the unacknowledged artist left the matrix');
-
+  it('lets artists reach their pages and API handlers directly', async () => {
+    const visitor = VISITORS.find((candidate) => candidate.label === 'artist');
+    if (!visitor) throw new Error('artist missing from matrix');
+    expect(await gateFor('home', visitor)).toBe('render');
     for (const route of API_ROUTES) {
       expect(await gateFor(route, visitor)).toBe('pass → handler');
     }

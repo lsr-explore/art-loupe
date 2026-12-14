@@ -1,4 +1,5 @@
 import 'server-only';
+import { SKETCH_FIDELITIES } from '@artloupe/schemas/intent-values';
 import { z } from 'zod';
 
 const PAGE_SIZE = 24;
@@ -7,7 +8,13 @@ const projectSchema = z.object({
   title: z.string().nullable(),
   last_opened_at: z.iso.datetime({ offset: true }).nullish(),
   created_at: z.iso.datetime({ offset: true }),
-  intent: z.object({ medium: z.string(), time_budget_minutes: z.number() }).nullable(),
+  intent: z
+    .object({
+      medium: z.string(),
+      sketch_fidelity: z.enum(SKETCH_FIDELITIES).optional(),
+      time_budget_minutes: z.number(),
+    })
+    .nullable(),
   source_images: z
     .object({ storage_key: z.string(), original_filename: z.string().nullable() })
     .nullable(),

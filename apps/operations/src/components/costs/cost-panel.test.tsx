@@ -24,6 +24,28 @@ const rowFor = (tableName: string, rowName: string) =>
 
 // @trace flow=ops.observability category=functionality
 describe('CostPanel', () => {
+  it('separates current settings from historical spend and shows sub-cent costs', () => {
+    const data = {
+      ...mixedReport,
+      active_models: [{ task: 'director', model: 'gpt-5.4', provider: 'openai' }],
+      by_feature: [
+        {
+          ...mixedReport.totals,
+          feature: 'learning' as const,
+          unpriced_rows: 0,
+          priced_cost_usd: '0.00000016',
+        },
+      ],
+    };
+    renderPanel({ result: { status: 'ok', data } });
+    expect(rowFor('Spend by feature', 'Learning')).toHaveTextContent('$0.00000016');
+    const config = screen.getByRole('region', { name: 'Active model configuration' });
+    expect(config).toHaveTextContent('Project directionOpenAIgpt-5.4');
+    expect(config).toHaveTextContent('Worksheet imagesOpenAIgpt-image-2.5-flare');
+    expect(config).toHaveTextContent('Drawing diceOpenAIgpt-4.1-mini');
+    expect(config).not.toHaveTextContent('claude-opus-5');
+  });
+
   it('renders a real zero as $0.00', () => {
     renderPanel({ result: { status: 'ok', data: mixedReport } });
     expect(rowFor('Spend by model', 'Deterministic (no model)')).toHaveTextContent('$0.00');

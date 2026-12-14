@@ -15,13 +15,6 @@ interface LoginSectionProps {
 /**
  * The demo auth form. The server action (bound with the locale) handles
  * credentials and redirect.
- *
- * The synthetic-data acknowledgement used to gate this form's submit. It moved to
- * the entry point: it is now a domain-scoped cookie set once
- * at the apex, and this app's middleware redirects an unacknowledged visitor there
- * before this screen ever renders. Re-adding a checkbox here would ask a second
- * time for something already given, and the middleware would still be the thing
- * actually enforcing it.
  */
 export const LoginSection = ({ locale }: LoginSectionProps) => {
   const tl = useTranslations('landing');

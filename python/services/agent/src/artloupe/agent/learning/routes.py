@@ -18,6 +18,7 @@ from artloupe.agent.learning.answering import AnswerUnavailable, evidence_gap, s
 from artloupe.agent.learning.embeddings import embed
 from artloupe.agent.learning.models import Answer, Question
 from artloupe.agent.learning.retrieval import CorpusUnavailable, configured_index, retrieval_query
+from artloupe.agent.trace_export import queue_trace
 from artloupe.auth.dependencies import HttpClient
 from artloupe.config import SecretUnavailable
 from artloupe.metering import (
@@ -93,6 +94,7 @@ async def ask(question: Question, user: Searcher, client: HttpClient) -> Answer:
     except TimeoutError as error:
         raise HTTPException(504, "Learning timed out.") from error
     finally:
+        queue_trace("Learning", recorder.metrics)
         # Operational telemetry only, never prompts, excerpts, or artist history in logs.
         logger.info(
             "Learning request finished",

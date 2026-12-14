@@ -36,6 +36,7 @@ export const OverviewPanel = ({
   const ledger = costs.status === 'ok' ? costs.data : null;
   const completed = health ? health.status_counts.succeeded + health.status_counts.failed : 0;
   const issues = health ? health.status_counts.failed + health.stalled_count : 0;
+  const active = health ? health.status_counts.queued + health.status_counts.running : 0;
   const link = (view: 'runs' | 'costs', label: string) => (
     <Link
       href={{ pathname: '/home', query: { window, view } }}
@@ -88,7 +89,7 @@ export const OverviewPanel = ({
       <div className="grid gap-6 lg:grid-cols-2">
         <section aria-labelledby="attention-heading" className="rounded-lg border bg-card p-5">
           <h3 id="attention-heading" className="font-semibold">
-            {to('attention')}
+            {to('runStatus')}
           </h3>
           {runs.status !== 'ok' ? (
             <div className="mt-4">
@@ -97,16 +98,21 @@ export const OverviewPanel = ({
           ) : (
             <>
               <p className="mt-3 text-sm font-medium">
-                {to(issues > 0 ? 'issues' : health?.run_count ? 'clear' : 'noRuns')}
+                {to(
+                  issues > 0
+                    ? 'issues'
+                    : active
+                      ? 'running'
+                      : health?.run_count
+                        ? 'clear'
+                        : 'noRuns',
+                )}
               </p>
               <dl className="mt-4 space-y-3 text-sm">
                 {[
                   [to('failed'), health?.status_counts.failed ?? 0],
                   [to('stalled'), health?.stalled_count ?? 0],
-                  [
-                    to('inProgress'),
-                    (health?.status_counts.queued ?? 0) + (health?.status_counts.running ?? 0),
-                  ],
+                  [to('inProgress'), active],
                 ].map(([label, value]) => (
                   <div key={label} className="flex justify-between gap-4">
                     <dt className="text-muted-foreground">{label}</dt>

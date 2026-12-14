@@ -70,6 +70,10 @@ export const runHealthReportSchema = z
 
 export const runDetailSchema = z
   .object({
+    trace: z
+      .object({ workspace_id: z.uuid(), project_id: z.uuid(), trace_id: z.uuid() })
+      .strict()
+      .nullish(),
     run: runSummarySchema,
     error_detail: z.string().nullable(),
     events: z.array(

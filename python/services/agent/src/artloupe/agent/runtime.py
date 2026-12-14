@@ -31,6 +31,7 @@ from typing import Any
 from langgraph.errors import GraphRecursionError
 
 from artloupe.agent.resources import RunResources, use_run_resources
+from artloupe.agent.trace_export import queue_trace
 from artloupe.metering import (
     NodeMetric,
     RecursionLimitExceeded,
@@ -100,6 +101,8 @@ async def execute_run(
         ) from error
     finally:
         await _flush(resolved_sink, recorder)
+        if resources is not None:
+            queue_trace("Project", recorder.metrics)
 
     return RunOutcome(
         state=state,

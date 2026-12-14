@@ -59,7 +59,13 @@ import {
   MAX_UPLOAD_BYTES,
   MIN_LONG_EDGE_PX,
 } from '@artloupe/schemas/image-limits';
-import { MEDIA, type Medium, SKILL_LEVELS, type SkillLevel } from '@artloupe/schemas/intent-values';
+import {
+  MEDIA,
+  type Medium,
+  SKETCH_FIDELITIES,
+  SKILL_LEVELS,
+  type SkillLevel,
+} from '@artloupe/schemas/intent-values';
 import { useTranslations } from 'next-intl';
 import { type FormEvent, useEffect, useRef, useState } from 'react';
 
@@ -81,7 +87,7 @@ const MAX_GOAL_LENGTH = 2000;
 const FIELD = {
   file: 'intake-file',
   medium: 'intake-medium',
-  time: 'intake-time',
+  fidelity: 'intake-fidelity',
   supportWidth: 'intake-support-width',
   supportHeight: 'intake-support-height',
   supportUnits: 'intake-support-units',
@@ -130,14 +136,8 @@ const rawTextField = (form: FormData, name: string): string => {
 /** Read a form field as trimmed text. Correct for every field the artist did not author. */
 const textField = (form: FormData, name: string): string => rawTextField(form, name).trim();
 
-/** A positive integer, or `null` for anything else — including `''`, `1.5`, `-3` and `1e3`. */
-const positiveInteger = (raw: string): number | null => {
-  if (!/^\d+$/.test(raw)) {
-    return null;
-  }
-  const parsed = Number(raw);
-  return Number.isSafeInteger(parsed) && parsed > 0 ? parsed : null;
-};
+// The planner still allocates minutes across stages, including for older projects.
+const PLAN_MINUTES = { quick: 30, medium: 90, detailed: 180 } as const;
 
 /** A positive finite number, or `null`. Support dimensions are measurements, not counts. */
 const positiveNumber = (raw: string): number | null => {
@@ -181,9 +181,9 @@ const validate = (form: FormData, chosen: File | null): Validation => {
     errors.push({ key: 'missingMedium', fieldId: FIELD.medium });
   }
 
-  const timeBudgetMinutes = positiveInteger(textField(form, 'time_budget_minutes'));
-  if (timeBudgetMinutes === null) {
-    errors.push({ key: 'invalidTime', fieldId: FIELD.time });
+  const fidelity = SKETCH_FIDELITIES.find((value) => value === textField(form, 'sketch_fidelity'));
+  if (!fidelity) {
+    errors.push({ key: 'missingFidelity', fieldId: FIELD.fidelity });
   }
 
   const rawSkill = textField(form, 'skill_level');
@@ -231,7 +231,7 @@ const validate = (form: FormData, chosen: File | null): Validation => {
     errors.push({ key: 'goalTooLong', fieldId: FIELD.goal });
   }
 
-  if (errors.length > 0 || photograph === null || medium === null || timeBudgetMinutes === null) {
+  if (errors.length > 0 || photograph === null || medium === null || !fidelity) {
     return { ok: false, errors };
   }
 
@@ -241,7 +241,8 @@ const validate = (form: FormData, chosen: File | null): Validation => {
       file: photograph,
       intent: {
         medium,
-        time_budget_minutes: timeBudgetMinutes,
+        sketch_fidelity: fidelity,
+        time_budget_minutes: PLAN_MINUTES[fidelity],
         support,
         skill_level: skillLevel,
         // UNTRUSTED (FR-106). Sent verbatim for the server to screen; this side neither
@@ -440,13 +441,16 @@ export const IntakeForm = ({ tool = '' }: { tool?: string }) => {
         <p id="intake-file-hint" className="text-sm text-muted-foreground">
           {ti('fileHint', { limitMb: MAX_UPLOAD_BYTES / 1024 / 1024, minPx: MIN_LONG_EDGE_PX })}
         </p>
+        <p id="intake-upload-notice" className="text-sm text-muted-foreground">
+          {ti('uploadNotice')}
+        </p>
         <PhotographDropZone
           id={FIELD.file}
           name={FILE_FIELD}
           labelledBy="intake-file-label"
           // A hint to the picker, never a check. The format is decided from the bytes.
           accept={ACCEPTED_MIME_TYPES.join(',')}
-          describedBy={describedBy(FIELD.file, 'intake-file-hint')}
+          describedBy={describedBy(FIELD.file, 'intake-file-hint intake-upload-notice')}
           invalid={errorFor(FIELD.file) !== undefined}
           file={photograph}
           onFileChange={setPhotograph}
@@ -477,22 +481,27 @@ export const IntakeForm = ({ tool = '' }: { tool?: string }) => {
         </div>
 
         <div className="flex flex-col gap-1.5">
-          <Label htmlFor={FIELD.time}>{ti('timeLabel')}</Label>
-          <p id="intake-time-hint" className="text-sm text-muted-foreground">
-            {ti('timeHint')}
+          <Label htmlFor={FIELD.fidelity}>{ti('fidelityLabel')}</Label>
+          <Select
+            id={FIELD.fidelity}
+            name="sketch_fidelity"
+            defaultValue=""
+            aria-describedby={describedBy(FIELD.fidelity, 'intake-fidelity-hint')}
+            aria-invalid={errorFor(FIELD.fidelity) !== undefined}
+          >
+            <option value="" disabled>
+              {ti('fidelityPlaceholder')}
+            </option>
+            {SKETCH_FIDELITIES.map((value) => (
+              <option key={value} value={value}>
+                {ti(`fidelity.${value}`)}
+              </option>
+            ))}
+          </Select>
+          <p id="intake-fidelity-hint" className="text-sm text-muted-foreground">
+            {ti('fidelityHint')}
           </p>
-          <Input
-            id={FIELD.time}
-            name="time_budget_minutes"
-            type="number"
-            inputMode="numeric"
-            min={1}
-            step={15}
-            className="max-w-40"
-            aria-describedby={describedBy(FIELD.time, 'intake-time-hint')}
-            aria-invalid={errorFor(FIELD.time) !== undefined}
-          />
-          {fieldError(FIELD.time)}
+          {fieldError(FIELD.fidelity)}
         </div>
 
         <fieldset className="flex flex-col gap-1.5 border-0 p-0">

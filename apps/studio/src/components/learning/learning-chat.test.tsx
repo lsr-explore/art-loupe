@@ -22,6 +22,10 @@ afterEach(() => {
 });
 // @trace flow=retrieval.grounding category=functionality
 describe('learning chat', () => {
+  it('shows the accuracy notice before a question is sent', () => {
+    open();
+    expect(screen.getByText(messages.learning.accuracy)).toBeInTheDocument();
+  });
   it('renders cited evidence and keeps follow-up context bounded', async () => {
     const fetch = vi
       .spyOn(globalThis, 'fetch')
