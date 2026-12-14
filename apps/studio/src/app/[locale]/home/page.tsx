@@ -57,6 +57,12 @@ const HomePage = async ({
         >
           {th('getInspired')}
         </Link>
+        <Link
+          className="inline-flex min-h-11 items-center rounded-lg border border-foreground px-4 font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+          href="/worksheets"
+        >
+          {th('worksheets')}
+        </Link>
       </div>
       <section aria-labelledby="saved-projects-heading" className="flex flex-col gap-4">
         <div>

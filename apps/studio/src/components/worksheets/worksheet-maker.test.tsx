@@ -1,0 +1,64 @@
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { NextIntlClientProvider } from 'next-intl';
+import { afterEach, expect, it, vi } from 'vitest';
+
+import messages from '../../../messages/en.json';
+import { sample } from './samples';
+import { WorksheetMaker } from './worksheet-maker';
+
+afterEach(() => {
+  cleanup();
+  vi.restoreAllMocks();
+});
+it('allows an editable random topic, keeps the last result on failure and adjusts practice space locally', async () => {
+  const provider = vi
+    .spyOn(globalThis, 'fetch')
+    .mockResolvedValueOnce(Response.json({ ...sample('linework', false), title: 'Reeds' }))
+    .mockResolvedValueOnce(new Response(null, { status: 429 }));
+  const { container } = render(
+    <NextIntlClientProvider locale="en" messages={messages}>
+      <WorksheetMaker />
+    </NextIntlClientProvider>,
+  );
+  fireEvent.change(screen.getByRole('combobox'), { target: { value: 'linework' } });
+  fireEvent.click(screen.getByText('Random topic'));
+  expect(screen.getByRole('textbox')).not.toHaveValue('');
+  fireEvent.change(screen.getByRole('textbox'), { target: { value: 'Reeds' } });
+  fireEvent.click(screen.getByText('Create worksheet'));
+  await screen.findByRole('img', { name: 'Reeds' });
+  expect(provider.mock.calls[0][1]?.body).toContain('Reeds');
+  expect(container.querySelectorAll('svg[role="img"] rect[rx]')).toHaveLength(6);
+  fireEvent.click(screen.getByRole('checkbox'));
+  expect(container.querySelectorAll('svg[role="img"] rect[rx]')).toHaveLength(0);
+  expect(provider).toHaveBeenCalledTimes(1);
+  fireEvent.click(screen.getByText('Create worksheet'));
+  await screen.findByRole('alert');
+  expect(screen.getByRole('img', { name: 'Reeds' })).toBeInTheDocument();
+  fireEvent.change(screen.getByRole('combobox'), { target: { value: 'steps' } });
+  fireEvent.click(screen.getByRole('checkbox'));
+  expect(container.querySelectorAll('path[fill^="#"]')).toHaveLength(3);
+});
+
+it('shows the selected month of this year and allows a blank theme', async () => {
+  const year = new Date().getFullYear();
+  const provider = vi
+    .spyOn(globalThis, 'fetch')
+    .mockResolvedValue(new Response(null, { status: 503 }));
+  render(
+    <NextIntlClientProvider locale="en" messages={messages}>
+      <WorksheetMaker />
+    </NextIntlClientProvider>,
+  );
+  fireEvent.change(screen.getByRole('combobox'), { target: { value: 'calendar' } });
+  const picker = screen.getByRole('combobox', { name: 'Month' });
+  expect(picker).toHaveValue(String(new Date().getMonth() + 1));
+  fireEvent.change(picker, { target: { value: '8' } });
+  const svg = screen.getByRole('img', { name: new RegExp('August ' + year) });
+  expect(svg.querySelectorAll('path')).toHaveLength(31);
+  fireEvent.click(screen.getByText('Create worksheet'));
+  await screen.findByRole('alert');
+  expect(JSON.parse(String(provider.mock.calls[0][1]?.body))).toMatchObject({
+    date: { year, month: 8 },
+    topic: '',
+  });
+});

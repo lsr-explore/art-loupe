@@ -10,8 +10,10 @@ A new row means a new route joined the app: check its columns before accepting t
 | `/en/home` | redirect → /en (login) | render | redirect → /en (login) | render | redirect → entry (acknowledgement gate) | redirect → entry (acknowledgement gate) |
 | `/en/learn` | redirect → /en (login) | render | redirect → /en (login) | render | redirect → entry (acknowledgement gate) | redirect → entry (acknowledgement gate) |
 | `/en/projects/[id]` | redirect → /en (login) | render | redirect → /en (login) | render | redirect → entry (acknowledgement gate) | redirect → entry (acknowledgement gate) |
+| `/en/projects/[id]/studies/[tool]` | redirect → /en (login) | render | redirect → /en (login) | render | redirect → entry (acknowledgement gate) | redirect → entry (acknowledgement gate) |
 | `/en/projects/new` | redirect → /en (login) | render | redirect → /en (login) | render | redirect → entry (acknowledgement gate) | redirect → entry (acknowledgement gate) |
 | `/en/tools` | redirect → /en (login) | render | redirect → /en (login) | render | redirect → entry (acknowledgement gate) | redirect → entry (acknowledgement gate) |
+| `/en/worksheets` | redirect → /en (login) | render | redirect → /en (login) | render | redirect → entry (acknowledgement gate) | redirect → entry (acknowledgement gate) |
 | `/api/images/[...key]` | 401 unauthenticated | pass → handler | 401 unauthenticated | pass → handler | pass → handler | 401 unauthenticated |
 | `/api/inspiration` | 401 unauthenticated | pass → handler | 401 unauthenticated | pass → handler | pass → handler | 401 unauthenticated |
 | `/api/learning` | 401 unauthenticated | pass → handler | 401 unauthenticated | pass → handler | pass → handler | 401 unauthenticated |
@@ -20,3 +22,4 @@ A new row means a new route joined the app: check its columns before accepting t
 | `/api/projects/[id]/artifacts/[tool]` | 401 unauthenticated | pass → handler | 401 unauthenticated | pass → handler | pass → handler | 401 unauthenticated |
 | `/api/projects/[id]/runs` | 401 unauthenticated | pass → handler | 401 unauthenticated | pass → handler | pass → handler | 401 unauthenticated |
 | `/api/runs/[id]/events` | 401 unauthenticated | pass → handler | 401 unauthenticated | pass → handler | pass → handler | 401 unauthenticated |
+| `/api/worksheets` | 401 unauthenticated | pass → handler | 401 unauthenticated | pass → handler | pass → handler | 401 unauthenticated |
