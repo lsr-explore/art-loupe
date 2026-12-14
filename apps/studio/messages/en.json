@@ -61,7 +61,6 @@
     "worksheets": "Drawing worksheets",
     "description": "Choose a saved project or upload a reference to build a working plan.",
     "startProject": "Start a project",
-    "getInspired": "Get inspired",
     "savedTitle": "Project library",
     "savedDescription": "Reopen a project to view its reference studies, analysis and working plan.",
     "noProjects": "Your saved projects will appear here after you upload a reference.",
@@ -410,6 +409,7 @@
   "studio": {
     "projects": "Projects",
     "tools": "Tools",
+    "getInspired": "Get inspired",
     "worksheets": "Worksheets",
     "learn": "Learning assistant",
     "browse": "Choose a tool, then open a project to try it on your reference.",

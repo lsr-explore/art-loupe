@@ -61,7 +61,6 @@
     "worksheets": "Hojas de dibujo",
     "description": "Elige un proyecto guardado o sube una referencia para crear un plan de trabajo.",
     "startProject": "Iniciar un proyecto",
-    "getInspired": "Inspírate",
     "savedTitle": "Biblioteca de proyectos",
     "savedDescription": "Abre un proyecto para ver sus estudios de referencia, análisis y plan de trabajo.",
     "noProjects": "Tus proyectos guardados aparecerán aquí cuando subas una referencia.",
@@ -410,6 +409,7 @@
   "studio": {
     "projects": "Proyectos",
     "tools": "Herramientas",
+    "getInspired": "Inspírate",
     "worksheets": "Hojas de dibujo",
     "learn": "Asistente de aprendizaje",
     "browse": "Elige una herramienta y abre un proyecto para probarla con tu referencia.",
