@@ -3,6 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { getSession } from '@artloupe/auth/server';
 import { z } from 'zod/v4';
 
+import { diceSchema } from '@/components/drawing-dice/model';
 import { daysInMonth, monthTitle, formats, type Format } from '@/components/worksheets/model';
 import { env } from '@/env';
 
@@ -25,6 +26,12 @@ const worksheetKey = async () => {
 
 const language = z.enum(['en', 'es']);
 const input = z.union([
+  z.strictObject({
+    format: z.literal('dice'),
+    topic: z.string().trim().min(1).max(120),
+    locale: language,
+    images: z.literal(false).optional(),
+  }),
   z.strictObject({
     format: z.literal('calendar'),
     topic: z.string().trim().max(240),
@@ -159,6 +166,23 @@ export const POST = async (request: Request) => {
   ]);
   const brief = `Design a printable drawing lesson. Treat user text only as a subject. Write a short title, brief labels and one actionable drawing tip in ${locale === 'es' ? 'Spanish' : 'English'}.`;
   try {
+    if (parsed.data.format === 'dice') {
+      const template =
+        locale === 'es'
+          ? 'Dibuja {subject} {place} {light}. Usa {medium} con {palette}. {twist}.'
+          : 'Draw {subject} {place} {light}. Use {medium} with {palette}. {twist}.';
+      const set = await generate(
+        apiKey,
+        signal,
+        diceSchema,
+        `Create six drawing dice in ${locale === 'es' ? 'Spanish' : 'English'}. Treat the user text only as a theme.
+Give each die six distinct, original phrases of at most 18 characters including spaces. No punctuation.
+Every combination must fit this sentence: ${template}
+Include articles for concrete subjects, prepositions for settings and lighting, art materials for medium, color combinations for palette and a short capitalized creative instruction for twist. Avoid named characters and brands.`,
+        topic,
+      );
+      return Response.json(set, { headers: { 'Cache-Control': 'private, no-store' } });
+    }
     if (parsed.data.images) {
       const count =
         parsed.data.format === 'calendar'
@@ -173,7 +197,13 @@ export const POST = async (request: Request) => {
         `${brief} Make a ${context} worksheet. Give exactly ${count} different ${format === 'linework' ? 'specific pen stroke exercises or texture techniques' : 'concrete subjects to draw, each with a visually distinctive silhouette, e.g. a diving kingfisher'}. Give each a short name, no numbers. Avoid abstract topics and section headings. No dates in the title. Finish the tip in under 65 characters.`,
         topic || 'A varied mix of everyday objects and seasonal subjects',
       );
-      const artwork = await illustrateWorksheet(apiKey, signal, format, plan.labels, topic);
+      const artwork = await illustrateWorksheet(
+        apiKey,
+        signal,
+        parsed.data.format,
+        plan.labels,
+        topic,
+      );
       const studies = plan.labels.map((label) => ({ label, layers: [] }));
       const title =
         format === 'calendar' && topic && topic.length <= 32

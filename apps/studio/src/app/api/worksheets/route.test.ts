@@ -25,6 +25,29 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 describe('worksheet generation', () => {
+  it('generates localized dice and rejects incomplete sets', async () => {
+    const faces = ['uno', 'dos', 'tres', 'cuatro', 'cinco', 'seis'];
+    const dice = {
+      subject: faces,
+      place: faces,
+      light: faces,
+      medium: faces,
+      palette: faces,
+      twist: faces,
+    };
+    session.mockResolvedValue({ role: 'artist', username: 'dice' });
+    const provider = vi
+      .spyOn(globalThis, 'fetch')
+      .mockResolvedValueOnce(answer(dice))
+      .mockResolvedValueOnce(answer({ ...dice, light: [] }));
+    const response = await POST(request('dice', 'el mar'));
+    expect(await response.json()).toEqual(dice);
+    expect(provider.mock.calls[0][1]?.body).toContain('Spanish');
+    expect(provider.mock.calls[0][1]?.body).toContain('el mar');
+    session.mockResolvedValue({ role: 'artist', username: 'incomplete-dice' });
+    expect((await POST(request('dice'))).status).toBe(502);
+  });
+
   it('uses the shared key file when no direct key is configured', async () => {
     session.mockResolvedValue({ role: 'artist', username: 'file-key' });
     config.OPENAI_API_KEY = '';
