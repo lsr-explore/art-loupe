@@ -43,7 +43,7 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
-    "@next/bundle-analyzer": "^16.5.0",
+    "@next/bundle-analyzer": "^16.5.2",
     "@playwright/test": "^1.65.2",
     "@size-limit/file": "^14.3.0",
     "@tailwindcss/postcss": "^4.3.5",
@@ -52,7 +52,7 @@
     "@testing-library/react": "^16.3.3",
     "@total-typescript/ts-reset": "^0.6.1",
     "@types/node": "^26.6.11",
-    "@types/react": "^19.3.3",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
     "@vitest/coverage-v8": "^5.1.2",
@@ -62,7 +62,7 @@
     "size-limit": "^14.3.0",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.0.2",
-    "vite": "^8.4.1",
+    "vite": "^8.4.4",
     "vitest": "^5.1.2",
     "vitest-axe": "^0.1.0",
     "vitest-canvas-mock": "^1.2.0"
